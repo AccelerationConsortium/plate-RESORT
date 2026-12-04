@@ -1,14 +1,14 @@
 assembly,old_ref,suggested_pn,status,description,qty,manufacturer,mpn,note
-top,,PLR-A-0001,custom new,"Plate Resort, 40 plates (base + 600 mm tower)",1,,,project code PLR is a suggestion; not registered until G0
-top,,PLR-A-0002,custom new,"Base, stepper turntable",1,,,same in every configuration
-top,,PLR-A-0003,custom new,"Tower, 600 mm, 4 rails, 40 trays",1,,,tall 1 m tower would be PLR-A-0004 later
+top,,PST-A-0001,custom new,"Plate Resort, 40 plates (base + 600 mm tower)",1,,,project code PST (kc 2026-12-04); not registered until G0
+top,,PST-A-0002,custom new,"Base, stepper turntable",1,,,same in every configuration
+top,,PST-A-0003,custom new,"Tower, 600 mm, 4 rails, 40 trays",1,,,80-plate config later: tower PST-A-0004 and top PST-A-0005 (new PNs; no suffixes)
 top,F12,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,CONFIRM head and length on the unit: old BOM says only 'M6 screw'
-base,P1,PLR-0001,custom new,Turntable hub,1,,,Fusion turntable_hub v6
-base,P2,PLR-0002,custom new,Turntable carrier,1,,,Fusion turntable_carrier v4
-base,P3,PLR-0003,custom new,Base deck,1,,,Fusion base_deck v12
-base,P4,PLR-0004,custom new,Base shell,1,,,Fusion base_shell v18
-base,P5,PLR-0005,custom new,Base floor,1,,,Fusion base_floor v14
-base,P6,PLR-0006,custom new,AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v7
+base,P1,PST-0001,custom new,Turntable hub,1,,,Fusion turntable_hub v6
+base,P2,PST-0002,custom new,Turntable carrier,1,,,Fusion turntable_carrier v4
+base,P3,PST-0003,custom new,Base deck,1,,,Fusion base_deck v12
+base,P4,PST-0004,custom new,Base shell,1,,,Fusion base_shell v18
+base,P5,PST-0005,custom new,Base floor,1,,,Fusion base_floor v14
+base,P6,PST-0006,custom new,AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v7
 base,B1,ECA new,new,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,model in CAD
 base,B2,HWM new,new,"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T2,modelled as a local component
 base,B3,HWM new,new,"Oldham coupling disc, acetal",1,McMaster-Carr,59985K63,modelled as a local component
@@ -56,8 +56,8 @@ base,C6,ECW new,new,"Heat-shrink, assorted",as needed,,,ghost design
 base,C7,ECW new,new,"Hookup wire, 20 / 22 / 24 AWG",as needed,,,ghost design; one PN per gauge if they are bought apart
 base,F1,,move,"M6 x 15 screw + T-nut, base to frame",4,,,frame is out of scope: installation hardware, not a base BOM line
 base,,,drop,"Perfboard FIT0203 and TMC5160 breakout",,,,in the Fusion OTS folder but not on the unit: CONFIRM unused
-tower,B1,PLR-0007,custom new,Well plate tray,40,,,10 per rail. DECIDE which design: plate hotel v11 or plate RESORT v8
-tower,B5,PLR-0008,custom new,Rail adapter,4,,,Fusion '4 channel 8020 rail adapter' v9
+tower,B1,PST-0007,custom new,Well plate tray,40,,,10 per rail. DECIDE which design: plate hotel v11 or plate RESORT v8
+tower,B5,PST-0008,custom new,Rail adapter,4,,,Fusion '4 channel 8020 rail adapter' v9
 tower,A8,HWX new,new,"Extrusion, 25 mm square, 2 ft",1,McMaster-Carr,4633N79,
 tower,A7,HWX new,new,"DIN 3 rail, 600 mm",4,McMaster-Carr,8961K96,
 tower,A6,HWX new,new,"Gusset, single, closed, 25 mm rail",4,McMaster-Carr,4844N111,4844N123 is interchangeable
