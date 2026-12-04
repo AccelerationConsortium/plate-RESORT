@@ -22,3 +22,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Superseded assembly-guide drafts (kept locally, not versioned)
+hardware/plate-resort/base/assembly/drafts/

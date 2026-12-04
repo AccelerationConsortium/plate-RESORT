@@ -1,0 +1,23 @@
+ref,category,vendor,part_number,description,qty,unit_cost,currency,notes
+A1,fastener,McMaster-Carr,92125A104,"M4 FH screw, 15 mm",8,0.0928,USD,TODO confirm: tower or Rev A base only
+A2,fastener,McMaster-Carr,98952A029,"M4 standoff, M-F, 12 mm",4,0.92,USD,TODO confirm: tower or Rev A base only
+A3,fastener,McMaster-Carr,95947A071,"M4 standoff, F-F, 40 mm",8,1.49,USD,TODO confirm: tower or Rev A base only
+A4,fastener,McMaster-Carr,92125A190,"M4 FH screw, 10 mm",8,0.095,USD,TODO confirm: tower or Rev A base only
+A5,fastener,McMaster-Carr,92125A202,"M4 FH screw, 25 mm",4,0.192,USD,TODO confirm: tower or Rev A base only
+A6,structure,McMaster-Carr,4844N111,"Single closed gusset for 25 mm rail (with fasteners)",4,5.90,USD,standalone hotel uses 4844N123; TODO confirm
+A7,structure,McMaster-Carr,8961K15,"DIN 3 rail, 1 m",4,7.06,USD,one per hotel column
+A8,structure,McMaster-Carr,4633N81,"Extrusion, square, 25 mm, 3 ft",1,14.67,USD,TODO confirm qty for four columns
+A9,fastener,McMaster-Carr,93590A106,"M6 coupling nut, 18 mm, SS",160,0.47,USD,2 per tray; hotel BOM lists 0.89
+A10,fastener,McMaster-Carr,94639A569,"M6 spacer, 1/4 in, nylon",16,0.1789,USD,
+A11,fastener,McMaster-Carr,92095A128,"M6 PH screw, 15 mm, SS",16,0.228,USD,
+A12,fastener,McMaster-Carr,92125A234,"M6 FH screw, 10 mm, SS",160,0.20,USD,2 per tray
+A13,fastener,McMaster-Carr,92095A224,"M6 PH screw, 10 mm, SS",160,0.2318,USD,2 per tray
+A14,fastener,McMaster-Carr,91406A102,"M6 to M8 thread adapter",1,6.73,USD,top bearing
+A15,fastener,McMaster-Carr,9129A480,"M8 screw",1,1.656,USD,top bearing; TODO verify part number
+A16,consumable,McMaster-Carr,91458A115,"Threadlocker, Loctite 243 (medium)",1,,USD,
+A17,fastener,McMaster-Carr,94180A371,"M6 heat-set insert",20,0.552,USD,
+A18,bearing,igus,TODO,"Bearing",4,6.97,USD,TODO part number; confirm tower or Rev A base only
+B1,printed,,,"Well plate tray (see hardware/plate-hotel)",80,,,48.9 g each; 20 per column; TODO check: a 1 m rail gives 19 by the hotel formula
+B5,printed,,,"Rail adapter",4,,,47.6 g each; 0.16 mm layers
+B6,printed,,,"Regrip plate",2,,,42.5 g each; 0.16 mm layers
+B7,printed,,,"Top bearing",1,,,134 g; 0.2 mm layers

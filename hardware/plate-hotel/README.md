@@ -1,6 +1,11 @@
 # Plate Hotel
 
-A plate hotel is a vertical rack of well-plate trays on a DIN rail and 25 mm extrusion. It is the storage unit that the [Plate Resort](../plate-resort/) carousel rotates. It can also be built as a standalone, fixed hotel that bolts to an M6 optical breadboard.
+A plate hotel is a static column of well-plate trays on a DIN rail and 25 mm extrusion. It has two uses:
+
+- **Standalone hotel.** One column bolts to an M6 optical breadboard next to an instrument and a robot arm. It adds vertical plate storage where deck space is limited, and it needs no motor or electronics. The build below holds 11 plates.
+- **Resort column.** Four longer columns make up the tower that the [Plate Resort](../plate-resort/) base rotates.
+
+<!-- TODO: photo of a standalone hotel in use -->
 
 ## Configurations
 
@@ -9,7 +14,7 @@ Trays clip onto pairs of M6 coupling nuts on the DIN rail. The rail slots are 25
 | Configuration | DIN rail | Extrusion | Trays | Used in |
 | --- | --- | --- | --- | --- |
 | Standalone hotel (documented below) | 600 mm (8961K96) | 25 mm square, 2 ft (4633N79) | 11 | Fixed hotel on a breadboard |
-| Resort tower | 1 m (8961K15) | see resort build | 20 | [Plate Resort](../plate-resort/), 4 towers |
+| Resort column | 1 m (8961K15) | see [tower BOM](../plate-resort/tower/bom.csv) | 20 | [Plate Resort tower](../plate-resort/tower/), 4 columns |
 | Custom | any length | rail length | (rail slots − 2) / 2, leaving the end slots free | |
 
 For each tray you need 2 coupling nuts (A2), 2 pan-head screws (A4) and 2 flat-head screws (A1).

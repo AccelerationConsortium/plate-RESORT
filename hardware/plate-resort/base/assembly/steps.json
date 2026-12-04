@@ -1,0 +1,1618 @@
+{
+ "bom": {
+  "P1": [
+   "turntable_hub",
+   "1",
+   "printed"
+  ],
+  "P2": [
+   "turntable_carrier",
+   "1",
+   "printed"
+  ],
+  "P3": [
+   "base_deck",
+   "1",
+   "printed"
+  ],
+  "P4": [
+   "base_shell",
+   "1",
+   "printed"
+  ],
+  "P5": [
+   "base_floor",
+   "1",
+   "printed"
+  ],
+  "P6": [
+   "as5600_encoder_mount",
+   "1",
+   "printed"
+  ],
+  "B1": [
+   "Stepper 17HS08-1004S + HG100 gearbox",
+   "1",
+   "Stepperonline"
+  ],
+  "B2": [
+   "Oldham hub 9889T2, 8 mm clamp",
+   "1",
+   "McMaster"
+  ],
+  "B3": [
+   "Acetal Oldham disc 59985K63",
+   "1",
+   "McMaster"
+  ],
+  "B4": [
+   "Needle thrust bearing 5909K22, 55x78x3",
+   "1",
+   "McMaster"
+  ],
+  "B5": [
+   "Thrust washer 5909K82, 55x78x1",
+   "2",
+   "McMaster"
+  ],
+  "B6": [
+   "6807-2Z bearing 6656K216",
+   "1",
+   "McMaster"
+  ],
+  "B7": [
+   "Pololu Tic T825",
+   "1",
+   "Pololu"
+  ],
+  "B8": [
+   "Raspberry Pi 4",
+   "1",
+   ""
+  ],
+  "B9": [
+   "Mean Well SD-15A-5 DC-DC",
+   "1",
+   "Mean Well"
+  ],
+  "B10": [
+   "AS5600 board (Adafruit 6357)",
+   "1",
+   "Adafruit"
+  ],
+  "B11": [
+   "1/4 in diametric magnet",
+   "1",
+   ""
+  ],
+  "B12": [
+   "SS-5 microswitch",
+   "1",
+   "Omron"
+  ],
+  "B13": [
+   "DC jack Tensility 10-03609",
+   "1",
+   "Tensility"
+  ],
+  "B14": [
+   "Rocker switch (19.2x13.2 cutout)",
+   "1",
+   ""
+  ],
+  "B15": [
+   "RJ45 panel coupler RCP-5SPFFH",
+   "1",
+   ""
+  ],
+  "B16": [
+   "USB-C F-F panel coupler",
+   "1",
+   ""
+  ],
+  "B18": [
+   "12 V 3 A adapter Bel SWI36-12-N-P5",
+   "1",
+   "Bel"
+  ],
+  "B19": [
+   "Qwiic pHAT v2.0 (SparkFun, on hand)",
+   "1",
+   "SparkFun"
+  ],
+  "B20": [
+   "Pi SoC heatsink",
+   "1",
+   ""
+  ],
+  "B21": [
+   "Dust cap, USB-C",
+   "1",
+   ""
+  ],
+  "H1": [
+   "M6 heat-set insert",
+   "8",
+   "hub"
+  ],
+  "H2": [
+   "M4 heat-set insert",
+   "12",
+   "carrier 4, shell 4, floor 4"
+  ],
+  "H3": [
+   "M3 heat-set insert",
+   "5",
+   "shell top"
+  ],
+  "H4": [
+   "M2.5 heat-set insert",
+   "4",
+   "floor Pi bosses"
+  ],
+  "F1": [
+   "M6x15 SHCS + T-nut",
+   "4",
+   "rails"
+  ],
+  "F2": [
+   "M4x10 flathead",
+   "16",
+   "gearbox 4, deck-carrier 4, floor-shell 4, deck-standoffs 4"
+  ],
+  "F3": [
+   "M4 M-F hex standoff 40 mm, 6 mm stud",
+   "8",
+   "2 per corner"
+  ],
+  "F4": [
+   "M3x20 flathead",
+   "2",
+   "encoder mount"
+  ],
+  "F5": [
+   "M3x10 flathead",
+   "2",
+   "SD-15"
+  ],
+  "F6": [
+   "M3x10 pan",
+   "5",
+   "deck-shell"
+  ],
+  "F7": [
+   "M2.5x6 pan",
+   "4",
+   "Pi"
+  ],
+  "F8": [
+   "M2.5x6 pan self-tapping",
+   "4",
+   "AS5600"
+  ],
+  "F9": [
+   "M2x6 pan self-tapping",
+   "2",
+   "Tic"
+  ],
+  "F10": [
+   "M2x12 pan",
+   "2",
+   "SS-5"
+  ],
+  "F11": [
+   "M2 nut",
+   "2",
+   "SS-5"
+  ],
+  "F12": [
+   "M6 screw (existing)",
+   "8",
+   "hub-tower brackets"
+  ],
+  "C1": [
+   "0.187 in insulated FASTON receptacle",
+   "2",
+   "consumable"
+  ],
+  "C2": [
+   "Insulated ring terminal, M3 / #4-6, 22-18 AWG",
+   "6",
+   "consumable"
+  ],
+  "C3": [
+   "Ferrule 0.5 mm2 (Mouser 651-3201369)",
+   "2",
+   "consumable"
+  ],
+  "C4": [
+   "Ferrule 0.25 mm2 (Mouser 651-3203024)",
+   "4",
+   "consumable"
+  ],
+  "C5": [
+   "Dupont 1x3 housing + 2 female crimp pins",
+   "1 + 2",
+   "consumable"
+  ],
+  "C6": [
+   "Heat-shrink, assorted",
+   "-",
+   "consumable"
+  ],
+  "C7": [
+   "Hookup wire 20 / 22 / 24 AWG, red + black",
+   "-",
+   "consumable"
+  ]
+ },
+ "cables": [
+  [
+   "W1",
+   "Power in: DC jack to rocker to SD-15 input",
+   "Jack leads + 20 AWG red",
+   "~120 mm total"
+  ],
+  [
+   "W2",
+   "Tic power: SD-15 input to Tic VIN / GND",
+   "20 AWG red + black, twisted",
+   "~150 mm"
+  ],
+  [
+   "W3",
+   "Pi power: SD-15 output to pHAT 5V / GND pads",
+   "22 AWG red + black, twisted",
+   "~250 mm"
+  ],
+  [
+   "W4",
+   "Tic USB to Pi",
+   "USB micro-B to A, right-angle",
+   "15-20 cm"
+  ],
+  [
+   "W5",
+   "Encoder: pHAT Qwiic to AS5600",
+   "Qwiic cable",
+   "200 mm"
+  ],
+  [
+   "W6",
+   "Motor to Tic",
+   "Motor lead (trim)",
+   "as supplied"
+  ],
+  [
+   "W7",
+   "Limit switch to Tic",
+   "24 AWG twisted pair",
+   "~150 mm"
+  ],
+  [
+   "W8",
+   "Ethernet: RJ45 coupler to Pi",
+   "Cat5e patch",
+   "15 cm"
+  ],
+  [
+   "W9",
+   "Service USB: USB-C coupler to Pi",
+   "USB-C to USB-A",
+   "15-20 cm"
+  ]
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "title": "Hub: inserts + radial bearing",
+   "img": "step01.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Soldering iron, heat-set tips",
+   "notes": [
+    "Let each insert cool before the next.",
+    "B6 rides with the hub so the carrier screws stay reachable. Sand the carrier seat until B6 slides in by hand."
+   ],
+   "callouts": [
+    {
+     "id": "P1",
+     "qty": "1",
+     "action": "Hub",
+     "pts": [
+      [
+       567.2,
+       360.8
+      ]
+     ]
+    },
+    {
+     "id": "H1",
+     "qty": "8",
+     "action": "Press flush into top face",
+     "pts": [
+      [
+       591.2,
+       439.2
+      ],
+      [
+       579.2,
+       368.8
+      ],
+      [
+       305.6,
+       311.2
+      ],
+      [
+       436.8,
+       304.8
+      ],
+      [
+       544.0,
+       157.6
+      ],
+      [
+       556.0,
+       228.0
+      ],
+      [
+       698.4,
+       292.0
+      ],
+      [
+       829.6,
+       285.6
+      ]
+     ]
+    },
+    {
+     "id": "B6",
+     "qty": "1",
+     "action": "Fix onto the hub journal (Loctite 641 or 1 wrap Kapton)",
+     "pts": [
+      [
+       567.2,
+       360.8
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "n": 2,
+   "title": "Heat-set inserts: carrier",
+   "img": "step02.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Soldering iron",
+   "notes": [
+    "These take the deck screws later."
+   ],
+   "callouts": [
+    {
+     "id": "P2",
+     "qty": "1",
+     "action": "Carrier",
+     "pts": [
+      [
+       567.2,
+       360.8
+      ]
+     ]
+    },
+    {
+     "id": "H2",
+     "qty": "4",
+     "action": "Underside, R35",
+     "pts": [
+      [
+       317.6,
+       426.4
+      ],
+      [
+       817.6,
+       451.2
+      ],
+      [
+       544.8,
+       573.6
+      ],
+      [
+       590.4,
+       304.0
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "n": 3,
+   "title": "Heat-set inserts: shell",
+   "img": "step03.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Soldering iron",
+   "notes": [
+    "Turn the shell over for the bottom inserts."
+   ],
+   "callouts": [
+    {
+     "id": "P4",
+     "qty": "1",
+     "action": "Shell",
+     "pts": [
+      [
+       567.2,
+       360.8
+      ]
+     ]
+    },
+    {
+     "id": "H3",
+     "qty": "5",
+     "action": "Top bosses",
+     "pts": [
+      [
+       477.6,
+       109.6
+      ],
+      [
+       280.0,
+       237.6
+      ],
+      [
+       887.2,
+       294.4
+      ],
+      [
+       690.4,
+       421.6
+      ],
+      [
+       386.4,
+       393.6
+      ]
+     ]
+    },
+    {
+     "id": "H2",
+     "qty": "4",
+     "action": "Bottom bosses (from below)",
+     "pts": [
+      [
+       278.4,
+       448.8
+      ],
+      [
+       889.6,
+       419.2
+      ],
+      [
+       556.0,
+       269.6
+      ],
+      [
+       611.2,
+       599.2
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "n": 4,
+   "title": "Heat-set inserts: floor",
+   "img": "step04.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Soldering iron",
+   "notes": [
+    "Inserts flush with the floor top; underside stays flat."
+   ],
+   "callouts": [
+    {
+     "id": "P5",
+     "qty": "1",
+     "action": "Floor",
+     "pts": [
+      [
+       567.2,
+       360.0
+      ]
+     ]
+    },
+    {
+     "id": "H2",
+     "qty": "4",
+     "action": "Standoff holes",
+     "pts": [
+      [
+       841.6,
+       348.8
+      ],
+      [
+       293.6,
+       376.0
+      ],
+      [
+       592.8,
+       510.4
+      ],
+      [
+       542.4,
+       215.2
+      ]
+     ]
+    },
+    {
+     "id": "H4",
+     "qty": "4",
+     "action": "Pi bosses",
+     "pts": [
+      [
+       733.6,
+       361.6
+      ],
+      [
+       625.6,
+       431.2
+      ],
+      [
+       735.2,
+       480.0
+      ],
+      [
+       842.4,
+       410.4
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "n": 5,
+   "title": "Encoder on the motor",
+   "img": "step05.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Phillips #1, 5-min epoxy, centring jig",
+   "notes": [
+    "Swap one diagonal pair only; the other two original screws stay (countersunk flush).",
+    "Mask the bearing so no glue gets in."
+   ],
+   "callouts": [
+    {
+     "id": "B1",
+     "qty": "1",
+     "action": "Motor + gearbox",
+     "pts": [
+      [
+       567.2,
+       342.4
+      ]
+     ]
+    },
+    {
+     "id": "B11",
+     "qty": "1",
+     "action": "Glue to shaft end (use jig)",
+     "pts": [
+      [
+       596.8,
+       603.2
+      ]
+     ]
+    },
+    {
+     "id": "P6",
+     "qty": "1",
+     "action": "Encoder mount",
+     "pts": [
+      [
+       527.2,
+       629.6
+      ]
+     ]
+    },
+    {
+     "id": "F4",
+     "qty": "2",
+     "action": "Replace one diagonal pair of motor screws",
+     "pts": [
+      [
+       707.2,
+       597.6
+      ],
+      [
+       486.4,
+       586.4
+      ]
+     ]
+    },
+    {
+     "id": "B10",
+     "qty": "1",
+     "action": "AS5600, chip side to magnet",
+     "pts": [
+      [
+       571.2,
+       596.0
+      ]
+     ]
+    },
+    {
+     "id": "F8",
+     "qty": "4",
+     "action": "Board to posts",
+     "pts": [
+      [
+       656.8,
+       601.6
+      ],
+      [
+       615.2,
+       575.2
+      ],
+      [
+       536.8,
+       610.4
+      ],
+      [
+       577.6,
+       637.6
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "title": "Deck over the gearbox",
+   "img": "stepB00.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "none",
+   "notes": [
+    "Do this now: the deck cannot pass the carrier later.",
+    "It hangs loose until step 9."
+   ],
+   "callouts": [
+    {
+     "id": "P3",
+     "qty": "1",
+     "action": "Slide down over the gearbox; let it rest on the motor",
+     "pts": [
+      [
+       567.2,
+       282.4
+      ]
+     ]
+    }
+   ],
+   "wires": [],
+   "n": 6
+  },
+  {
+   "title": "Oldham coupling",
+   "img": "stepB01.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Hex key for clamp, 9 mm gauge block",
+   "notes": [
+    "Use a 9 mm block under the hub, or check the shaft tip sits 1.5 mm below the hub top.",
+    "Tighten the clamp fully. The disc sits loose."
+   ],
+   "callouts": [
+    {
+     "id": "B2",
+     "qty": "1",
+     "action": "Clamp on shaft: hub bottom 9 mm above gearbox face",
+     "pts": [
+      [
+       582.4,
+       263.2
+      ]
+     ]
+    },
+    {
+     "id": "B3",
+     "qty": "1",
+     "action": "Drop onto hub tongue",
+     "pts": [
+      [
+       582.4,
+       247.2
+      ]
+     ]
+    }
+   ],
+   "wires": [],
+   "n": 7
+  },
+  {
+   "title": "Carrier onto gearbox",
+   "img": "stepB02.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "2.5 mm hex key",
+   "notes": [
+    "Drive the screws down through the carrier cavity."
+   ],
+   "callouts": [
+    {
+     "id": "P2",
+     "qty": "1",
+     "action": "Lower over the coupling onto the gearbox face",
+     "pts": [
+      [
+       582.4,
+       271.2
+      ]
+     ]
+    },
+    {
+     "id": "F2",
+     "qty": "4",
+     "action": "Into gearbox face",
+     "pts": [
+      [
+       608.0,
+       273.6
+      ],
+      [
+       612.8,
+       304.0
+      ],
+      [
+       551.2,
+       276.8
+      ],
+      [
+       556.8,
+       307.2
+      ]
+     ]
+    }
+   ],
+   "wires": [],
+   "n": 8
+  },
+  {
+   "title": "Deck up to carrier, homing switch",
+   "img": "stepB03.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "2.5 mm hex key, small Phillips",
+   "notes": [
+    "Switch leads go down through the 6 mm hole under it.",
+    "Set switch height after the homing test."
+   ],
+   "callouts": [
+    {
+     "id": "P3",
+     "qty": "1",
+     "action": "Lift deck against the carrier",
+     "pts": [
+      [
+       567.2,
+       289.6
+      ]
+     ]
+    },
+    {
+     "id": "F2",
+     "qty": "4",
+     "action": "From below into carrier inserts",
+     "pts": [
+      [
+       589.6,
+       280.0
+      ],
+      [
+       575.2,
+       365.6
+      ],
+      [
+       661.6,
+       326.4
+      ],
+      [
+       502.4,
+       318.4
+      ]
+     ]
+    },
+    {
+     "id": "B12",
+     "qty": "1",
+     "action": "SS-5 on pedestal",
+     "pts": [
+      [
+       662.4,
+       332.8
+      ]
+     ]
+    },
+    {
+     "id": "F10",
+     "qty": "2",
+     "action": "Through switch and wall",
+     "pts": [
+      [
+       662.4,
+       332.8
+      ]
+     ]
+    },
+    {
+     "id": "F11",
+     "qty": "2",
+     "action": "Drop into nut channels",
+     "pts": [
+      [
+       662.4,
+       332.8
+      ]
+     ]
+    }
+   ],
+   "wires": [],
+   "n": 9
+  },
+  {
+   "title": "Thrust stack",
+   "img": "stepB04.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Bearing grease",
+   "notes": [
+    "Grease the needle bearing so the washers stay put.",
+    "B6 is not fitted here: it comes with the hub (step 1)."
+   ],
+   "callouts": [
+    {
+     "id": "B5",
+     "qty": "2",
+     "action": "Washer below and above",
+     "pts": [
+      [
+       582.4,
+       246.4
+      ],
+      [
+       582.4,
+       253.6
+      ]
+     ]
+    },
+    {
+     "id": "B4",
+     "qty": "1",
+     "action": "Between washers, greased",
+     "pts": [
+      [
+       582.4,
+       250.4
+      ]
+     ]
+    }
+   ],
+   "wires": [],
+   "n": 10
+  },
+  {
+   "n": 11,
+   "title": "Populate the floor",
+   "img": "step10.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Hex keys, Phillips #0/#1",
+   "notes": [],
+   "callouts": [
+    {
+     "id": "F3",
+     "qty": "8",
+     "action": "Stack 2 per corner into floor inserts",
+     "pts": [
+      [
+       833.6,
+       374.4
+      ],
+      [
+       301.6,
+       400.8
+      ],
+      [
+       592.0,
+       531.2
+      ],
+      [
+       543.2,
+       244.8
+      ]
+     ]
+    },
+    {
+     "id": "B9",
+     "qty": "1",
+     "action": "SD-15",
+     "pts": [
+      [
+       384.0,
+       268.8
+      ]
+     ]
+    },
+    {
+     "id": "F5",
+     "qty": "2",
+     "action": "SD-15 from below",
+     "pts": [
+      [
+       384.0,
+       268.8
+      ]
+     ]
+    },
+    {
+     "id": "B8",
+     "qty": "1",
+     "action": "Raspberry Pi 4",
+     "pts": [
+      [
+       576.8,
+       336.8
+      ]
+     ]
+    },
+    {
+     "id": "F7",
+     "qty": "4",
+     "action": "Pi to bosses",
+     "pts": [
+      [
+       728.0,
+       386.4
+      ],
+      [
+       624.0,
+       454.4
+      ],
+      [
+       729.6,
+       501.6
+      ],
+      [
+       834.4,
+       434.4
+      ]
+     ]
+    },
+    {
+     "id": "B20",
+     "qty": "1",
+     "action": "On Pi SoC",
+     "pts": [
+      [
+       576.8,
+       336.8
+      ]
+     ]
+    },
+    {
+     "id": "B19",
+     "qty": "1",
+     "action": "Plug onto the Pi 40-pin header",
+     "pts": [
+      [
+       676.0,
+       408.0
+      ]
+     ]
+    },
+    {
+     "id": "B7",
+     "qty": "1",
+     "action": "Tic T825",
+     "pts": [
+      [
+       660.0,
+       299.2
+      ]
+     ]
+    },
+    {
+     "id": "F9",
+     "qty": "2",
+     "action": "Tic to bosses",
+     "pts": [
+      [
+       660.0,
+       299.2
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "n": 12,
+   "title": "Panel connectors",
+   "img": "step_panel.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Wrench for panel nuts",
+   "notes": [
+    "Power column left, network centre, service USB-C right."
+   ],
+   "callouts": [
+    {
+     "id": "B13",
+     "qty": "1",
+     "action": "Nut inside",
+     "pts": [
+      [
+       801.6,
+       502.4
+      ]
+     ]
+    },
+    {
+     "id": "B14",
+     "qty": "1",
+     "action": "Snap in from outside",
+     "pts": [
+      [
+       798.4,
+       384.0
+      ]
+     ]
+    },
+    {
+     "id": "B15",
+     "qty": "1",
+     "action": "Nut inside",
+     "pts": [
+      [
+       535.2,
+       388.0
+      ]
+     ]
+    },
+    {
+     "id": "B16",
+     "qty": "1",
+     "action": "Nut inside",
+     "pts": [
+      [
+       552.8,
+       408.0
+      ]
+     ]
+    },
+    {
+     "id": "B21",
+     "qty": "1",
+     "action": "Dust cap on USB-C",
+     "pts": [
+      [
+       552.8,
+       408.0
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "n": 13,
+   "title": "Wiring",
+   "img": "step_wiring.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "Screwdrivers, multimeter",
+   "notes": [
+    "Harnesses W1-W9 come from Section B, already made and labelled.",
+    "SD-15 input screws are the 12 V junction: W1 and W2 rings stacked back-to-back.",
+    "Check polarity at B9 and B7 before power-up."
+   ],
+   "callouts": [],
+   "wires": [
+    {
+     "id": "W1",
+     "a": [
+      464.8,
+      94.4
+     ],
+     "b": [
+      464.0,
+      101.6
+     ],
+     "color": "#d62728"
+    },
+    {
+     "id": "W1",
+     "a": [
+      464.0,
+      101.6
+     ],
+     "b": [
+      348.0,
+      360.0
+     ],
+     "color": "#d62728"
+    },
+    {
+     "id": "W2",
+     "a": [
+      348.0,
+      360.0
+     ],
+     "b": [
+      607.2,
+      236.0
+     ],
+     "color": "#d62728"
+    },
+    {
+     "id": "W3",
+     "a": [
+      348.0,
+      360.0
+     ],
+     "b": [
+      695.2,
+      357.6
+     ],
+     "color": "#ff7f0e"
+    },
+    {
+     "id": "W4",
+     "a": [
+      568.0,
+      227.2
+     ],
+     "b": [
+      808.0,
+      236.8
+     ],
+     "color": "#8c564b"
+    },
+    {
+     "id": "W5",
+     "a": [
+      695.2,
+      357.6
+     ],
+     "b": [
+      568.0,
+      360.0
+     ],
+     "color": "#1f77b4"
+    },
+    {
+     "id": "W6",
+     "a": [
+      567.2,
+      384.0
+     ],
+     "b": [
+      607.2,
+      236.0
+     ],
+     "color": "#2ca02c"
+    },
+    {
+     "id": "W7",
+     "a": [
+      567.2,
+      219.2
+     ],
+     "b": [
+      521.6,
+      227.2
+     ],
+     "color": "#9467bd"
+    },
+    {
+     "id": "W8",
+     "a": [
+      584.8,
+      397.6
+     ],
+     "b": [
+      712.8,
+      242.4
+     ],
+     "color": "#8c564b"
+    },
+    {
+     "id": "W9",
+     "a": [
+      671.2,
+      108.0
+     ],
+     "b": [
+      761.6,
+      236.8
+     ],
+     "color": "#8c564b"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Shell onto floor",
+   "img": "step13.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "2.5 mm hex key",
+   "notes": [
+    "Heads sit in the floor countersinks."
+   ],
+   "callouts": [
+    {
+     "id": "P4",
+     "qty": "1",
+     "action": "Shell onto floor",
+     "pts": [
+      [
+       552.0,
+       344.0
+      ]
+     ]
+    },
+    {
+     "id": "F2",
+     "qty": "4",
+     "action": "From below",
+     "pts": [
+      [
+       594.4,
+       286.4
+      ],
+      [
+       540.8,
+       600.0
+      ],
+      [
+       858.4,
+       457.6
+      ],
+      [
+       276.8,
+       429.6
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "n": 15,
+   "title": "Drive module into base",
+   "img": "step14.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "2 / 2.5 mm hex keys",
+   "notes": [
+    "Feed motor and switch leads down before closing."
+   ],
+   "callouts": [
+    {
+     "id": "P3",
+     "qty": "1",
+     "action": "Deck + drive module into shell",
+     "pts": [
+      [
+       553.6,
+       296.0
+      ]
+     ]
+    },
+    {
+     "id": "F6",
+     "qty": "5",
+     "action": "Into shell top inserts",
+     "pts": [
+      [
+       397.6,
+       419.2
+      ],
+      [
+       476.0,
+       174.4
+      ],
+      [
+       829.6,
+       333.6
+      ],
+      [
+       305.6,
+       284.8
+      ],
+      [
+       659.2,
+       444.0
+      ]
+     ]
+    },
+    {
+     "id": "F2",
+     "qty": "4",
+     "action": "Into standoffs",
+     "pts": [
+      [
+       773.6,
+       296.0
+      ],
+      [
+       361.6,
+       316.8
+      ],
+      [
+       586.4,
+       417.6
+      ],
+      [
+       548.8,
+       195.2
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  },
+  {
+   "n": 16,
+   "title": "Rails and tower",
+   "img": "step15.png",
+   "w": 1136,
+   "h": 722,
+   "tools": "5 mm hex key",
+   "notes": [
+    "Home the base first. Lower the tower; rotate until the tongue drops into B3.",
+    "Then fit the top M8."
+   ],
+   "callouts": [
+    {
+     "id": "F1",
+     "qty": "4",
+     "action": "Into rail T-nuts",
+     "pts": [
+      [
+       572.8,
+       636.0
+      ],
+      [
+       562.4,
+       321.6
+      ],
+      [
+       855.2,
+       453.6
+      ],
+      [
+       280.0,
+       504.0
+      ]
+     ]
+    },
+    {
+     "id": "P1",
+     "qty": "1",
+     "action": "Hub on tower brackets",
+     "pts": [
+      [
+       567.2,
+       267.2
+      ]
+     ]
+    },
+    {
+     "id": "F12",
+     "qty": "8",
+     "action": "Hub to tower brackets",
+     "pts": [
+      [
+       576.8,
+       299.2
+      ],
+      [
+       572.0,
+       270.4
+      ],
+      [
+       462.4,
+       247.2
+      ],
+      [
+       515.2,
+       244.8
+      ],
+      [
+       558.4,
+       184.8
+      ],
+      [
+       563.2,
+       213.6
+      ],
+      [
+       620.0,
+       239.2
+      ],
+      [
+       672.8,
+       236.8
+      ]
+     ]
+    }
+   ],
+   "wires": []
+  }
+ ],
+ "ends": {
+  "W1": "C1 x2 at rocker, C2 x2 at SD-15",
+  "W2": "C2 x2 at SD-15, C3 x2 at Tic",
+  "W3": "C2 x2 at SD-15, soldered at pHAT",
+  "W4": "cable-tie both ends",
+  "W5": "-",
+  "W6": "C4 x4 at Tic",
+  "W7": "soldered + C6 at switch, C5 at Tic (RC, empty, GND)",
+  "W8": "-",
+  "W9": "-"
+ },
+ "labels": {
+  "F": {
+   "F1": "M6\u00d715 + T-nut",
+   "F2": "M4\u00d710 flat",
+   "F3": "M4 standoff 40",
+   "F4": "M3\u00d720 flat",
+   "F5": "M3\u00d710 flat",
+   "F6": "M3\u00d710 pan",
+   "F7": "M2.5\u00d76 pan",
+   "F8": "M2.5\u00d76 self-tap",
+   "F9": "M2\u00d76 self-tap",
+   "F10": "M2\u00d712 pan",
+   "F11": "M2 nut",
+   "F12": "M6 (existing)"
+  },
+  "H": {
+   "H1": "M6",
+   "H2": "M4",
+   "H3": "M3",
+   "H4": "M2.5"
+  },
+  "C": {
+   "C1": "0.187\" FASTON",
+   "C2": "M3 ring",
+   "C3": "Ferrule 0.5",
+   "C4": "Ferrule 0.25",
+   "C5": "Dupont 1\u00d73",
+   "C6": "Heat-shrink",
+   "C7": "Wire"
+  }
+ },
+ "harnesses": [
+  [
+   "W1",
+   "Power in: DC jack to rocker to SD-15 input",
+   "Jack leads + 20 AWG red",
+   "~120 mm total",
+   "DC jack: red (centre +) and black (sleeve) leads",
+   "Rocker: 2x C1 FASTON. SD-15 +Vin / -Vin: 2x C2 ring",
+   [
+    "Cut a 20 AWG red jumper, ~60 mm (rocker to SD-15 +Vin).",
+    "Jack red lead: strip 5 mm, crimp C1 FASTON (rocker IN).",
+    "Jumper: C1 FASTON on one end (rocker OUT), C2 ring on the other (SD-15 +Vin).",
+    "Jack black lead: strip 5 mm, crimp C2 ring (SD-15 -Vin).",
+    "Slide C6 heat-shrink labelled W1 onto each lead before crimping."
+   ]
+  ],
+  [
+   "W2",
+   "Tic power: SD-15 input to Tic VIN / GND",
+   "20 AWG red + black, twisted",
+   "~150 mm",
+   "SD-15 +Vin / -Vin: 2x C2 ring (stacked on W1)",
+   "Tic VIN / GND: 2x C3 ferrule 0.5",
+   [
+    "Cut red and black 20 AWG, 150 mm each; twist ~1 turn per 25 mm.",
+    "SD-15 end: strip 5 mm, crimp C2 rings.",
+    "Tic end: strip 8 mm, crimp C3 ferrules (no bare strands showing).",
+    "Label both ends W2."
+   ]
+  ],
+  [
+   "W3",
+   "Pi power: SD-15 output to pHAT 5V / GND pads",
+   "22 AWG red + black, twisted",
+   "~250 mm",
+   "SD-15 +Vout / -Vout: 2x C2 ring",
+   "pHAT 5V / GND pads: soldered",
+   [
+    "Cut red and black 22 AWG, 250 mm; twist.",
+    "SD-15 end: strip 5 mm, crimp C2 rings.",
+    "pHAT end: strip 3 mm, tin, solder to 5V and GND pads (check pad-to-pin 2 continuity first).",
+    "Heat-shrink label W3."
+   ]
+  ],
+  [
+   "W4",
+   "Tic USB to Pi",
+   "USB micro-B to A, right-angle",
+   "15-20 cm",
+   "Tic micro-USB",
+   "Pi USB-A",
+   [
+    "Off the shelf. Label W4; cable-tie at both ends after install."
+   ]
+  ],
+  [
+   "W5",
+   "Encoder: pHAT Qwiic to AS5600",
+   "Qwiic cable",
+   "200 mm",
+   "pHAT Qwiic port",
+   "AS5600 STEMMA QT",
+   [
+    "Off the shelf. Label W5."
+   ]
+  ],
+  [
+   "W6",
+   "Motor to Tic",
+   "Motor lead (trim)",
+   "as supplied",
+   "Motor connector",
+   "Tic A1 A2 B1 B2: 4x C4 ferrule 0.25",
+   [
+    "Colours: black A1, green A2, red B1, blue B2.",
+    "Meter the lead: black-green and red-blue read a few ohms.",
+    "Trim to length, strip 6 mm, crimp C4 ferrules.",
+    "Label W6."
+   ]
+  ],
+  [
+   "W7",
+   "Limit switch to Tic",
+   "24 AWG twisted pair",
+   "~150 mm",
+   "SS-5 COM / NO: soldered",
+   "Tic RC / GND: C5 Dupont 1x3 (RC, empty, GND)",
+   [
+    "Cut two 24 AWG wires, 150 mm; twist.",
+    "Switch end: slide C6 on, solder COM and NO, shrink over the lugs.",
+    "Tic end: strip 2 mm, crimp Dupont pins, insert: NO to RC slot, COM to GND slot, middle empty.",
+    "Label W7."
+   ]
+  ],
+  [
+   "W8",
+   "Ethernet: RJ45 coupler to Pi",
+   "Cat5e patch",
+   "15 cm",
+   "RJ45 coupler",
+   "Pi Ethernet",
+   [
+    "Off the shelf. Label W8."
+   ]
+  ],
+  [
+   "W9",
+   "Service USB: USB-C coupler to Pi",
+   "USB-C to USB-A",
+   "15-20 cm",
+   "USB-C coupler",
+   "Pi USB-A",
+   [
+    "Off the shelf. Label W9."
+   ]
+  ]
+ ]
+}

@@ -1,63 +1,30 @@
-# Stepper drive: design notes and bench test
+# Stepper drive: design notes
 
-The carousel is driven by a geared stepper through a Pololu Tic T825 (it replaces the earlier Dynamixel servo). The first piece of software is `software/scripts/bench_stepper.py`: read the AS5600 and home switch, inspect the Tic, and make a bounded jog. It does not home, index hotels, or claim closed-loop positioning.
+These notes cover the stepper drive in the [v3 base](../hardware/plate-resort/base/) and the requirements for the control software. For the hardware, wiring and Tic settings, see the base [README](../hardware/plate-resort/base/README.md) and [electronics.md](../hardware/plate-resort/base/electronics.md). Bring-up is step 17 of the [assembly guide](../hardware/plate-resort/base/assembly/index.html).
 
-## Hardware and position model
+## Position model
 
-The controller remains a Raspberry Pi. Use USB to the Tic T825 and Pi I2C bus 1 for the Adafruit AS5600. The switch must be actuated once per **carousel/output revolution**, not once per motor revolution.
+The base uses a STEPPERONLINE 17HS08-1004S (1.0 A/phase) with an HG100 100:1 planetary gearbox. It runs open loop on a Tic T825, with a home switch on the Tic RC input. Confirm the full-step angle and gearbox ratio of your actual motor.
 
-The example motor, STEPPERONLINE 17HS19-1684S-MG100, is rated 1.68 A/phase with a 100:1 gearbox. Its published no-load backlash is at most 45 arcminutes (0.75 degrees), with 5 Nm maximum permissible torque and 10 Nm momentary permissible torque. Confirm the actual motor label before adopting these values. The listing specifies a single shaft: check that your actual motor exposes the rear rotor shaft for the magnet mount; do not assume the example has an accessible rear shaft.
+- With 200 full steps per motor revolution at 1/8 microstepping, there are 1,600 microsteps per motor revolution and 160,000 per tower revolution. A 90° index is 40,000 microsteps, and one tower degree is about 444.4 microsteps.
+- Homing establishes the tower reference. The Tic is configured with RC as the reverse limit switch (pull-up on), and the SS-5 is actuated by a cam once per **tower** revolution. Power loss, a Tic reset, de-energizing or a missed step invalidates the position, and the base must be homed again.
+- Gearbox backlash is not measured. Approach every station from the same direction to keep positions repeatable.
 
-An AS5600 on the motor measures one rotor turn, not absolute carousel position. At exactly 100:1:
+### Encoder (fitted, not yet used)
 
-- One carousel revolution requires 100 motor revolutions.
-- A 90-degree carousel move requires 25 motor revolutions. All four equally spaced stations can therefore have the same raw encoder angle.
-- One encoder count corresponds nominally to 360 / 4096 / 100 = 0.000879 output degrees. This is resolution, not mechanical accuracy.
-- Home establishes an output reference. Continuous encoder unwrapping estimates travel thereafter. Power loss, restart, missed sampling, or unexplained movement invalidates that estimate and requires homing again.
-- Rotor feedback cannot detect gearbox backlash, a loose output coupling, or downstream slip. A consistent final approach direction can improve repeatability; an output-side encoder is needed to measure actual output position directly.
+An AS5600 on the motor's rear shaft (I2C bus 1, address `0x36`, connected through the Qwiic pHAT) measures one rotor turn, not absolute tower position. At 100:1, all four 90° stations read the same raw angle. One count is nominally 360 / 4096 / 100 = 0.000879 tower degrees, which is resolution, not accuracy. The encoder cannot detect backlash or slip downstream of the motor shaft. To use it for stall detection, unwrap it continuously (see requirement 4).
 
-For a verified 200-full-step motor with 1/8 microstepping, use 160,000 commanded microsteps/output revolution and 40,000 per 90 degrees. Confirm the actual full-step angle and actual gearbox ratio. Do not reuse the old 4096 servo counts/revolution as the motor command scale.
+## Legacy bench script
 
-## Wiring
-
-See [hardware/plate-resort/electronics.md](../hardware/plate-resort/electronics.md).
-
-## Initial setup and commands
-
-1. Stop the plate-resort server and close any other program controlling this motor. Clear the carousel and start unloaded if practical. Keep motor power within reach.
-2. Install the official Pololu Tic software for the Pi's OS/architecture and ensure `ticcmd --list` works. Record the T825 serial number. Windows can configure the Tic first if needed.
-3. In Tic Control Center select Serial / I2C / USB control. Set 1/8 microstepping, starting speed zero, conservative nonzero acceleration/deceleration, and a modest current limit (for example 500 mA for an unloaded initial check). Increase only after checking the actual motor rating, load, and temperature. The T825's approximately 1.5 A/phase continuous capability without extra cooling is below the example motor's 1.68 A rating; do not blindly enter 1.68 A or copy the old servo's 2000 mA current setting.
-4. Keep safe start enabled and command timeout enabled at 1000 ms. Disable automatic homing for this bench setup. Save settings, then close Tic Control Center: it sends timeout keepalives and would interfere with testing the script's watchdog behavior.
-5. Enable I2C using `sudo raspi-config`. On Raspberry Pi OS install `python3-venv`, `python3-gpiozero`, and `python3-lgpio` with apt. Create a separate environment from the repository root:
-
-```bash
-python3 -m venv --system-site-packages .venv-stepper
-source .venv-stepper/bin/activate
-python -m pip install smbus2
-python software/scripts/bench_stepper.py watch --seconds 30
-```
-
-Expected: magnet detected true; weak/strong false. Press/release the switch and verify `home_active_or_wire_open` changes false/true/false. Disconnecting one switch wire should also produce true. The displayed angle is **motor shaft degrees**, never output degrees. Watch mode does not command the Tic and does not stop motion initiated by another controller.
-
-```bash
-ticcmd --list
-python software/scripts/bench_stepper.py status --serial YOUR_SERIAL
-python software/scripts/bench_stepper.py jog --serial YOUR_SERIAL --steps 100 --allow-motion
-python software/scripts/bench_stepper.py jog --serial YOUR_SERIAL --steps -100 --allow-motion
-python software/scripts/bench_stepper.py stop --serial YOUR_SERIAL
-```
-
-Jog uses a temporary bench zero, caps speed at 100 microsteps/second, and accepts at most 200 microsteps either way. With 200 full steps/revolution and 1/8 mode, 100 microsteps is 22.5 motor degrees and 0.225 output degrees. Compare initial/final raw angle modulo 360; backlash may absorb output travel. The script does not change current limit, microstep mode, or acceleration settings. A five-second jog window may end before arrival if configured acceleration is very low; inspect status and encoder readings rather than interpreting exit code zero as a positioning pass.
-
-Jog rejects an initially active switch and cannot back away from it. Move the test switch/cam clear with motor power off before retrying. During jogging, missing/weak/strong magnet, switch activation, or I2C failure aborts. Ctrl+C, completion, and exceptions attempt halt then de-energize; holding torque is released. USB failure can prevent these commands, so the independently configured Tic command timeout is required. This bench program is not a safety-rated stop or continuous encoder supervisor.
+`software/scripts/bench_stepper.py` predates v3. It expects an NC home switch on Pi GPIO17, and in v3 the switch is on the Tic, so its `watch` and `jog` modes report the switch as open and refuse to jog. Its `status` and `stop` modes and the AS5600 decoding still apply. For v3, use `software/scripts/bringup.py` instead.
 
 ## Software design requirements
 
-These requirements guide the server in `software/`. The Dynamixel code they replace has been deleted; see git history before the `restructure/oshw` branch.
+These requirements guide the server in `software/`. The Dynamixel code they replace has been deleted; it is in the git history before commit `c62b80e`.
 
 ### 1. Separate hardware from carousel behavior
 
-Keep Tic transport, AS5600 reader, and home-switch input in separate driver modules. Carousel operations (`home`, `move_to_station`, `move_to_angle`, `stop`, status) sit above them and never touch registers directly.
+Keep the Tic transport and the AS5600 reader in separate driver modules. In v3 the home-switch state comes from the Tic status. Carousel operations (`home`, `move_to_station`, `move_to_angle`, `stop`, status) sit above them and never touch registers directly.
 
 Use explicit configuration for Tic serial, full steps/revolution, microstep divisor, exact gear ratio, home direction, home offset, switch polarity, motor/encoder direction, speed in output degrees/second, acceleration, deadlines, and encoder discrepancy limits. Support configurable station names with evenly spaced positions and optional explicit calibrated angles. Do not carry forward the old servo's 19-degree offset without calibration.
 
@@ -69,21 +36,21 @@ Stop must preempt an active move rather than wait behind its lock. Report discon
 
 ### 3. Implement bounded homing
 
-First verify that the switch cam identifies one output reference and that unlimited rotation is mechanically permitted. If initially active, back off within a distance/time bound; seek the switch slowly within at most a configured output revolution plus margin; stop; back off until released; reapproach at crawl speed; debounce at rest; establish zero and apply calibrated station offset. Every phase needs timeout and travel bounds, cancellation, and sensor checks. Missing, stuck, or bouncing switches must fail explicitly.
+v3 homes on the Tic itself: RC is the reverse limit switch, and the Tic's homing routine seeks it. The software must still put bounds around homing. Command the Tic home with a deadline and verify that it reports itself homed. Then back off, re-approach at crawl speed if repeatability requires it, and apply the calibrated column offsets. Missing, stuck or bouncing switches must fail explicitly, as must a home that does not complete within one tower revolution plus a margin.
 
-Evaluate moving the switch to a dedicated Tic limit input for controller-local response and its built-in homing facility. That requires different wiring and software from this Pi-GPIO bench setup. A cyclic home cam is not an end-of-travel stop: permanently assigning a directional limit may block normal passage through zero, so validate this behavior before choosing that architecture. Do not enable startup homing automatically on a loaded machine.
+A cyclic home cam is not an end-of-travel stop. Check that the reverse limit setting does not block normal rotation through zero in the reverse direction outside homing. If it does, either always travel forward or stop treating the switch as a limit outside homing. Never home automatically at startup on a loaded machine.
 
 ### 4. Motion and encoder supervision
 
 Convert output targets to microsteps, with explicit wrap/travel policy and one consistent final approach direction where mechanically possible. Continuously unwrap AS5600 rotor angles and compare encoder displacement to commanded motion with calibrated sign and tolerances. Fault on stale samples, magnetic faults, excessive following error, or inconsistent home reference. Do not repeatedly retry a stall by increasing current.
 
-Use actual timestamps and a maximum allowed motor speed to bound unwrapping: motor travel between valid samples must stay below half a turn, with substantial margin. At the old approximate 23 output degrees/second and 100:1, the motor runs about 383 rpm; half a turn takes only about 78 ms. Ordinary Pi scheduling or a subprocess can miss that deadline. The bench script intentionally does not unwrap or certify position. Use a persistent native USB transport and a dedicated sampling loop in production; if measured worst-case delays are inadequate, move encoder tracking to a microcontroller or use an output-side sensor. Never infer missed full turns from the same step command used to detect stalls.
+Use actual timestamps and a maximum allowed motor speed to bound unwrapping: motor travel between valid samples must stay below half a turn, with substantial margin. At 23 tower degrees/second and 100:1, the motor runs about 383 rpm, so half a turn takes only about 78 ms. Ordinary Pi scheduling or a subprocess can miss that deadline. The bench script intentionally does not unwrap or certify position. Use a persistent native USB transport and a dedicated sampling loop in production; if measured worst-case delays are inadequate, move encoder tracking to a microcontroller or use an output-side sensor. Never infer missed full turns from the same step command used to detect stalls.
 
 ### 5. Acceptance and deployment
 
 Add offline tests for unit conversion, wrap boundaries, variable station counts, encoder alias/staleness, home switch stuck/missing, disconnect during motion, concurrent commands, stop preemption, and restart requiring rehome. Test hardware home repeatability, all station approaches, full travel, cable clearance, disconnects, stall detection, and motor/driver temperature under representative load.
 
-Measure carousel accuracy independently at the output. The existing 0.5-degree tolerance is not guaranteed by motor-side sensing and a gearbox specified at up to 0.75-degree backlash. Agree on measured positioning acceptance before enabling plate transfers. Report telemetry the Tic cannot measure (such as winding current or motor temperature) as unavailable, not fabricated equivalents.
+Measure carousel accuracy independently at the output. The existing 0.5-degree tolerance is not guaranteed by motor-side sensing, because gearbox backlash is not measured (confirm the HG100 backlash specification). Agree on measured positioning acceptance before enabling plate transfers. Report telemetry the Tic cannot measure (such as winding current or motor temperature) as unavailable, not fabricated equivalents.
 
 ## References
 
@@ -91,4 +58,3 @@ Measure carousel accuracy independently at the output. The existing 0.5-degree t
 - [Pololu limit switches and homing](https://www.pololu.com/docs/0J71/4.14)
 - [Adafruit AS5600 pinouts](https://learn.adafruit.com/adafruit-as5600-magnetic-angle-sensor/pinouts)
 - [AS5600 manufacturer datasheet hosted by Adafruit](https://cdn-learn.adafruit.com/assets/assets/000/138/130/original/Magnetic_Rotary_Position_Sensor_AS5600_Datasheet.pdf)
-- [Example motor specifications](https://www.omc-stepperonline.com/nema-17-stepper-motor-bipolar-l-48mm-w-gear-ratio-100-1-mg-series-planetary-gearbox-17hs19-1684s-mg100)

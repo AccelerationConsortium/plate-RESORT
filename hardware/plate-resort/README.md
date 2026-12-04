@@ -1,22 +1,20 @@
 # Plate Resort hardware
 
-The Plate Resort is a motorized turntable that carries four [plate hotel](../plate-hotel/) towers of 20 trays each, so it holds 80 well plates. A Raspberry Pi drives a geared stepper motor that rotates the selected tower to a fixed pickup position for a robot arm.
+The Plate Resort is a rotating base that carries a tower of four [plate hotels](../plate-hotel/). The base indexes the tower so the selected hotel column faces a fixed pickup position for a robot arm.
 
-> **Status:** Rev B is in progress. Rev A used a Dynamixel servo, and the drive is being changed to a stepper with a Tic T825 controller. The mechanical parts carry over from Rev A. The motor mount and hub need redesigning (E7 in the BOM).
+| Folder | Contents | Status |
+| --- | --- | --- |
+| [`base/`](base/) | v3 drive base: turntable, stepper, Tic T825, Raspberry Pi, power and panel. Contains the assembly guide, BOM and electronics. | **Current** |
+| [`tower/`](tower/) | Four hotel columns on 1 m DIN rails with rail adapters, regrip plates and top bearing | Carried over from Rev A |
 
-## Contents
+## Build order
 
-| File | Contents |
-| --- | --- |
-| [`bom.csv`](bom.csv) | Bill of materials: purchased parts (`A`), electronics (`E`) and printed parts (`B`) |
-| [`electronics.md`](electronics.md) | Electronics parts, wiring, and the encoder/home-switch setup |
-| [`cad/`](cad/) | STEP and Fusion 360 source files. **TODO: add.** |
-| [`print/`](print/) | STL/3MF files for the housing, rail adapters, regrip plates and top bearing. **TODO: add.** |
+1. Build the tower's hotel columns ([tower/](tower/)).
+2. Build the base ([base/](base/), steps 1 to 15 of the assembly guide).
+3. Mount the base on the frame rails, home it, then lower the tower onto the hub (step 16).
+4. Bring up the base (step 17).
 
-## Build overview
+## Revision history
 
-1. Print the parts. The three bottom-housing parts are printed at 100% infill. See `bom.csv` for weights and layer heights.
-2. Build four hotel towers on 1 m DIN rails, with 20 trays each. Follow the [plate hotel guide](../plate-hotel/), using the resort-tower configuration.
-3. Assemble the bottom housing, the bearing and the motor mount. **TODO: write the step-by-step guide and add photos.**
-4. Wire the electronics as described in [`electronics.md`](electronics.md).
-5. Run the bench checks in [`docs/stepper-design-notes.md`](../../docs/stepper-design-notes.md) before attaching the towers.
+- **Rev A:** Dynamixel servo drive in a printed three-part bottom housing. Retired.
+- **v3 base:** geared stepper with a Tic T825, an Oldham coupling, a 6807 radial bearing plus a needle thrust stack, and a home switch on the Tic. It is a drop-in replacement under the existing tower, and the tower height is unchanged.

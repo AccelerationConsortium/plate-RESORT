@@ -1,0 +1,50 @@
+ref,category,vendor,part_number,description,qty,unit_cost,currency,notes
+P1,printed,,,"turntable_hub",1,,,takes 8x H1; carries B6 on its journal
+P2,printed,,,"turntable_carrier",1,,,takes 4x H2
+P3,printed,,,"base_deck",1,,,
+P4,printed,,,"base_shell (80 mm)",1,,,takes 5x H3 + 4x H2
+P5,printed,,,"base_floor (6.2 mm)",1,,,takes 4x H2 + 4x H4
+P6,printed,,,"as5600_encoder_mount",1,,,
+B1,motion,STEPPERONLINE,17HS08-1004S + HG100,"NEMA 17 stepper, 1.0 A, 100:1 planetary gearbox",1,,,
+B2,motion,McMaster-Carr,9889T2,"Oldham coupling hub, 8 mm clamp",1,,,
+B3,motion,McMaster-Carr,59985K63,"Oldham coupling disc, acetal",1,,,
+B4,bearing,McMaster-Carr,5909K22,"Needle thrust bearing, 55x78x3 mm",1,,,
+B5,bearing,McMaster-Carr,5909K82,"Thrust washer, 55x78x1 mm",2,,,
+B6,bearing,McMaster-Carr,6656K216,"6807-2Z radial ball bearing",1,,,
+B7,electronics,Pololu,,"Tic T825 stepper controller",1,,,
+B8,electronics,Raspberry Pi,,"Raspberry Pi 4",1,,,
+B9,electronics,Mean Well,SD-15A-5,"DC-DC converter, 12 V in, 5 V out",1,,,trim to 5.1 V
+B10,electronics,Adafruit,6357,"AS5600 magnetic angle sensor board (STEMMA QT)",1,,,
+B11,electronics,,TODO,"Magnet, 1/4 in, diametrically magnetized",1,,,
+B12,electronics,Omron,SS-5,"Microswitch (home switch)",1,,,
+B13,electronics,Tensility,10-03609,"DC barrel jack, panel mount",1,,,
+B14,electronics,,TODO,"Rocker switch (19.2 x 13.2 mm cutout)",1,,,confirm part; CAD model oversized
+B15,electronics,,RCP-5SPFFH,"RJ45 panel coupler",1,,,
+B16,electronics,,TODO,"USB-C F-F panel coupler",1,,,
+B18,electronics,Bel,SWI36-12-N-P5,"12 V 3 A wall adapter, 5.5 x 2.1 mm, centre +",1,,,
+B19,electronics,SparkFun,,"Qwiic pHAT v2.0",1,,,
+B20,electronics,,,"Pi SoC heatsink",1,,,
+B21,electronics,,,"Dust cap, USB-C",1,,,
+H1,insert,,,"M6 heat-set insert",8,,,hub
+H2,insert,,,"M4 heat-set insert",12,,,carrier 4; shell 4; floor 4
+H3,insert,,,"M3 heat-set insert",5,,,shell top
+H4,insert,,,"M2.5 heat-set insert",4,,,floor Pi bosses
+F1,fastener,,,"M6x15 SHCS + T-nut",4,,,base to frame rails
+F2,fastener,,,"M4x10 flat head",16,,,gearbox 4; deck-carrier 4; floor-shell 4; deck-standoffs 4
+F3,fastener,,,"M4 M-F hex standoff, 40 mm, 6 mm stud",8,,,2 per corner
+F4,fastener,,,"M3x20 flat head",2,,,encoder mount (replaces one diagonal pair of motor screws)
+F5,fastener,,,"M3x10 flat head",2,,,SD-15
+F6,fastener,,,"M3x10 pan head",5,,,deck to shell
+F7,fastener,,,"M2.5x6 pan head",4,,,Pi
+F8,fastener,,,"M2.5x6 pan head, self-tapping",4,,,AS5600
+F9,fastener,,,"M2x6 pan head, self-tapping",2,,,Tic
+F10,fastener,,,"M2x12 pan head",2,,,SS-5
+F11,fastener,,,"M2 nut",2,,,SS-5
+F12,fastener,,,"M6 screw",8,,,hub to tower brackets; reused from the existing tower
+C1,consumable,,,"0.187 in insulated FASTON receptacle",2,,,W1
+C2,consumable,,,"Insulated ring terminal, M3 / #4-6, 22-18 AWG",6,,,W1 W2 W3
+C3,consumable,Mouser,651-3201369,"Ferrule, 0.5 mm2",2,,,W2
+C4,consumable,Mouser,651-3203024,"Ferrule, 0.25 mm2",4,,,W6
+C5,consumable,,,"Dupont 1x3 housing + 2 female crimp pins",1,,,W7
+C6,consumable,,,"Heat-shrink, assorted",,,,
+C7,consumable,,,"Hookup wire, 20 / 22 / 24 AWG, red + black",,,,
