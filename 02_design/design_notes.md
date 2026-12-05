@@ -126,3 +126,9 @@ To settle: the print material; temperatures after an hour powered with the housi
 (Pi CPU from `vcgencmd measure_temp`, motor body and carrier with a thermocouple or IR
 thermometer); whether the hold current can be lowered when the tower is stationary (the
 100:1 gearbox may hold position by itself).
+
+**Material (kc, 2026-12-05): the base parts are printed in PLA.** The heat question above is
+therefore a real risk for the carrier and the deck centre, not a formality. Agent's
+proposal, in order: measure the carrier and motor temperature after an hour powered and
+closed; lower the hold current when stationary; if the carrier still runs above about
+40 to 45 C, print the carrier (and, if needed, the deck) in PETG or ASA. Not decided.
