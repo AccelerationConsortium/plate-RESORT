@@ -23,8 +23,8 @@ base,B11,HWX new,not identified,"Magnet, 1/4 in, diametrically magnetized",1,,,C
 base,B12,ECX new,new,"Microswitch, SS-5",1,Omron,SS-5,CONFIRM exact variant (lever type); terminal markings looked swapped at bring-up
 base,B13,ECJ new,new,"DC barrel jack, panel mount, 5.5 x 2.1 mm",1,Tensility,10-03609,model in CAD
 base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD model is named SW-R2-1A-F-1-0 and is oversized; CONFIRM part
-base,B15,ECJ new,new,"RJ45 panel coupler",1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
-base,B16,ECJ new,not identified,"USB-C F-F panel coupler",1,,,CONFIRM part
+base,B15,ECJ new,new,RJ45 panel coupler,1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
+base,B16,ECJ new,not identified,USB-C F-F panel coupler,1,,,CONFIRM part
 base,B18,ECP new,new,"Wall adapter, 12 V 3 A, 5.5 x 2.1 mm centre positive",1,Bel (CUI),SWI36-12-N-P5,ghost design
 base,B19,ECM-0003,in library,"Adapter board, Qwiic SHIM",1,SparkFun,DEV-15794,replaces the Qwiic pHAT (SDA-SCL short found at bring-up)
 base,B20,ECF new,not identified,"Heatsink, Pi SoC",1,,,CONFIRM part; must suit the Pi 5
@@ -55,15 +55,17 @@ base,C5,ECJ new,new,"Dupont housing, 1 x 3, with 2 female crimp pins",1,,,
 base,C6,ECW new,new,"Heat-shrink, assorted",as needed,,,ghost design
 base,C7,ECW new,new,"Hookup wire, 20 / 22 / 24 AWG",as needed,,,ghost design; one PN per gauge if they are bought apart
 base,F1,,move,"M6 x 15 screw + T-nut, base to frame",4,,,frame is out of scope: installation hardware, not a base BOM line
-base,,,drop,"Perfboard FIT0203 and TMC5160 breakout",,,,in the Fusion OTS folder but not on the unit: CONFIRM unused
-tower,B1,PST-0007,custom new,Well plate tray,40,,,10 per rail. DECIDE which design: plate hotel v11 or plate RESORT v8
+base,,,drop,Perfboard FIT0203 and TMC5160 breakout,,,,in the Fusion OTS folder but not on the unit: CONFIRM unused
+tower,B1,PST-0007,custom new,"Well plate tray stack, 5 trays, 50 mm pitch",8,,,"2 per rail. Fusion well_plate_tray_multiple, configuration '5 trays' (253 mm tall: prints on the H2S, over the P1S 250 mm limit)"
+tower,,PST-0009,custom new,"Well plate tray stack, 2 trays, 50 mm pitch",0,,,"Fusion well_plate_tray_multiple, configuration '2 trays'; not used in the default tower"
+tower,,PST-0010,custom new,"Well plate tray, single",0,,,"plate hotel well_plate_tray v11, its own design (kc 2026-12-05); not used in the default tower"
 tower,B5,PST-0008,custom new,Rail adapter,4,,,Fusion '4 channel 8020 rail adapter' v9
 tower,A8,HWX new,new,"Extrusion, 25 mm square, 2 ft",1,McMaster-Carr,4633N79,
 tower,A7,HWX new,new,"DIN 3 rail, 600 mm",4,McMaster-Carr,8961K96,
 tower,A6,HWX new,new,"Gusset, single, closed, 25 mm rail",4,McMaster-Carr,4844N111,4844N123 is interchangeable
-tower,A9,HWN new,new,"Coupling nut, M6, 18 mm",80,McMaster-Carr,93590A106,2 per tray
-tower,A12,HWB-0028,in library,"Screw, M6 x 10 mm, flat head",80,McMaster-Carr,92125A234,2 per tray
-tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",80,McMaster-Carr,92095A224,2 per tray
+tower,A9,HWN new,new,"Coupling nut, M6, 18 mm",80,McMaster-Carr,93590A106,2 holes per tray on the stack (10 per stack). CONFIRM how many are used per stack: kc expects fewer screws than 2 per tray
+tower,A12,HWB-0028,in library,"Screw, M6 x 10 mm, flat head",80,McMaster-Carr,92125A234,2 holes per tray on the stack (10 per stack). CONFIRM how many are used per stack: kc expects fewer screws than 2 per tray
+tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",80,McMaster-Carr,92095A224,2 holes per tray on the stack (10 per stack). CONFIRM how many are used per stack: kc expects fewer screws than 2 per tray
 tower,A11,HWB-0033,in library,"Screw, M6 x 15 mm, button head",16,McMaster-Carr,92095A128,qty from the 1 m BOM: CONFIRM for 600 mm
 tower,A10,HWS new,new,"Spacer, M6, 1/4 in, nylon",16,McMaster-Carr,94639A569,qty from the 1 m BOM: CONFIRM
 tower,A17,HWN-0011,in library,"Heat-set insert, M6",20,McMaster-Carr,94180A371,qty from the 1 m BOM: CONFIRM
