@@ -161,3 +161,26 @@ Points from the agent, none verified on the unit:
   parts mounted on the floor, away from the carrier. The Pi 5 is the part to watch
   (`vcgencmd measure_temp`); a fan-cooled heatsink is the fix if it runs above about 70 C,
   and has to fit under the HAT that is chosen.
+
+**kc, 2026-12-05 (follow-up):**
+
+- A **holding-torque state** may be needed while a robot move, or anything else touching
+  the tower, is expected.
+- **Rotation speed is limited** so that a motor turn is never missed.
+- A **temperature sensor** will go inside the base as a check of the internal temperature;
+  it can be done along with the bring-up.
+
+Agent's proposals for these, not decided:
+
+- Three motor states: *moving* (full current), *holding* (energized, possibly at a lower
+  current, while an interaction is expected) and *released* (off). The control software
+  exposes hold and release, or holds for a set time after each move.
+- Turn counting by polling needs less than half a motor turn between two encoder reads,
+  so the limit depends on the polling rate (at 50 reads a second with a factor of two in
+  hand: 12.5 motor turns a second, 7.5 tower turns a minute). A stalled read loop is a
+  larger risk than speed. More robust: take the turn number from the Tic's step position
+  and use the encoder only for the fraction of a turn; if the two disagree by more than
+  about a quarter of a motor turn, steps were lost: stop and rehome.
+- Temperature: put the sensor under the deck near the carrier (the warmest air, and the
+  PLA that carries the load); log it and the Pi's CPU temperature in `bringup.py` at the
+  start and end of the load test, plus a closed-housing soak of about an hour.
