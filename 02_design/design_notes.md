@@ -18,24 +18,35 @@ not fit as designed. kc: redesign at the same 80 mm height, or scrap them.
    deep beam towards the corners.
 4. Floor corners, M6 screws, frame extrusions.
 
-The standoffs sit about 25 to 30 mm inside the corners, in parallel with step 3, the
-strongest part of the path. They do not shorten the deck span in step 2. They also compete
-with the printed shell: two standoffs are exactly 80 mm, the shell is 80 mm plus or minus
-print tolerance, and the screws bend the deck to close the difference.
+**Simulation, 2026-12-05 (`analysis/base_load_fea/`):** the agent's first reading, that the
+standoffs add almost nothing, was wrong. The deck is a 6 mm plate spanning about 260 mm, and
+the standoffs sit 95 mm from the centre, well inside the wall, so they shorten the span.
+
+| At 20 kg, centred | Without standoffs | With standoffs |
+|---|---|---|
+| Sag at the bearing seat | 0.55 to 0.70 mm | 0.27 to 0.28 mm |
+| Share of the load in the standoffs | 0 | 58 to 66 % |
+| Peak stress in the printed parts | 4 to 5 MPa | 4 to 6 MPa |
+
+Double the values for 40 kg. Strength is not a concern either way. The standoffs halve the
+sag and take most of the load off the printed parts, which matters for creep under a load
+that stays on for months. The model assumes E = 2200 MPa and solid parts; with the real
+infill the sag is larger. Tilt under an off-centre load was not simulated.
 
 **Options:**
 
 | Option | Change | Cost |
 |---|---|---|
-| Scrap (agent's recommendation) | Remove 8 standoffs, 4 inserts, 4 screws; delete the holes at the next reprint | 16 fewer parts |
-| Keep, screw from below (kc: "maybe ok") | Female-female standoff, flat-head M4 up through the floor; one 80 mm standoff per corner, or a 40 mm female-female under an existing male-female | Floor holes become countersunk clearance holes |
+| Keep, screw from below (agent's recommendation after the simulation; kc: "maybe ok") | Female-female standoff, flat-head M4 up through the floor; one 80 mm standoff per corner, or a 40 mm female-female under an existing male-female | Floor holes become countersunk clearance holes |
+| Scrap, stiffen the deck instead | Thicker deck or ribs under it (stiffness goes with thickness cubed: 8 mm is about 2.4 times 6 mm) | Deck reprint; printed parts still carry the whole load |
+| Scrap, change nothing | Remove 8 standoffs, 4 inserts, 4 screws | About twice the sag |
 
-**Not verified:** deck thickness and ribs; where the M6 frame holes sit relative to the
-shell wall; a source for an 80 mm female-female M4 standoff.
+**Not verified:** the print material and infill; a source for an 80 mm female-female M4
+standoff; how the standoff height and the printed shell height share load with real
+tolerances.
 
-**How to settle it:** rerun the load test in `software/scripts/bringup.py` on the built unit
-with the standoffs removed, and compare hub sag and wobble. A simulation was started and
-stopped (section 4).
+**Check on the unit:** the load test in `software/scripts/bringup.py` with and without the
+standoffs, measuring hub height with a dial indicator or calipers.
 
 ## 2. Self-tapping screws (BOM F8 AS5600, F9 Tic)
 
@@ -86,6 +97,7 @@ Total: about 17 kg with standard plates, about 33 to 37 kg with full deep-well p
 figure of 20 kg covers standard plates. If deep-well plates are in scope, the design load is
 about 40 kg.
 
-**Simulation:** an Ansys Mechanical run (carrier, deck, shell, floor from the as-found STEP)
-was started on 2026-12-05 and stopped: kc's computer had to be restarted during it. The
-computer has 15.5 GB of memory and Fusion was open. No result exists.
+**Simulation:** a first Ansys Mechanical run on 2026-12-05 was stopped because kc's
+computer had to be restarted during it (15.5 GB of memory, Fusion open). A smaller run
+with Gmsh and the MAPDL solver, memory-capped and with Fusion closed, completed the same
+day: see section 1 and `analysis/base_load_fea/`.

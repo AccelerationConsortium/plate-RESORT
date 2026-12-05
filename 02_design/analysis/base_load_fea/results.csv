@@ -1,0 +1,5 @@
+case,deck_shell_joint,standoffs,load_kg,seat_sag_mm,deck_sag_at_standoff_mm,stress_deck_mpa,stress_shell_mpa,stress_floor_mpa,stress_carrier_mpa,standoff_force_each_n,share_of_load_in_standoffs
+b1s0,bonded,no,20,0.55,0.17,4.0,3.3,2.3,2.3,0,0
+b1s1,bonded,yes,20,0.27,0.05,5.9,1.4,3.9,1.8,28 to 29,0.58
+b0s0,resting + 5 screws,no,20,0.70,0.25,4.8,3.6,2.6,2.6,0,0
+b0s1,resting + 5 screws,yes,20,0.28,0.06,6.3,1.7,4.2,1.8,32 to 33,0.66
