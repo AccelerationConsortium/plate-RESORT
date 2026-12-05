@@ -26,7 +26,7 @@ base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD m
 base,B15,ECJ new,new,RJ45 panel coupler,1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
 base,B16,ECJ new,not identified,USB-C F-F panel coupler,1,,,CONFIRM part
 base,B18,ECP new,new,"Wall adapter, 12 V 3 A, 5.5 x 2.1 mm centre positive",1,Bel (CUI),SWI36-12-N-P5,ghost design
-base,B19,ECM-0003,in library,"Adapter board, Qwiic SHIM",1,SparkFun,DEV-15794,replaces the Qwiic pHAT (SDA-SCL short found at bring-up)
+base,B19,ECM new,new,"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,SparkFun,DEV-15945,"kc 2026-12-05: keep the pHAT, not the Qwiic SHIM; the 5 V supply feeds the Pi through it. The first one had an SDA-SCL short. No CAD model yet"
 base,B20,ECF new,not identified,"Heatsink, Pi SoC",1,,,CONFIRM part; must suit the Pi 5
 base,B21,ECJ new,not identified,"Dust cap, USB-C",1,,,CONFIRM part
 base,,ECX-0001,in library,"Memory card, microSD 64 GB",1,SanDisk,SDSQXCU-064G-GN6MA,missing from the old BOM; CONFIRM the card in the unit; ghost design
@@ -34,18 +34,19 @@ base,W5,ECW new,new,"Cable, Qwiic, 200 mm",1,,,ghost design; ECW-0001 (100 mm) i
 base,W8,ECW new,new,"Patch cable, Cat5e, 15 cm",1,,,ghost design; CONFIRM part
 base,W9,ECW new,new,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,ghost design; CONFIRM part
 base,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,hub
-base,H2,HWN-0009,in library,"Heat-set insert, M4",12,E-Z LOK,TH-M40-SV,CONFIRM the inserts fitted are this type (hole size differs by make)
+base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4, shell 4 (floor 4 removed: standoffs are screwed from below). CONFIRM the inserts fitted are this type (hole size differs by make)"
 base,H3,HWN-0008,in library,"Heat-set insert, M3",5,E-Z LOK,TH-M30-SV,CONFIRM as H2
-base,H4,HWN-0007,in library,"Heat-set insert, M2.5",4,McMaster-Carr,94180A321,
-base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",16,McMaster-Carr,,
-base,F3,HWS new,not identified,"Standoff, M4 male-female, 40 mm, 6 mm stud",8,,,CONFIRM part; Rev A used McMaster 95947A071 (F-F 40 mm)
+base,H4,HWN-0007,in library,"Heat-set insert, M2.5",8,McMaster-Carr,94180A321,"floor Pi bosses 4; encoder mount 4, pressed in from the back (replaces the self-tapping screws)"
+base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",20,McMaster-Carr,,"gearbox 4, deck-carrier 4, floor-shell 4, deck-standoffs 4, floor-standoffs 4 from below"
+base,F3a,HWS new,new,"Standoff, M4 female-female, 40 mm",4,McMaster-Carr,95947A071,"kc 2026-12-05: lower standoff, screwed from under the floor. CONFIRM part (Rev A used this number). No CAD model yet"
+base,F3b,HWS new,not identified,"Standoff, M4 male-female, 40 mm",4,,,"upper standoff, stud into F3a; kc has these. CONFIRM part. No CAD model yet"
 base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,
 base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",2,McMaster-Carr,,
 base,F6,HWB-0012,in library,"Screw, M3 x 10 mm, button head",5,McMaster-Carr,,old BOM says pan head; button head is the library's equivalent
 base,F7,HWB-0003,in library,"Screw, M2.5 x 6 mm, pan head",4,McMaster-Carr,,Pi
-base,F8,HWB new,new,"Screw, M2.5 x 6 mm, pan head, self-tapping",4,,,AS5600; as built. Skill says no self-tapping: note for a later iteration
-base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,Tic; as F8
-base,F10,HWB new,new,"Screw, M2 x 12 mm, pan head",2,,,SS-5; HWB-0002 (M2 x 10 socket head) if 10 mm reaches
+base,F8,HWB new,new,"Screw, M2.5 x 8 mm, pan head",4,,,AS5600 into the encoder-mount inserts. M2.5 x 6 gives only 1 mm of thread. CAD shows M2.5 x 6 (HWB-0003) as a placeholder
+base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"
+base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
 base,C1,ECJ new,new,"FASTON receptacle, 0.187 in, insulated",2,TE,2-520182-2,MPN from the CAD model name; CONFIRM
 base,C2,ECJ new,new,"Ring terminal, M3, 22-18 AWG, insulated",6,,,qty changes with the new 5 V path
@@ -69,7 +70,7 @@ tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",32,McMaster-Carr,
 tower,A11,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,"rail to adapter, 4 per adapter; 15 mm reaches the insert exactly in the model"
 tower,A10,HWS new,new,"Spacer, M6, 1/4 in, nylon",8,McMaster-Carr,94639A569,"between adapter and rail, 4 per adapter"
 tower,A17,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"in the adapter diagonal faces, 4 per adapter"
-tower,,HWB new,not identified,"Screw, M6, flat head + T-slot nut, adapter to extrusion",8,,,"4 countersunk holes per adapter; not modelled. Rev A used 92125A242: CONFIRM screw and nut"
+tower,,HWB new,not identified,"Screw, M6, flat head + T-slot nut, adapter to extrusion",8,,,4 countersunk holes per adapter; not modelled. Rev A used 92125A242: CONFIRM screw and nut
 tower,,HWX new,new,"End cap, 25 mm rail",1,McMaster-Carr,3136N534,from the hotel BOM
 tower,A16,HWA new,new,"Threadlocker, Loctite 243",1,McMaster-Carr,91458A115,ghost design
 tower,B6,,decide,Regrip plate,2,,,optional accessory? DECIDE whether it is in the default tower

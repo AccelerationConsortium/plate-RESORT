@@ -184,3 +184,36 @@ Agent's proposals for these, not decided:
 - Temperature: put the sensor under the deck near the carrier (the warmest air, and the
   PLA that carries the load); log it and the Pi's CPU temperature in `bringup.py` at the
   start and end of the load test, plus a closed-housing soak of about an hour.
+
+## 7. Decisions and CAD changes, 2026-12-05 (evening)
+
+**kc's decisions (in the chat with the agent):**
+
+- Pi HAT: SparkFun Qwiic pHAT v2.0 (DEV-15945); "5v power goes into there to power pi".
+- Standoffs: "yes 40mm f-f standoff and screw underneath".
+- SS-5: kc has M2 x 10, not M2 x 12; "if you need to modify housing then do that".
+- Self-tapping screws: "go ahead and replace"; for the Tic, kc taps M2 and uses machine
+  screws today and will check the board for a reason an insert was not used.
+
+**Fusion changes made by the agent (not checked by a human, not printed):**
+
+| Design | Version | Change |
+|---|---|---|
+| `base_floor` | v15 | Standoff positions: M4 insert holes replaced by countersunk M4 clearance holes from below |
+| `base_deck` | v13 | SS-5 nut channels 4 to 4.5 mm deep (wall 1.5 mm), so an M2 x 10 passes through the captive M2 nut. The pedestal already had the sliding nut channel, open at the top |
+| `as5600_encoder_mount` | v9 | Posts unchanged at 4.5 mm; 2.7 mm clearance holes; M2.5 insert holes (3.86 mm, 3.5 mm deep) from the back face. v8 (6 mm posts) touches an LED on the board: do not use |
+| `assembly_bottom_housing` | v23 | Updated to the above; 4 floor inserts removed, 4 M4 x 10 flat screws from below, 2 M2 x 10 and 2 M2 nuts on the SS-5, 4 M2.5 inserts and 4 screws on the AS5600 |
+
+**Findings:**
+
+- Components on the AS5600 board sit within 2.3 mm of its screw holes, so a boss for an
+  insert does not fit on the board side. That is the likely reason for the self-tapping
+  screws there. Inserts from the back of the mount avoid it.
+- With the inserts at the back, an M2.5 x 6 screw has only 1 mm of thread. It needs
+  M2.5 x 8 pan head, which is not in the OTS library. The CAD shows M2.5 x 6 as a placeholder.
+- Tic bosses: the tip is 4.5 mm across and an M2 insert needs about 5.5 mm. Left as built
+  until kc checks the board.
+
+**Still to do in the CAD:** models of the two standoffs; the Pi 5 (STEP downloaded, 77 MB,
+not uploaded); the Qwiic pHAT (no model); the M2.5 x 8 screw. Fusion crashed twice during
+this work, each time while a script opened or closed documents.
