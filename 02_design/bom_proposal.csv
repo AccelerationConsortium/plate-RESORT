@@ -54,7 +54,7 @@ base,C4,ECJ new,new,"Ferrule, 0.25 mm2",4,Phoenix Contact,3203024,Mouser 651-320
 base,C5,ECJ new,new,"Dupont housing, 1 x 3, with 2 female crimp pins",1,,,
 base,C6,ECW new,new,"Heat-shrink, assorted",as needed,,,ghost design
 base,C7,ECW new,new,"Hookup wire, 20 / 22 / 24 AWG",as needed,,,ghost design; one PN per gauge if they are bought apart
-base,F1,,move,"M6 x 15 screw + T-nut, base to frame",4,,,frame is out of scope: installation hardware, not a base BOM line
+base,F1,,move,"M6 x 15 screw + T-nut, base to frame",4,,,"frame is out of scope: installation hardware, not a base BOM line"
 base,,,drop,Perfboard FIT0203 and TMC5160 breakout,,,,in the Fusion OTS folder but not on the unit: CONFIRM unused
 tower,B1,PST-0007,custom new,"Well plate tray stack, 5 trays, 50 mm pitch",8,,,"2 per rail. Fusion well_plate_tray_multiple, configuration '5 trays' (253 mm tall: prints on the H2S, over the P1S 250 mm limit)"
 tower,,PST-0009,custom new,"Well plate tray stack, 2 trays, 50 mm pitch",0,,,"Fusion well_plate_tray_multiple, configuration '2 trays'; not used in the default tower"
