@@ -33,6 +33,10 @@ sag and take most of the load off the printed parts, which matters for creep und
 that stays on for months. The model assumes E = 2200 MPa and solid parts; with the real
 infill the sag is larger. Tilt under an off-centre load was not simulated.
 
+**Decision (kc, 2026-12-05, in the chat with the agent):** "Yes keep standoffs", in answer
+to "keep the standoffs, screwed from below with female-female standoffs, or stiffen the deck
+instead?". Still open: one 80 mm standoff per corner or a two-piece stack.
+
 **Options:**
 
 | Option | Change | Cost |
