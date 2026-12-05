@@ -132,3 +132,32 @@ therefore a real risk for the carrier and the deck centre, not a formality. Agen
 proposal, in order: measure the carrier and motor temperature after an hour powered and
 closed; lower the hold current when stationary; if the carrier still runs above about
 40 to 45 C, print the carrier (and, if needed, the deck) in PETG or ASA. Not decided.
+
+## 6. Unpowered hold and position tracking (kc's intent, 2026-12-05)
+
+kc intends to leave the motor unpowered when the tower is stationary and let the 100:1
+gearbox hold it; the encoder shows any unexpected movement and the limit switch rehomes
+now and then. The remaining heat concern is the other electronics.
+
+Points from the agent, none verified on the unit:
+
+- **As built the motor is not unpowered at rest.** `electronics.md` says the T825 has no
+  hold-current setting and holds at `current_limit` (about 700 mA). The software has to
+  de-energize the motor, or lower the current limit, after each move.
+- **A planetary gearbox is not strictly self-locking.** It holds by the motor's detent
+  torque and friction, multiplied by the ratio. To test: push on the tower by hand,
+  unpowered, and watch the encoder.
+- **Check what the Tic does after a de-energize:** it may flag the position as uncertain
+  and want a rehome. Lowering the current limit instead may avoid that.
+- **Exact gear ratio:** the software uses exactly 100 (`GEAR_RATIO = 100`, 160 000
+  microsteps per tower turn). Some "100:1" planetary gearboxes are not exactly 100. Check
+  the HG100 datasheet; an error would build up over full turns.
+- **Encoder on the motor shaft:** absolute within one motor turn (3.6 degrees of tower),
+  so the turn count is kept in software. Proposal: count turns while moving; save the
+  turn count and raw angle to disk after each move; at start, if the raw angle matches
+  the saved one, keep the count, otherwise rehome. It does not see gearbox backlash or
+  coupling slip; the limit switch covers those.
+- **Heat without the motor:** about 4 to 6 W steady (Pi 5 idle, converter, Tic), from
+  parts mounted on the floor, away from the carrier. The Pi 5 is the part to watch
+  (`vcgencmd measure_temp`); a fan-cooled heatsink is the fix if it runs above about 70 C,
+  and has to fit under the HAT that is chosen.
