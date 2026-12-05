@@ -41,3 +41,9 @@ print properties; the screw joints themselves; mesh convergence.
 
 `mesh_gmsh.py` builds the mesh, `make_inp.py` writes the four MAPDL inputs, `run_case.py`
 runs them with a memory watchdog, `result_*.txt` are the raw outputs.
+
+## Images
+
+`images/`, from the `resting` deck-to-shell variant at 20 kg, with and without standoffs.
+Deformation is drawn 60 times larger than real. Sag plots (UZ, mm) share one scale, 0 to
+-0.72 mm; stress plots (von Mises, MPa) share one scale, 0 to 4.5 MPa.
