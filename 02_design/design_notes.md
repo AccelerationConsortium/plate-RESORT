@@ -105,3 +105,24 @@ about 40 kg.
 computer had to be restarted during it (15.5 GB of memory, Fusion open). A smaller run
 with Gmsh and the MAPDL solver, memory-capped and with Fusion closed, completed the same
 day: see section 1 and `analysis/base_load_fea/`.
+
+## 5. Heat inside the base (open; raised by kc, 2026-12-05)
+
+Not checked so far; the shell has open vents. Agent's rough figures, from memory of the
+parts' data, not measured:
+
+| Source | Heat | Note |
+|---|---|---|
+| Stepper at full hold current (1.0 A per phase) | about 5 to 8 W | on all the time unless the hold current is lowered |
+| Raspberry Pi 5 | about 3 W idle, up to about 10 W | slows itself down near 80 to 85 C |
+| SD-15A-5 converter and Tic driver | about 2 to 3 W | |
+
+The motor is the largest steady source, and it is bolted through the gearbox to the
+carrier, the printed part that carries the tower's weight. A warm printed part sags more
+and creeps faster: PLA softens from about 50 to 60 C and creeps well below that; PETG
+holds to about 75 C, ASA and ABS to about 95 C.
+
+To settle: the print material; temperatures after an hour powered with the housing closed
+(Pi CPU from `vcgencmd measure_temp`, motor body and carrier with a thermocouple or IR
+thermometer); whether the hold current can be lowered when the tower is stationary (the
+100:1 gearbox may hold position by itself).
