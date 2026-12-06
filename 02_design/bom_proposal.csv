@@ -21,7 +21,7 @@ base,B8,ECM-0006,in library (PR open),"Single-board computer, Raspberry Pi 5, 8 
 base,B9,ECP-0002,in library (PR open),"DC-DC converter, 12 V in, 5 V 3 A out",1,Mean Well,SD-15A-05,SD-15A-5 is the obsolete number for the same part. OPEN: 3 A is under the Pi 5's 5 A supply; the 5 V path is a design decision
 base,B10,ECM-0005,in library,"Sensor board, AS5600 magnetic angle",1,Adafruit,6357,
 base,B11,HWX new,not identified,"Magnet, 1/4 in, diametrically magnetized",1,,,CONFIRM source
-base,B12,ECX new,new,"Microswitch, SS-5 series, quick-connect (#110) terminals",1,Omron,SS-5T (lever variant open),"kc 2026-12-05: wants plug-on wiring, no soldering; the unit has the solder-terminal switch. CONFIRM lever type, then the exact number (T suffix = quick-connect). Terminal markings looked swapped at bring-up"
+base,B12,ECX-0002,in library (PR open),"Microswitch, SS-5T, pin plunger, quick-connect tabs",1,Aratas (Omron),SS-5T,"kc 2026-12-05: bare button, no roller; plug-on wiring, no soldering. To buy: the unit has the solder-terminal switch. CAD model is still the solder-terminal SS-5 (same body and holes). Terminal markings looked swapped at bring-up"
 base,B13,ECJ new,new,"DC barrel jack, panel mount, 5.5 x 2.1 mm",1,Tensility,10-03609,model in CAD
 base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD model is named SW-R2-1A-F-1-0 and is oversized; CONFIRM part
 base,B15,ECJ new,new,RJ45 panel coupler,1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
@@ -49,7 +49,7 @@ base,F8,HWB new,new,"Screw, M2.5 x 8 mm, pan head",4,,,AS5600 into the encoder-m
 base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"
 base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
-base,C1,ECJ new,new,"Quick-connect receptacle, 0.110 in (2.8 mm), insulated",2,,,"for the SS-5T tabs; replaces the 0.187 in receptacle (TE 2-520182-2, from the CAD model name), which does not fit an SS-5. Part not chosen"
+base,C1,ECJ-0003,in library (PR open),"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), fully insulated",2,KS Terminals,FDFNY1-110(5)A,"for the SS-5T tabs; replaces the 0.187 in receptacle. Agent's pick from the supplier listing: CONFIRM fit on a real switch"
 base,C2,ECJ new,new,"Ring terminal, M3, 22-18 AWG, insulated",6,,,qty changes with the new 5 V path
 base,C3,ECJ-0001,in library (PR open),"Ferrule, 0.5 mm2",2,Phoenix Contact,3201369,Mouser 651-3201369
 base,C4,ECJ-0002,in library (PR open),"Ferrule, 0.25 mm2",4,Phoenix Contact,3203024,Mouser 651-3203024

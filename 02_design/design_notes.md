@@ -261,3 +261,9 @@ Open points:
   quick-connect or solder terminals is not confirmed (BOM B12); the BOM line C1 lists 0.187 in
   receptacles, which do not fit an SS-5.
 - The deck and the mount both need printing; nothing has been printed or fitted.
+
+Decision, kc, 2026-12-05: "sur switch the switch and open it up. i dont want a roller just
+the bare button. i think thats more accuracte but needs more precise position tuning which
+im ok with". The switch becomes the SS-5T (pin plunger, quick-connect tabs) with 2.8 mm
+receptacles; the wire window is the one already in deck v15. The CAD model is still the
+solder-terminal SS-5, which has the same body and mounting holes.
