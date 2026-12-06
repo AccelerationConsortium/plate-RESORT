@@ -7,7 +7,7 @@ base,P1,PST-0001,custom new,Turntable hub,1,,,Fusion turntable_hub v6
 base,P2,PST-0002,custom new,Turntable carrier,1,,,Fusion turntable_carrier v4
 base,P3,PST-0003,custom new,Base deck,1,,,Fusion base_deck v15
 base,P4,PST-0004,custom new,Base shell,1,,,Fusion base_shell v18
-base,P5,PST-0005,custom new,Base floor,1,,,Fusion base_floor v14
+base,P5,PST-0005,custom new,Base floor,1,,,Fusion base_floor v15
 base,P6,PST-0006,custom new,AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v9
 base,,PST new,custom new,Limit switch mount,1,,,"Fusion limit_switch_mount v3; new part, split from the deck (kc 2026-12-05). Number not suggested yet"
 base,B1,ECA-0001,in library,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,model in CAD
