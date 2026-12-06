@@ -16,7 +16,7 @@ base,B4,HWM new,new,"Needle thrust bearing, 55 x 78 x 3 mm",1,McMaster-Carr,5909
 base,B5,HWM new,new,"Thrust washer, 55 x 78 x 1 mm",2,McMaster-Carr,5909K82,modelled as a local component
 base,B6,HWM new,new,"Ball bearing, 6807-2Z",1,McMaster-Carr,6656K216,modelled as a local component
 base,B7,ECM new,new,"Stepper controller, Tic T825",1,Pololu,,CONFIRM Pololu item number (with or without soldered connectors)
-base,B8,ECM new,new,"Single-board computer, Raspberry Pi 5",1,Raspberry Pi,,old BOM says Pi 4; unit has a Pi 5. CONFIRM RAM size. CAD model is a Pi 4 dummy
+base,B8,ECM-0006,in library (PR open),"Single-board computer, Raspberry Pi 5, 8 GB",1,Raspberry Pi,SC1112,"old BOM says Pi 4; unit has a Pi 5. kc 2026-12-05: likely 8 GB, CONFIRM on the unit. Reduced supplier model uploaded to the OTS library; the assembly still shows the Pi 4 dummy"
 base,B9,ECP new,new,"DC-DC converter, 12 V in, 5 V 3 A out",1,Mean Well,SD-15A-5,OPEN: 3 A is under the Pi 5's 5 A supply; the 5 V path is a design decision
 base,B10,ECM-0005,in library,"Sensor board, AS5600 magnetic angle",1,Adafruit,6357,
 base,B11,HWX new,not identified,"Magnet, 1/4 in, diametrically magnetized",1,,,CONFIRM source
@@ -26,7 +26,7 @@ base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD m
 base,B15,ECJ new,new,RJ45 panel coupler,1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
 base,B16,ECJ new,not identified,USB-C F-F panel coupler,1,,,CONFIRM part
 base,B18,ECP new,new,"Wall adapter, 12 V 3 A, 5.5 x 2.1 mm centre positive",1,Bel (CUI),SWI36-12-N-P5,ghost design
-base,B19,ECM new,new,"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,SparkFun,DEV-15945,"kc 2026-12-05: keep the pHAT, not the Qwiic SHIM; the 5 V supply feeds the Pi through it. The first one had an SDA-SCL short. No CAD model yet"
+base,B19,ECM-0007,in library (PR open),"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,SparkFun,DEV-15945,"kc 2026-12-05: keep the pHAT, not the Qwiic SHIM; the 5 V supply feeds the Pi through it. The first one had an SDA-SCL short. No CAD model yet"
 base,B20,ECF new,not identified,"Heatsink, Pi SoC",1,,,CONFIRM part; must suit the Pi 5
 base,B21,ECJ new,not identified,"Dust cap, USB-C",1,,,CONFIRM part
 base,,ECX-0001,in library,"Memory card, microSD 64 GB",1,SanDisk,SDSQXCU-064G-GN6MA,missing from the old BOM; CONFIRM the card in the unit; ghost design
@@ -38,13 +38,13 @@ base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4
 base,H3,HWN-0008,in library,"Heat-set insert, M3",5,E-Z LOK,TH-M30-SV,CONFIRM as H2
 base,H4,HWN-0007,in library,"Heat-set insert, M2.5",8,McMaster-Carr,94180A321,"floor Pi bosses 4; encoder mount 4, pressed in from the back (replaces the self-tapping screws)"
 base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",20,McMaster-Carr,,"gearbox 4, deck-carrier 4, floor-shell 4, deck-standoffs 4, floor-standoffs 4 from below"
-base,F3a,HWS new,new,"Standoff, M4 female-female, 40 mm",4,McMaster-Carr,95947A071,"kc 2026-12-05: lower standoff, screwed from under the floor. CONFIRM part (Rev A used this number). No CAD model yet"
-base,F3b,HWS new,not identified,"Standoff, M4 male-female, 40 mm",4,,,"upper standoff, stud into F3a; kc has these. CONFIRM part. No CAD model yet"
+base,F3a,HWS new,new,"Standoff, M4 female-female, 40 mm",4,McMaster-Carr,95947A071,"kc 2026-12-05: lower standoff, screwed from under the floor; this part is fine if its hex size and material are like F3b. Specs not compared (McMaster pages not readable by the agent). No CAD model yet"
+base,F3b,HWS new,new,"Standoff, M4 male-female, 40 mm",4,McMaster-Carr,98952A448,"upper standoff, stud into F3a; kc 2026-12-05: this is the part he has. No CAD model yet"
 base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,
 base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",2,McMaster-Carr,,
 base,F6,HWB-0012,in library,"Screw, M3 x 10 mm, button head",5,McMaster-Carr,,old BOM says pan head; button head is the library's equivalent
 base,F7,HWB-0003,in library,"Screw, M2.5 x 6 mm, pan head",4,McMaster-Carr,,Pi
-base,F8,HWB new,new,"Screw, M2.5 x 8 mm, pan head",4,,,AS5600 into the encoder-mount inserts. M2.5 x 6 gives only 1 mm of thread. CAD shows M2.5 x 6 (HWB-0003) as a placeholder
+base,F8,HWB new,new,"Screw, M2.5 x 8 mm, pan head",4,,,AS5600 into the encoder-mount inserts. M2.5 x 6 gives only 1 mm of thread. CAD shows M2.5 x 6 (HWB-0003) as a placeholder. kc has M2.5 x 6 (92000A104): OPEN, buy x 8 or change the mount
 base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"
 base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
