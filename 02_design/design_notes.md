@@ -217,3 +217,47 @@ Agent's proposals for these, not decided:
 **Still to do in the CAD:** models of the two standoffs; the Pi 5 (STEP downloaded, 77 MB,
 not uploaded); the Qwiic pHAT (no model); the M2.5 x 8 screw. Fusion crashed twice during
 this work, each time while a script opened or closed documents.
+
+## 8. Limit switch mount split from the deck, 2026-12-05 (late)
+
+kc's requests, in his words:
+
+- "is there a way to self contain a nut on the backside but still have freedom to slide up
+  and down the slot?" and later "right now its very difficult to attach."
+- "if were changing the deck can you make it two parts? its kind of weird to have to reprint
+  the top plate if i want to change the limit switch mount design"
+- "the way thos wires are being fed into the housing is kind of odd. i would like to use some
+  faston tabs but theres not enough room for that to feed down. so i have to solder the two
+  wires from the limit switch rightnow, not ideal."
+
+What the agent found: the deck's nut channels were open at the back of the pedestal. They
+stopped the nut turning but did not hold it, so a finger was still needed behind it. The
+agent's earlier statement that the nut was already captive was wrong.
+
+What changed in CAD (agent, no human check yet):
+
+- **New part `limit_switch_mount` (v3).** The pedestal, with two side wings as its foot. Two
+  M3 x 10 flat-head screws go down through the wings into M3 heat-set inserts in the deck.
+  The M2 nuts drop into closed pockets from the top (2.5 mm thick, 4.1 mm wide): the nut
+  cannot turn or fall out the back, and still slides 1.5 mm for adjustment. The M2 x 10
+  screw gets the full nut and stops 0.4 mm short of the back wall.
+- **Why side wings.** The turntable carrier is 0.6 mm behind the pedestal, so the foot cannot
+  extend backward. A first version with the foot behind the pedestal clashed with the carrier
+  and was replaced.
+- **Deck (v15).** Pedestal, slots and nut channels removed. Two M3 insert holes (through the
+  6 mm plate) at 40 mm spacing. The 6 mm cable hole under the switch is now a 24 x 8 mm
+  window, so receptacles on the switch terminals can hang straight down through the deck.
+- **Assembly (v26).** Mount, two inserts and two screws added; the switch is jointed to a
+  mounting point on the mount. Timeline healthy, nothing hidden. Interference near the mount:
+  only inserts in plastic and the as-found switch-to-hub contact (2.4 mm3).
+
+Open points:
+
+- The switch position is unchanged, but the switch moved 0.05 mm sideways (the old model
+  used 4.70 mm for a 4.75 mm half spacing).
+- The two M3 screws sit under the turntable hub. The mount can be changed without reprinting
+  the deck, but the hub has to come off to reach the screws.
+- The wire window is sized for 2.8 mm (0.110 in) receptacles. Whether kc's SS-5 has
+  quick-connect or solder terminals is not confirmed (BOM B12); the BOM line C1 lists 0.187 in
+  receptacles, which do not fit an SS-5.
+- The deck and the mount both need printing; nothing has been printed or fitted.

@@ -5,10 +5,11 @@ top,,PST-A-0003,custom new,"Tower, 600 mm, 4 rails, 40 trays",1,,,80-plate confi
 top,F12,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,CONFIRM head and length on the unit: old BOM says only 'M6 screw'
 base,P1,PST-0001,custom new,Turntable hub,1,,,Fusion turntable_hub v6
 base,P2,PST-0002,custom new,Turntable carrier,1,,,Fusion turntable_carrier v4
-base,P3,PST-0003,custom new,Base deck,1,,,Fusion base_deck v12
+base,P3,PST-0003,custom new,Base deck,1,,,Fusion base_deck v15
 base,P4,PST-0004,custom new,Base shell,1,,,Fusion base_shell v18
 base,P5,PST-0005,custom new,Base floor,1,,,Fusion base_floor v14
-base,P6,PST-0006,custom new,AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v7
+base,P6,PST-0006,custom new,AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v9
+base,,PST new,custom new,Limit switch mount,1,,,"Fusion limit_switch_mount v3; new part, split from the deck (kc 2026-12-05). Number not suggested yet"
 base,B1,ECA-0001,in library (PR open),"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,model in CAD
 base,B2,HWM-0001,in library (PR open),"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T2,modelled as a local component
 base,B3,HWM-0002,in library (PR open),"Oldham coupling disc, acetal",1,McMaster-Carr,59985K63,modelled as a local component
@@ -35,20 +36,20 @@ base,W8,ECW new,new,"Patch cable, Cat5e, 15 cm",1,,,ghost design; CONFIRM part
 base,W9,ECW new,new,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,ghost design; CONFIRM part
 base,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,hub
 base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4, shell 4 (floor 4 removed: standoffs are screwed from below). CONFIRM the inserts fitted are this type (hole size differs by make)"
-base,H3,HWN-0008,in library,"Heat-set insert, M3",5,E-Z LOK,TH-M30-SV,CONFIRM as H2
+base,H3,HWN-0008,in library,"Heat-set insert, M3",7,E-Z LOK,TH-M30-SV,"shell top 5; deck 2 for the limit switch mount. CONFIRM as H2"
 base,H4,HWN-0007,in library,"Heat-set insert, M2.5",8,McMaster-Carr,94180A321,"floor Pi bosses 4; encoder mount 4, pressed in from the back (replaces the self-tapping screws)"
 base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",20,McMaster-Carr,,"gearbox 4, deck-carrier 4, floor-shell 4, deck-standoffs 4, floor-standoffs 4 from below"
 base,F3a,HWS-0001,in library (PR open),"Standoff, M4 x 40 mm, female-female, 6 mm hex, aluminum",4,McMaster-Carr,95947A071,"kc 2026-12-05: lower standoff, screwed from under the floor. Aluminum like F3b, but 6 mm hex against 8 mm. kc 2026-12-05: the two must match and F3b stays; he checks stock on 2026-12-07. OPEN: this line changes to an 8 mm hex part. No CAD model yet"
 base,F3b,HWS-0002,in library (PR open),"Standoff, M4 x 40 mm, male-female, 8 mm hex, aluminum",4,McMaster-Carr,98952A448,"upper standoff, 10 mm stud into F3a; kc 2026-12-05: this is the part he has. No CAD model yet"
 base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,"encoder mount to the back of the stepper. kc 2026-12-05: on the unit a pan head was needed in the flat-head clearance hole. OPEN: check the unit; the mount holes or this line change"
-base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",2,McMaster-Carr,,
+base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",4,McMaster-Carr,,"SD-15 2; limit switch mount to deck 2"
 base,F6,HWB-0012,in library,"Screw, M3 x 10 mm, button head",5,McMaster-Carr,,old BOM says pan head; button head is the library's equivalent
 base,F7,HWB-0003,in library,"Screw, M2.5 x 6 mm, pan head",4,McMaster-Carr,,Pi
 base,F8,HWB new,new,"Screw, M2.5 x 8 mm, pan head",4,,,AS5600 into the encoder-mount inserts. M2.5 x 6 gives only 1 mm of thread. CAD shows M2.5 x 6 (HWB-0003) as a placeholder. kc has M2.5 x 6 (92000A104): OPEN, buy x 8 or change the mount
 base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"
 base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
-base,C1,ECJ new,new,"FASTON receptacle, 0.187 in, insulated",2,TE,2-520182-2,MPN from the CAD model name; CONFIRM
+base,C1,ECJ new,new,"FASTON receptacle, 0.187 in, insulated",2,TE,2-520182-2,MPN from the CAD model name; CONFIRM. kc 2026-12-05 wants FASTON on the switch instead of solder: receptacle size depends on the SS-5 terminal variant (B12)
 base,C2,ECJ new,new,"Ring terminal, M3, 22-18 AWG, insulated",6,,,qty changes with the new 5 V path
 base,C3,ECJ-0001,in library (PR open),"Ferrule, 0.5 mm2",2,Phoenix Contact,3201369,Mouser 651-3201369
 base,C4,ECJ-0002,in library (PR open),"Ferrule, 0.25 mm2",4,Phoenix Contact,3203024,Mouser 651-3203024
