@@ -10,24 +10,24 @@ base,P4,PST-0004,custom new,Base shell,1,,,Fusion base_shell v18
 base,P5,PST-0005,custom new,Base floor,1,,,Fusion base_floor v14
 base,P6,PST-0006,custom new,AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v9
 base,,PST new,custom new,Limit switch mount,1,,,"Fusion limit_switch_mount v3; new part, split from the deck (kc 2026-12-05). Number not suggested yet"
-base,B1,ECA-0001,in library (PR open),"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,model in CAD
-base,B2,HWM-0001,in library (PR open),"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T2,modelled as a local component
-base,B3,HWM-0002,in library (PR open),"Oldham coupling disc, acetal",1,McMaster-Carr,59985K63,modelled as a local component
-base,B4,HWM-0003,in library (PR open),"Needle thrust bearing, 55 x 78 x 3 mm",1,McMaster-Carr,5909K22,modelled as a local component
-base,B5,HWM-0004,in library (PR open),"Thrust washer, 55 x 78 x 1 mm",2,McMaster-Carr,5909K82,modelled as a local component
-base,B6,HWM-0005,in library (PR open),"Ball bearing, 6807-2Z",1,McMaster-Carr,6656K216,modelled as a local component
+base,B1,ECA-0001,in library,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,model in CAD
+base,B2,HWM-0001,in library,"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T2,modelled as a local component
+base,B3,HWM-0002,in library,"Oldham coupling disc, acetal",1,McMaster-Carr,59985K63,modelled as a local component
+base,B4,HWM-0003,in library,"Needle thrust bearing, 55 x 78 x 3 mm",1,McMaster-Carr,5909K22,modelled as a local component
+base,B5,HWM-0004,in library,"Thrust washer, 55 x 78 x 1 mm",2,McMaster-Carr,5909K82,modelled as a local component
+base,B6,HWM-0005,in library,"Ball bearing, 6807-2Z",1,McMaster-Carr,6656K216,modelled as a local component
 base,B7,ECM new,new,"Stepper controller, Tic T825",1,Pololu,,CONFIRM Pololu item number (with or without soldered connectors)
-base,B8,ECM-0006,in library (PR open),"Single-board computer, Raspberry Pi 5, 8 GB",1,Raspberry Pi,SC1112,"old BOM says Pi 4; unit has a Pi 5. kc 2026-12-05: likely 8 GB, CONFIRM on the unit. Reduced supplier model uploaded to the OTS library; the assembly still shows the Pi 4 dummy"
-base,B9,ECP-0002,in library (PR open),"DC-DC converter, 12 V in, 5 V 3 A out",1,Mean Well,SD-15A-05,SD-15A-5 is the obsolete number for the same part. OPEN: 3 A is under the Pi 5's 5 A supply; the 5 V path is a design decision
+base,B8,ECM-0006,in library,"Single-board computer, Raspberry Pi 5, 8 GB",1,Raspberry Pi,SC1112,"old BOM says Pi 4; unit has a Pi 5. kc 2026-12-05: likely 8 GB, CONFIRM on the unit. Reduced supplier model uploaded to the OTS library; the assembly still shows the Pi 4 dummy"
+base,B9,ECP-0002,in library,"DC-DC converter, 12 V in, 5 V 3 A out",1,Mean Well,SD-15A-05,SD-15A-5 is the obsolete number for the same part. OPEN: 3 A is under the Pi 5's 5 A supply; the 5 V path is a design decision
 base,B10,ECM-0005,in library,"Sensor board, AS5600 magnetic angle",1,Adafruit,6357,
 base,B11,HWX new,not identified,"Magnet, 1/4 in, diametrically magnetized",1,,,CONFIRM source
-base,B12,ECX-0002,in library (PR open),"Microswitch, SS-5T, pin plunger, quick-connect tabs",1,Aratas (Omron),SS-5T,"kc 2026-12-05: bare button, no roller; plug-on wiring, no soldering. To buy: the unit has the solder-terminal switch. CAD model is still the solder-terminal SS-5 (same body and holes). Terminal markings looked swapped at bring-up"
+base,B12,ECX-0002,in library,"Microswitch, SS-5T, pin plunger, quick-connect tabs",1,Aratas (Omron),SS-5T,"kc 2026-12-05: bare button, no roller; plug-on wiring, no soldering. To buy: the unit has the solder-terminal switch. CAD model is still the solder-terminal SS-5 (same body and holes). Terminal markings looked swapped at bring-up"
 base,B13,ECJ new,new,"DC barrel jack, panel mount, 5.5 x 2.1 mm",1,Tensility,10-03609,model in CAD
 base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD model is named SW-R2-1A-F-1-0 and is oversized; CONFIRM part
 base,B15,ECJ new,new,RJ45 panel coupler,1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
 base,B16,ECJ new,not identified,USB-C F-F panel coupler,1,,,CONFIRM part
-base,B18,ECP-0003,in library (PR open),"Wall adapter, 12 V 3 A, 5.5 x 2.1 mm centre positive",1,Bel (CUI),SWI36-12-N-P5,ghost design
-base,B19,ECM-0007,in library (PR open),"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,SparkFun,DEV-15945,"kc 2026-12-05: keep the pHAT, not the Qwiic SHIM; the 5 V supply feeds the Pi through it. The first one had an SDA-SCL short. No CAD model yet"
+base,B18,ECP-0003,in library,"Wall adapter, 12 V 3 A, 5.5 x 2.1 mm centre positive",1,Bel (CUI),SWI36-12-N-P5,ghost design
+base,B19,ECM-0007,in library,"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,SparkFun,DEV-15945,"kc 2026-12-05: keep the pHAT, not the Qwiic SHIM; the 5 V supply feeds the Pi through it. The first one had an SDA-SCL short. No CAD model yet"
 base,B20,ECF new,not identified,"Heatsink, Pi SoC",1,,,CONFIRM part; must suit the Pi 5
 base,B21,ECJ new,not identified,"Dust cap, USB-C",1,,,CONFIRM part
 base,,ECX-0001,in library,"Memory card, microSD 64 GB",1,SanDisk,SDSQXCU-064G-GN6MA,missing from the old BOM; CONFIRM the card in the unit; ghost design
@@ -49,10 +49,10 @@ base,F8,HWB new,new,"Screw, M2.5 x 8 mm, pan head",4,,,AS5600 into the encoder-m
 base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"
 base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
-base,C1,ECJ-0003,in library (PR open),"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), fully insulated",2,KS Terminals,FDFNY1-110(5)A,"for the SS-5T tabs; replaces the 0.187 in receptacle. Agent's pick from the supplier listing: CONFIRM fit on a real switch"
+base,C1,ECJ-0003,in library,"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), fully insulated",2,KS Terminals,FDFNY1-110(5)A,"for the SS-5T tabs; replaces the 0.187 in receptacle. Agent's pick from the supplier listing: CONFIRM fit on a real switch"
 base,C2,ECJ new,new,"Ring terminal, M3, 22-18 AWG, insulated",6,,,qty changes with the new 5 V path
-base,C3,ECJ-0001,in library (PR open),"Ferrule, 0.5 mm2",2,Phoenix Contact,3201369,Mouser 651-3201369
-base,C4,ECJ-0002,in library (PR open),"Ferrule, 0.25 mm2",4,Phoenix Contact,3203024,Mouser 651-3203024
+base,C3,ECJ-0001,in library,"Ferrule, 0.5 mm2",2,Phoenix Contact,3201369,Mouser 651-3201369
+base,C4,ECJ-0002,in library,"Ferrule, 0.25 mm2",4,Phoenix Contact,3203024,Mouser 651-3203024
 base,C5,ECJ new,new,"Dupont housing, 1 x 3, with 2 female crimp pins",1,,,
 base,C6,ECW new,new,"Heat-shrink, assorted",as needed,,,ghost design
 base,C7,ECW new,new,"Hookup wire, 20 / 22 / 24 AWG",as needed,,,ghost design; one PN per gauge if they are bought apart
