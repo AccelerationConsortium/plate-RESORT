@@ -22,7 +22,7 @@ base,B9,ECP-0002,in library,"DC-DC converter, 12 V in, 5 V 3 A out",1,Mean Well,
 base,B10,ECM-0005,in library,"Sensor board, AS5600 magnetic angle",1,Adafruit,6357,
 base,B11,HWX new,not identified,"Magnet, 1/4 in, diametrically magnetized",1,,,CONFIRM source
 base,B12,ECX-0002,in library,"Microswitch, SS-5T, pin plunger, quick-connect tabs",1,Aratas (Omron),SS-5T,"kc 2026-12-05: bare button, no roller; plug-on wiring, no soldering. To buy: the unit has the solder-terminal switch. CAD model is still the solder-terminal SS-5 (same body and holes). Terminal markings looked swapped at bring-up"
-base,B13,ECJ new,new,"DC barrel jack, panel mount, 5.5 x 2.1 mm",1,Tensility,10-03609,model in CAD
+base,B13,ECJ-0004,in library (PR open),"DC barrel jack, panel mount, 5.5 x 2.1 mm",1,Tensility,10-03609,model in CAD
 base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD model is named SW-R2-1A-F-1-0 and is oversized; CONFIRM part
 base,B15,ECJ new,new,RJ45 panel coupler,1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
 base,B16,ECJ new,not identified,USB-C F-F panel coupler,1,,,CONFIRM part
@@ -36,20 +36,20 @@ base,W8,ECW new,new,"Patch cable, Cat5e, 15 cm",1,,,ghost design; CONFIRM part
 base,W9,ECW new,new,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,ghost design; CONFIRM part
 base,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,hub
 base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4, shell 4 (floor 4 removed: standoffs are screwed from below). CONFIRM the inserts fitted are this type (hole size differs by make)"
-base,H3,HWN-0008,in library,"Heat-set insert, M3",7,E-Z LOK,TH-M30-SV,"shell top 5; deck 2 for the limit switch mount. CONFIRM as H2"
+base,H3,HWN-0008,in library,"Heat-set insert, M3",7,E-Z LOK,TH-M30-SV,shell top 5; deck 2 for the limit switch mount. CONFIRM as H2
 base,H4,HWN-0007,in library,"Heat-set insert, M2.5",8,McMaster-Carr,94180A321,"floor Pi bosses 4; encoder mount 4, pressed in from the back (replaces the self-tapping screws)"
 base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",20,McMaster-Carr,,"gearbox 4, deck-carrier 4, floor-shell 4, deck-standoffs 4, floor-standoffs 4 from below"
 base,F3a,HWS-0001,in library (PR open),"Standoff, M4 x 40 mm, female-female, 6 mm hex, aluminum",4,McMaster-Carr,95947A071,"kc 2026-12-05: lower standoff, screwed from under the floor. Aluminum like F3b, but 6 mm hex against 8 mm. kc 2026-12-05: the two must match and F3b stays; he checks stock on 2026-12-07. OPEN: this line changes to an 8 mm hex part. No CAD model yet"
 base,F3b,HWS-0002,in library (PR open),"Standoff, M4 x 40 mm, male-female, 8 mm hex, aluminum",4,McMaster-Carr,98952A448,"upper standoff, 10 mm stud into F3a; kc 2026-12-05: this is the part he has. No CAD model yet"
-base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,"encoder mount to the back of the stepper. kc 2026-12-05: on the unit a pan head was needed in the flat-head clearance hole. OPEN: check the unit; the mount holes or this line change"
-base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",4,McMaster-Carr,,"SD-15 2; limit switch mount to deck 2"
+base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,encoder mount to the back of the stepper. kc 2026-12-05: on the unit a pan head was needed in the flat-head clearance hole. OPEN: check the unit; the mount holes or this line change
+base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",4,McMaster-Carr,,SD-15 2; limit switch mount to deck 2
 base,F6,HWB-0012,in library,"Screw, M3 x 10 mm, button head",5,McMaster-Carr,,old BOM says pan head; button head is the library's equivalent
 base,F7,HWB-0003,in library,"Screw, M2.5 x 6 mm, pan head",4,McMaster-Carr,,Pi
 base,F8,HWB new,new,"Screw, M2.5 x 8 mm, pan head",4,,,AS5600 into the encoder-mount inserts. M2.5 x 6 gives only 1 mm of thread. CAD shows M2.5 x 6 (HWB-0003) as a placeholder. kc has M2.5 x 6 (92000A104): OPEN, buy x 8 or change the mount
 base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"
 base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
-base,C1,ECJ-0003,in library,"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), fully insulated",2,KS Terminals,FDFNY1-110(5)A,"for the SS-5T tabs; replaces the 0.187 in receptacle. Agent's pick from the supplier listing: CONFIRM fit on a real switch"
+base,C1,ECJ-0003,in library,"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), fully insulated",2,KS Terminals,FDFNY1-110(5)A,for the SS-5T tabs; replaces the 0.187 in receptacle. Agent's pick from the supplier listing: CONFIRM fit on a real switch
 base,C2,ECJ new,new,"Ring terminal, M3, 22-18 AWG, insulated",6,,,qty changes with the new 5 V path
 base,C3,ECJ-0001,in library,"Ferrule, 0.5 mm2",2,Phoenix Contact,3201369,Mouser 651-3201369
 base,C4,ECJ-0002,in library,"Ferrule, 0.25 mm2",4,Phoenix Contact,3203024,Mouser 651-3203024
@@ -62,18 +62,18 @@ tower,B1,PST-0007,custom new,"Well plate tray stack, 5 trays, 50 mm pitch",8,,,"
 tower,,PST-0009,custom new,"Well plate tray stack, 2 trays, 50 mm pitch",0,,,"Fusion well_plate_tray_multiple, configuration '2 trays'; not used in the default tower"
 tower,,PST-0010,custom new,"Well plate tray, single",0,,,"plate hotel well_plate_tray v11, its own design (kc 2026-12-05); not used in the default tower"
 tower,B5,PST-0008,custom new,Rail adapter,2,,,"Fusion '4 channel 8020 rail adapter' v9. 2 modelled, 400 mm apart; old 1 m BOM had 4, Rev A model 3: CONFIRM for 600 mm"
-tower,A8,HWX new,new,"Extrusion, 25 mm square, 2 ft",1,McMaster-Carr,4633N79,
-tower,A7,HWX new,new,"DIN 3 rail, 600 mm",4,McMaster-Carr,8961K96,
-tower,A6,HWX new,new,"Gusset, single, closed, 25 mm rail",4,McMaster-Carr,4844N111,4844N123 is interchangeable; the model includes its screws and T-nuts: CONFIRM they come with it
-tower,A9,HWN new,new,"Coupling nut, M6, 18 mm",32,McMaster-Carr,93590A106,"4 per stack as modelled (bottom and top tray, 2 holes each); the stack has 10 holes. CONFIRM how many are used"
+tower,A8,HWX-0001,in library (PR open),"Extrusion, 25 mm square, 2 ft",1,McMaster-Carr,4633N79,
+tower,A7,HWX-0002,in library (PR open),"DIN 3 rail, 600 mm",4,McMaster-Carr,8961K96,
+tower,A6,HWX-0003,in library (PR open),"Gusset, single, closed, 25 mm rail",4,McMaster-Carr,4844N111,4844N123 is interchangeable; the model includes its screws and T-nuts: CONFIRM they come with it
+tower,A9,HWN-0013,in library (PR open),"Coupling nut, M6, 18 mm",32,McMaster-Carr,93590A106,"4 per stack as modelled (bottom and top tray, 2 holes each); the stack has 10 holes. CONFIRM how many are used"
 tower,A12,HWB-0028,in library,"Screw, M6 x 10 mm, flat head",32,McMaster-Carr,92125A234,tray side; one per coupling nut
 tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",32,McMaster-Carr,92095A224,rail side; one per coupling nut
 tower,A11,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,"rail to adapter, 4 per adapter; 15 mm reaches the insert exactly in the model"
-tower,A10,HWS new,new,"Spacer, M6, 1/4 in, nylon",8,McMaster-Carr,94639A569,"between adapter and rail, 4 per adapter"
+tower,A10,HWS-0003,in library (PR open),"Spacer, M6, 1/4 in, nylon",8,McMaster-Carr,94639A569,"between adapter and rail, 4 per adapter"
 tower,A17,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"in the adapter diagonal faces, 4 per adapter"
 tower,,HWB new,not identified,"Screw, M6, flat head + T-slot nut, adapter to extrusion",8,,,4 countersunk holes per adapter; not modelled. Rev A used 92125A242: CONFIRM screw and nut
-tower,,HWX new,new,"End cap, 25 mm rail",1,McMaster-Carr,3136N534,from the hotel BOM
-tower,A16,HWA new,new,"Threadlocker, Loctite 243",1,McMaster-Carr,91458A115,ghost design
+tower,,HWX-0004,in library (PR open),"End cap, 25 mm rail",1,McMaster-Carr,3136N534,from the hotel BOM
+tower,A16,HWA-0001,in library (PR open),"Threadlocker, Loctite 243",1,McMaster-Carr,91458A115,ghost design
 tower,B6,,decide,Regrip plate,2,,,optional accessory? DECIDE whether it is in the default tower
 tower,B7 A14 A15 A18,,decide,"Top bearing, M6-M8 adapter, M8 screw, igus bearings",,,,DECIDE whether a 600 mm tower needs the top bearing to a frame
 tower,A1-A5,,drop,M4 screws and standoffs,,,,Rev A Dynamixel base hardware; not in the v3 base or the tower
