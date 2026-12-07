@@ -11,7 +11,7 @@ base,P5,PST-0005,custom new,Base floor,1,,,Fusion base_floor v15
 base,P6,PST-0006,custom new,AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v9
 base,,PST new,custom new,Limit switch mount,1,,,"Fusion limit_switch_mount v3; new part, split from the deck (kc 2026-12-05). Number not suggested yet"
 base,B1,ECA-0001,in library,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,model in CAD
-base,B2,HWM-0001,in library,"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T2,modelled as a local component
+base,B2,HWM-0001,in library,"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T207,modelled as a local component
 base,B3,HWM-0002,in library,"Oldham coupling disc, acetal",1,McMaster-Carr,59985K63,modelled as a local component
 base,B4,HWM-0003,in library,"Needle thrust bearing, 55 x 78 x 3 mm",1,McMaster-Carr,5909K22,modelled as a local component
 base,B5,HWM-0004,in library,"Thrust washer, 55 x 78 x 1 mm",2,McMaster-Carr,5909K82,modelled as a local component
@@ -20,7 +20,7 @@ base,B7,ECM new,new,"Stepper controller, Tic T825",1,Pololu,,CONFIRM Pololu item
 base,B8,ECM-0006,in library,"Single-board computer, Raspberry Pi 5, 8 GB",1,Raspberry Pi,SC1112,"old BOM says Pi 4; unit has a Pi 5. kc 2026-12-05: likely 8 GB, CONFIRM on the unit. Reduced supplier model uploaded to the OTS library; the assembly still shows the Pi 4 dummy"
 base,B9,ECP-0002,in library,"DC-DC converter, 12 V in, 5 V 3 A out",1,Mean Well,SD-15A-05,SD-15A-5 is the obsolete number for the same part. OPEN: 3 A is under the Pi 5's 5 A supply; the 5 V path is a design decision
 base,B10,ECM-0005,in library,"Sensor board, AS5600 magnetic angle",1,Adafruit,6357,
-base,B11,HWX new,not identified,"Magnet, 1/4 in, diametrically magnetized",1,,,CONFIRM source
+base,B11,HWX new,"identified, thickness to confirm","Magnet, 1/4 in, diametrically magnetized",1,McMaster-Carr,5862K213 or 5862K203,"order AC-99-20261030 (2026-10-30), 3 of each: 5862K213 is 1/4 in thick, 5862K203 is 1/8 in thick; both 1/4 in OD, magnetized through the diameter. CONFIRM which is on the unit"
 base,B12,ECX-0002,in library,"Microswitch, SS-5T, pin plunger, quick-connect tabs",1,Aratas (Omron),SS-5T,"kc 2026-12-05: bare button, no roller; plug-on wiring, no soldering. To buy: the unit has the solder-terminal switch. CAD model is still the solder-terminal SS-5 (same body and holes). Terminal markings looked swapped at bring-up"
 base,B13,ECJ-0004,in library (PR open),"DC barrel jack, panel mount, 5.5 x 2.1 mm",1,Tensility,10-03609,model in CAD
 base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD model is named SW-R2-1A-F-1-0 and is oversized; CONFIRM part
