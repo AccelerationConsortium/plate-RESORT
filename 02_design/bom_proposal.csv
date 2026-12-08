@@ -39,8 +39,8 @@ base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4
 base,H3,HWN-0008,in library,"Heat-set insert, M3",7,E-Z LOK,TH-M30-SV,shell top 5; deck 2 for the limit switch mount. CONFIRM as H2
 base,H4,HWN-0007,in library,"Heat-set insert, M2.5",8,McMaster-Carr,94180A321,"floor Pi bosses 4; encoder mount 4, pressed in from the back (replaces the self-tapping screws)"
 base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",20,McMaster-Carr,,"gearbox 4, deck-carrier 4, floor-shell 4, deck-standoffs 4, floor-standoffs 4 from below"
-base,F3a,HWS-0001,in library (PR open),"Standoff, M4 x 40 mm, female-female, 6 mm hex, aluminum",4,McMaster-Carr,95947A071,"kc 2026-12-05: lower standoff, screwed from under the floor. Aluminum like F3b, but 6 mm hex against 8 mm. kc 2026-12-05: the two must match and F3b stays; he checks stock on 2026-12-07. OPEN: this line changes to an 8 mm hex part. No CAD model yet"
-base,F3b,HWS-0002,in library (PR open),"Standoff, M4 x 40 mm, male-female, 8 mm hex, aluminum",4,McMaster-Carr,98952A448,"upper standoff, 10 mm stud into F3a; kc 2026-12-05: this is the part he has. No CAD model yet"
+base,F3a,HWS-0004,in library (PR open),"Standoff, M4 x 40 mm, female-female, 8 mm hex, aluminum",4,McMaster-Carr,95947A549,"kc 2026-12-08: ""i want the same hex""; lower standoff, screwed from under the floor, matches HWS-0002. Not ordered yet; the unit has HWS-0001 (6 mm hex) until replaced"
+base,F3b,HWS-0002,in library,"Standoff, M4 x 40 mm, male-female, 8 mm hex, aluminum",4,McMaster-Carr,98952A448,"upper standoff, 10 mm stud into F3a; kc 2026-12-05: this is the part he has. No CAD model yet"
 base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,encoder mount to the back of the stepper. kc 2026-12-05: on the unit a pan head was needed in the flat-head clearance hole. OPEN: check the unit; the mount holes or this line change
 base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",4,McMaster-Carr,,SD-15 2; limit switch mount to deck 2
 base,F6,HWB-0012,in library,"Screw, M3 x 10 mm, button head",5,McMaster-Carr,,old BOM says pan head; button head is the library's equivalent
@@ -69,7 +69,7 @@ tower,A9,HWN-0013,in library,"Coupling nut, M6, 18 mm",32,McMaster-Carr,93590A10
 tower,A12,HWB-0028,in library,"Screw, M6 x 10 mm, flat head",32,McMaster-Carr,92125A234,tray side; one per coupling nut
 tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",32,McMaster-Carr,92095A224,rail side; one per coupling nut
 tower,A11,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,"rail to adapter, 4 per adapter; 15 mm reaches the insert exactly in the model"
-tower,A10,HWS-0003,in library (PR open),"Spacer, M6, 1/4 in, nylon",8,McMaster-Carr,94639A569,"between adapter and rail, 4 per adapter"
+tower,A10,HWS-0003,in library,"Spacer, M6, 1/4 in, nylon",8,McMaster-Carr,94639A569,"between adapter and rail, 4 per adapter"
 tower,A17,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"in the adapter diagonal faces, 4 per adapter"
 tower,,HWB new,not identified,"Screw, M6, flat head + T-slot nut, adapter to extrusion",8,,,4 countersunk holes per adapter; not modelled. Rev A used 92125A242: CONFIRM screw and nut
 tower,,HWX-0004,in library,"End cap, 25 mm rail",1,McMaster-Carr,3136N534,from the hotel BOM
