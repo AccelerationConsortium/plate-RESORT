@@ -42,8 +42,7 @@ base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",20,McMaster-Carr,,"ge
 base,F3a,HWS-0004,in library (PR open),"Standoff, M4 x 40 mm, female-female, 8 mm hex, aluminum",4,McMaster-Carr,95947A549,"kc 2026-12-08: ""i want the same hex""; lower standoff, screwed from under the floor, matches HWS-0002. Not ordered yet; the unit has HWS-0001 (6 mm hex) until replaced"
 base,F3b,HWS-0002,in library,"Standoff, M4 x 40 mm, male-female, 8 mm hex, aluminum",4,McMaster-Carr,98952A448,"upper standoff, 10 mm stud into F3a; kc 2026-12-05: this is the part he has. No CAD model yet"
 base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,encoder mount to the back of the stepper. kc 2026-12-05: on the unit a pan head was needed in the flat-head clearance hole. OPEN: check the unit; the mount holes or this line change
-base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",4,McMaster-Carr,,SD-15 2; limit switch mount to deck 2
-base,F6,HWB-0012,in library,"Screw, M3 x 10 mm, button head",5,McMaster-Carr,,old BOM says pan head; button head is the library's equivalent
+base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",9,McMaster-Carr,,"SD-15 2; limit switch mount to deck 2; deck to shell 5 (kc 2026-12-08: flat heads, not button heads; deck holes now countersunk)"
 base,F7,HWB-0003,in library,"Screw, M2.5 x 6 mm, pan head",4,McMaster-Carr,,Pi
 base,F8,HWB new,new,"Screw, M2.5 x 8 mm, pan head",4,,,AS5600 into the encoder-mount inserts. M2.5 x 6 gives only 1 mm of thread. CAD shows M2.5 x 6 (HWB-0003) as a placeholder. kc has M2.5 x 6 (92000A104): OPEN, buy x 8 or change the mount
 base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"

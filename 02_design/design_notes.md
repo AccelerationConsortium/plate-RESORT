@@ -267,3 +267,15 @@ the bare button. i think thats more accuracte but needs more precise position tu
 im ok with". The switch becomes the SS-5T (pin plunger, quick-connect tabs) with 2.8 mm
 receptacles; the wire window is the one already in deck v15. The CAD model is still the
 solder-terminal SS-5, which has the same body and mounting holes.
+
+## 9. Changes, 2026-12-08
+
+- **Lower standoffs to 8 mm hex.** kc: "i want the same hex". HWS-0004 (McMaster 95947A549,
+  F-F, 8 mm hex, 40 mm) replaces HWS-0001 (6 mm hex) under the floor, matching HWS-0002 above.
+  Assembly v28. Not ordered yet: the unit still has the 6 mm hex standoffs.
+- **Deck to shell screws to flat heads.** kc: "why not m3 flatheads? i would prefer that".
+  The five deck holes change from counterbore (6.5 x 3.5 mm) to countersink (6.6 mm x 90°),
+  `base_deck` v17. The screws change from M3 x 10 button head (HWB-0012) to M3 x 10 flat head
+  (HWB-0007), which ends at 48 mm and engages the full shell insert (48.2 to 52 mm).
+  Assembly v29. The printed deck on the unit still has counterbores: a flat head does not
+  seat in them, so the unit keeps button heads until the deck is reprinted.
