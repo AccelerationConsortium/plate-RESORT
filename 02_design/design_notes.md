@@ -295,4 +295,6 @@ solder-terminal SS-5, which has the same body and mounting holes.
   jack). kc thinks the rocker CAD model is wrong; check it before the reprint.
 - **Open: make the base smaller** (kc, 2026-12-08: "theres a tone of empty space"). kc's
   view: the outer mounting holes, set by the extrusion frame, are the only fixed spacing, and
-  they can sit on a larger flange or ears while the body shrinks. Not decided.
+  they can sit on a larger flange or ears while the body shrinks. Not decided. kc, 2026-12-08:
+  the height cannot change (80 mm standoff stack stays, so the OTS order is not affected);
+  footprint study waits until Fusion is free.
