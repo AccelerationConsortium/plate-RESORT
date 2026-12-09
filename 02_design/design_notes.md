@@ -279,3 +279,11 @@ solder-terminal SS-5, which has the same body and mounting holes.
   (HWB-0007), which ends at 48 mm and engages the full shell insert (48.2 to 52 mm).
   Assembly v29. The printed deck on the unit still has counterbores: a flat head does not
   seat in them, so the unit keeps button heads until the deck is reprinted.
+- **Pi powered through the Qwiic pHAT.** kc fitted a replacement Qwiic pHAT v2.0 and powers
+  the Pi from the SD-15 through it, with no separate USB-C supply (kc: "we use the pihat and
+  get rid of the shim and need for the external 5v"). `bringup.py --only pi,encoder` on
+  2026-12-08 passed: no under-voltage alarm at the time of the test, encoder AGC 38, magnitude 2099,
+  no noise at rest. Not yet checked on this supply: under-voltage at boot or with the motor
+  running (the first bring-up on the SD-15 had one at boot), and the Pi 5's 600 mA USB limit
+  on a supply it cannot identify as 5 A. Run the full bring-up and load test on it before
+  the SD-15 (3 A) is accepted for the build.

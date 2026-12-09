@@ -27,7 +27,7 @@ base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD m
 base,B15,ECJ new,new,RJ45 panel coupler,1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
 base,B16,ECJ new,not identified,USB-C F-F panel coupler,1,,,CONFIRM part
 base,B18,ECP-0003,in library,"Wall adapter, 12 V 3 A, 5.5 x 2.1 mm centre positive",1,Bel (CUI),SWI36-12-N-P5,ghost design
-base,B19,ECM-0007,in library,"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,SparkFun,DEV-15945,"kc 2026-12-05: keep the pHAT, not the Qwiic SHIM; the 5 V supply feeds the Pi through it. The first one had an SDA-SCL short. No CAD model yet"
+base,B19,ECM-0007,in library,"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,SparkFun,DEV-15945,"kc 2026-12-05: keep the pHAT, not the Qwiic SHIM; the 5 V supply feeds the Pi through it. The first one had an SDA-SCL short. 2026-12-08: replacement pHAT fitted, Pi fed from the SD-15 through it, encoder answers (bringup pi,encoder pass). No CAD model yet"
 base,B20,ECF new,not identified,"Heatsink, Pi SoC",1,,,CONFIRM part; must suit the Pi 5
 base,B21,ECJ new,not identified,"Dust cap, USB-C",1,,,CONFIRM part
 base,,ECX-0001,in library,"Memory card, microSD 64 GB",1,SanDisk,SDSQXCU-064G-GN6MA,missing from the old BOM; CONFIRM the card in the unit; ghost design
