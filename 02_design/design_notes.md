@@ -133,6 +133,11 @@ proposal, in order: measure the carrier and motor temperature after an hour powe
 closed; lower the hold current when stationary; if the carrier still runs above about
 40 to 45 C, print the carrier (and, if needed, the deck) in PETG or ASA. Not decided.
 
+**Update, 2026-12-09:** the 225 mm base is printed in PETG (section 10). A hand estimate of the
+heat and vents is in `analysis/base_225_thermal/README.md`: about 8 W idle with the motor held
+at 1 A, 14 W with the Pi busy; inside air about 40 to 52 C in a 23 C room. The vents carry only
+about 15 % of the heat; the walls carry the rest. Not measured.
+
 ## 6. Unpowered hold and position tracking (kc's intent, 2026-12-05)
 
 kc intends to leave the motor unpowered when the tower is stationary and let the 100:1
@@ -298,3 +303,34 @@ solder-terminal SS-5, which has the same body and mounting holes.
   they can sit on a larger flange or ears while the body shrinks. Not decided. kc, 2026-12-08:
   the height cannot change (80 mm standoff stack stays, so the OTS order is not affected);
   footprint study waits until Fusion is free.
+
+## 10. 225 mm base, 2026-12-09
+
+Agent's summary of the redesign, worked through with kc in one session. Fusion versions:
+`base_deck` v19, `base_shell` v21, `base_floor` v22, `assembly_bottom_housing` v34.
+
+- **Footprint:** 225 mm round shell with a flat front for the panel, printed in PETG. The
+  front panel is one row: rocker at x -38, DC jack at 0, RJ45 at +38.
+- **Floor:** a 232 mm square plate with R10 corners instead of four ears, M6 flat heads at
+  the four frame holes (±90, ±104). The frame interface was checked against the original
+  Dynamixel-era bottom housing and has not changed. kc to confirm the M6 x 15 thread length
+  below the floor (8.5 mm, against about 5 mm before) against the frame.
+- **Standoffs (kc, 2026-12-09: "go with option 1 please"):** three stacks at (0, 66) and
+  (±32, -58). Each stack is HWS-0005 (35 mm M-F) under HWS-0002 (40 mm M-F), the lower stud in
+  an M4 heat-set insert in a 5 mm raised floor pad, with HWB-0018 M4 x 15 deck screws.
+  HWS-0004 drops out.
+- **Ribs vs standoffs (kc, 2026-12-09: "yes 3 standoffs no ribs"),** in answer to "Keep 3
+  standoffs with no ribs?" after the study in `analysis/base_225_fea/study_ribs_vs_standoffs/`.
+  Seat sag at 20 kg: 0.32 mm with the three standoffs, 0.54 mm with nothing under the deck,
+  0.37 mm with full-span ribs and a hub ring. The standoffs carry about half the load in
+  aluminium, which does not creep. The rib features in `base_deck` v19 are suppressed, not
+  deleted; delete them before the deck is released.
+- **Layout (kc, 2026-12-09):** for room to route wires near the panel, the Pi 5 moved 7 mm
+  back and 4 mm out, the SD-15 4 mm back (6 mm put its corner on a standoff pad), and the Tic
+  is rotated 45 deg CCW (`tic_angle`) and 6.5 mm back, so its terminal blocks face open space
+  and its USB end faces the Pi. The Tic's USB connector is not modelled: check the cable bend
+  room on the printed floor.
+- **Print the deck dense** (100 % infill, or 6 or more top and bottom layers with 50 % or more
+  infill): the FEA assumes a solid deck, and a sparse one bends noticeably more.
+- **To measure on the first unit:** hub height with a dial indicator, tower loaded, at day 0,
+  day 1, week 1 and month 1 (creep); Pi, motor and carrier temperatures after an hour closed.

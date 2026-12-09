@@ -1,0 +1,16 @@
+case,ribs,standoffs,mesh,load_kg,seat_sag_mm,deck_sag_at_back_standoff_mm,stress_deck_mpa,stress_shell_mpa,stress_floor_mpa,stress_carrier_mpa,standoff_force_each_n,share_of_load_in_standoffs
+r1s0,yes,no,coarse,20,0.53,0.28,5.0,5.5,7.6,2.2,0,0.00
+r0s1,no,yes (3),coarse,20,0.38,0.19,6.5,3.3,7.8,2.0,33 to 39,0.54
+r0s0,no,no,coarse,20,0.56,0.30,6.1,5.2,7.6,2.1,0,0.00
+r1s1,yes,yes (3),coarse,20,0.36,0.19,6.8,3.4,7.8,1.8,36 to 38,0.57
+r1s0,yes,no,full,20,0.54,0.29,5.1,5.3,7.3,3.1,0,0.00
+r0s1,no,yes (3),full,20,0.38,0.19,6.6,3.5,7.5,2.6,34 to 39,0.54
+r0s0,no,no,full,20,0.57,0.30,5.4,5.7,7.3,3.1,0,0.00
+r1s1,yes,yes (3),full,20,0.36,0.19,6.8,3.3,7.5,2.6,36 to 38,0.58
+r0s4A,no,yes (4) at (+/-60 +/-60),coarse,20,0.33,0.20,6.6,2.2,8.0,1.9,27 to 30,0.59
+r0s4B,no,yes (4) at (+/-65 +/-75),coarse,20,0.43,0.23,6.9,2.7,7.7,2.0,31 to 35,0.67
+r0s4C,no,yes (4) at (+/-45 +/-58),coarse,20,0.29,0.19,4.3,2.4,8.1,1.7,25 to 29,0.55
+v2s1,no,yes (3) at (0 66) (+/-32 -58) on pads,coarse,20,0.32,0.24,4.8,2.9,10.5,1.7,27 to 39,0.47
+v2s0,no,no,coarse,20,0.54,0.45,5.8,5.4,9.1,2.2,0,0.00
+v2s1,no,yes (3) at (0 66) (+/-32 -58) on pads,full,20,0.32,0.25,4.8,2.8,10.9,2.3,26 to 39,0.47
+v2s0,no,no,full,20,0.55,0.45,5.6,5.5,9.5,2.9,0,0.00
