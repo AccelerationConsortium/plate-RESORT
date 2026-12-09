@@ -287,3 +287,12 @@ solder-terminal SS-5, which has the same body and mounting holes.
   running (the first bring-up on the SD-15 had one at boot), and the Pi 5's 600 mA USB limit
   on a supply it cannot identify as 5 A. Run the full bring-up and load test on it before
   the SD-15 (3 A) is accepted for the build.
+- **Panel: no USB-C service port.** kc: "lets drop both usb-c service ports". The port went to
+  a Pi USB-A port, which can neither power the Pi nor give a laptop a login. The backup way in
+  when the network is down is a laptop cable to the panel RJ45, with a fixed second address
+  on the Pi's Ethernet (to be set up and tested with kc at the unit). The shell is to be
+  reprinted: drop the USB-C cutout, and fix the as-found clashes (RJ45 coupler, rocker, DC
+  jack). kc thinks the rocker CAD model is wrong; check it before the reprint.
+- **Open: make the base smaller** (kc, 2026-12-08: "theres a tone of empty space"). kc's
+  view: the outer mounting holes, set by the extrusion frame, are the only fixed spacing, and
+  they can sit on a larger flange or ears while the body shrinks. Not decided.

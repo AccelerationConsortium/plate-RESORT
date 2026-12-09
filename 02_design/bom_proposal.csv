@@ -23,17 +23,17 @@ base,B10,ECM-0005,in library,"Sensor board, AS5600 magnetic angle",1,Adafruit,63
 base,B11,HWX-0005,in library,"Magnet, 1/4 in OD x 1/4 in thick, diametrically magnetized",1,McMaster-Carr,5862K213,"kc 2026-12-07: ""1/4 in thick"". Order AC-99-20261030"
 base,B12,ECX-0002,in library,"Microswitch, SS-5T, pin plunger, quick-connect tabs",1,Aratas (Omron),SS-5T,"kc 2026-12-05: bare button, no roller; plug-on wiring, no soldering. To buy: the unit has the solder-terminal switch. CAD model is still the solder-terminal SS-5 (same body and holes). Terminal markings looked swapped at bring-up"
 base,B13,ECJ-0004,in library,"DC barrel jack, panel mount, 5.5 x 2.1 mm",1,Tensility,10-03609,model in CAD
-base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,CAD model is named SW-R2-1A-F-1-0 and is oversized; CONFIRM part
+base,B14,ECX new,not identified,"Rocker switch, 19.2 x 13.2 mm cutout",1,,,"CAD model is named SW-R2-1A-F-1-0 and is oversized; CONFIRM part; kc 2026-12-08: ""almost certain its wrong"", check before the shell reprint"
 base,B15,ECJ new,new,RJ45 panel coupler,1,,RCP-5SPFFH-SCU7001,CONFIRM manufacturer
-base,B16,ECJ new,not identified,USB-C F-F panel coupler,1,,,CONFIRM part
+base,B16,ECJ new,drop,USB-C F-F panel coupler,1,,,"CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it could not power the Pi or reach it); RJ45 is the backup way in"
 base,B18,ECP-0003,in library,"Wall adapter, 12 V 3 A, 5.5 x 2.1 mm centre positive",1,Bel (CUI),SWI36-12-N-P5,ghost design
 base,B19,ECM-0007,in library,"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,SparkFun,DEV-15945,"kc 2026-12-05: keep the pHAT, not the Qwiic SHIM; the 5 V supply feeds the Pi through it. The first one had an SDA-SCL short. 2026-12-08: replacement pHAT fitted, Pi fed from the SD-15 through it, encoder answers (bringup pi,encoder pass). No CAD model yet"
 base,B20,ECF new,not identified,"Heatsink, Pi SoC",1,,,CONFIRM part; must suit the Pi 5
-base,B21,ECJ new,not identified,"Dust cap, USB-C",1,,,CONFIRM part
+base,B21,ECJ new,drop,"Dust cap, USB-C",1,,,"CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it could not power the Pi or reach it); RJ45 is the backup way in"
 base,,ECX-0001,in library,"Memory card, microSD 64 GB",1,SanDisk,SDSQXCU-064G-GN6MA,missing from the old BOM; CONFIRM the card in the unit; ghost design
 base,W5,ECW new,new,"Cable, Qwiic, 200 mm",1,,,ghost design; ECW-0001 (100 mm) if it reaches
 base,W8,ECW new,new,"Patch cable, Cat5e, 15 cm",1,,,ghost design; CONFIRM part
-base,W9,ECW new,new,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,ghost design; CONFIRM part
+base,W9,ECW new,drop,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,"ghost design; CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it could not power the Pi or reach it); RJ45 is the backup way in"
 base,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,hub
 base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4, shell 4 (floor 4 removed: standoffs are screwed from below). CONFIRM the inserts fitted are this type (hole size differs by make)"
 base,H3,HWN-0008,in library,"Heat-set insert, M3",7,E-Z LOK,TH-M30-SV,shell top 5; deck 2 for the limit switch mount. CONFIRM as H2
