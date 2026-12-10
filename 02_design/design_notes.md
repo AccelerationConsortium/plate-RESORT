@@ -616,3 +616,9 @@ kc's answers to the open G2 points:
   CAD and is checked on the unit.
 - **Home offset:** set once per build by eye: home, jog until the home mark is centred in the
   window, save the offset (REQ-013).
+- **Tic mounting:** the two M2 holes on the Tic have parts within about 2 mm (the terminal block
+  at one, the header at the other), too close for a 5.5 mm heat-set insert boss. The 4.5 mm
+  printed bosses stay; the holes are tapped M2 and take M2 x 10 socket heads (HWB-0002). This
+  departs from the heat-set insert rule for printed parts, by kc's decision (2026-12-10).
+- **Tic current limit:** set in software and adjustable at any time over USB; 0.7 A proposed,
+  tuned at the first build.

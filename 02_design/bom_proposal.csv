@@ -55,7 +55,7 @@ base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",9,McMaster-Carr,,"SD-
 base,F7,HWB-0003,in library,"Screw, M2.5 x 6 mm, pan head",4,McMaster-Carr,,Pi
 base,F8,HWB-0037,in library,"Screw, M2.5 x 8 mm, pan head",4,McMaster-Carr,92000A105,AS5600 into the encoder-mount inserts; M2.5 x 6 gives only 1 mm of thread. CAD shows HWB-0003 as a placeholder: swap the model
 top,F13,HWB-0006,in library,"Screw, M3 x 6 mm, flat head",6,McMaster-Carr,92125A126,hub lip ring halves into the deck inserts
-base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"
+base,F9,HWB-0002,in library,"Screw, M2 x 10 mm, socket head",2,,,"Tic, into M2 threads tapped in the 4.5 mm printed bosses (kc 2026-12-10: tap, no insert; parts on the board sit too close to the holes for a 5.5 mm insert boss). Same screw as the SS-5T. CHECK the boss is deep enough for 8 mm of thread"
 base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
 base,C1,ECJ-0003,in library,"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), fully insulated",2,KS Terminals,FDFNY1-110(5)A,for the SS-5T tabs; replaces the 0.187 in receptacle. Agent's pick from the supplier listing: CONFIRM fit on a real switch
