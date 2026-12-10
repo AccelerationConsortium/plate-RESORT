@@ -586,4 +586,4 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   - Against REQ-008 (1 mm): 0.55 mm at 10 N for the top tray, solid. A real plate (0.1 to 0.35 kg)
     gives about 0.05 to 0.2 mm. The full 10 N with a 2 to 3 times allowance for infill and creep
     gives 1.1 to 1.7 mm on the top tray only. If that matters, carry the spine a few mm above the
-    top tray or add a rib over it; not done.
+    top tray or add a rib over it. kc decided to leave the top tray as it is (2026-12-10).
