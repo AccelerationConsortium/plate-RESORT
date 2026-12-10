@@ -1,0 +1,6 @@
+mesh_*.inp
+run_*/
+*.rst
+*.esav
+*.full
+*.lock

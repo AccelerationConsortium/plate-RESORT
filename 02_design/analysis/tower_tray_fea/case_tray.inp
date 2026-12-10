@@ -1,0 +1,89 @@
+! One tray unit, solid PETG, held at both M6 holes (coupling-nut contact on the back face y=4),
+! 10 N spread over the well-plate footprint (128 x 85.5 mm) on the shelf top z=50. Linear: scale results.
+/BATCH
+/NOPR
+/PREP7
+SHPP,OFF
+ET,1,SOLID187
+MP,EX,1,2000
+MP,PRXY,1,0.38
+/INPUT,mesh_tray_%s,inp
+! supports: annulus r 3.2..5.5 around each hole on y=4
+NSEL,S,LOC,Y,3.99,4.01
+NSEL,R,LOC,X,-5.5,5.5
+NSEL,R,LOC,Z,5,41
+*GET,NC,NODE,,COUNT
+CM,BACK,NODE
+NSEL,NONE
+*GET,NMX,NODE,,NUM,MAX
+CMSEL,S,BACK
+*GET,ND,NODE,,NUM,MIN
+NSEL,NONE
+CMSEL,S,BACK
+*DO,I,1,NC
+  XX=NX(ND)
+  ZZ=NZ(ND)
+  R1=SQRT(XX*XX+(ZZ-10.5)*(ZZ-10.5))
+  R2=SQRT(XX*XX+(ZZ-35.5)*(ZZ-35.5))
+  *IF,R1,LE,5.5,THEN
+    D,ND,ALL,0
+  *ELSEIF,R2,LE,5.5
+    D,ND,ALL,0
+  *ENDIF
+  ND=NDNEXT(ND)
+*ENDDO
+ALLSEL
+! load: plate footprint, shelf top z=50, x -64..64, y -87.5..-2
+NSEL,S,LOC,Z,49.99,50.01
+NSEL,R,LOC,X,-64,64
+NSEL,R,LOC,Y,-87.5,-2
+SF,ALL,PRES,10/(128*85.5)
+ALLSEL
+FINISH
+/SOLU
+ANTYPE,STATIC
+EQSLV,PCG,1E-8
+SOLVE
+FINISH
+/POST1
+SET,LAST
+ALLSEL
+FSUM
+*GET,FZ,FSUM,,ITEM,FZ
+*GET,NFIX,NODE,,COUNT
+NSORT,U,Z
+*GET,UZMIN,SORT,,MIN
+*GET,NUZ,SORT,,IMIN
+NSORT,S,EQV
+*GET,SMAX,SORT,,MAX
+*GET,NSM,SORT,,IMAX
+! corner deflections of the shelf (bottom face z=46)
+UFL=UZ(NODE(-70,-93.5,46))
+UFR=UZ(NODE(70,-93.5,46))
+UBL=UZ(NODE(-70,4,46))
+UCF=UZ(NODE(0,-93.5,46))
+*CFOPEN,result_tray,txt
+*VWRITE,FZ,UZMIN,NX(NUZ),NY(NUZ),NZ(NUZ)
+('reaction_FZ_N ',F9.3,'  uz_min_mm ',F9.4,' at ',3F8.1)
+*VWRITE,SMAX,NX(NSM),NY(NSM),NZ(NSM)
+('seqv_max_MPa ',F9.3,' at ',3F8.1)
+*VWRITE,UFL,UFR,UBL,UCF
+('uz front-left ',F9.4,' front-right ',F9.4,' back-left ',F9.4,' front-centre ',F9.4)
+*CFCLOSE
+! plots
+/SHOW,PNG
+/GFILE,1000
+/VUP,1,Z
+/VIEW,1,1,-1.2,0.8
+/RGB,INDEX,100,100,100,0
+/RGB,INDEX,0,0,0,15
+/DSCALE,1,AUTO
+/TITLE,Tray unit: UZ (mm) at 10 N on the plate footprint
+PLNSOL,U,Z
+/TITLE,Tray unit: von Mises (MPa) at 10 N
+PLNSOL,S,EQV
+/VIEW,1,0,0,-1
+/TITLE,Tray unit underside: von Mises (MPa) at 10 N
+PLNSOL,S,EQV
+/SHOW,CLOSE
+FINISH

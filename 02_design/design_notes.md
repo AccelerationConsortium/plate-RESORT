@@ -334,3 +334,139 @@ Agent's summary of the redesign, worked through with kc in one session. Fusion v
   infill): the FEA assumes a solid deck, and a sparse one bends noticeably more.
 - **To measure on the first unit:** hub height with a dial indicator, tower loaded, at day 0,
   day 1, week 1 and month 1 (creep); Pi, motor and carrier temperatures after an hour closed.
+
+### 10.1 Radial bearing 6809-2Z in place of the 6807 (2026-12-09)
+
+kc damaged the 6807 and asked for a larger bearing so the four gearbox M4 screws under it can
+be reached: they sit on a 35 mm circle, the 6807 bore is 35 mm, and its inner ring covered half
+of each 8 mm head. Options put to kc: A 6809-2Z (45 x 58 x 7), B 6810-2Z (50 x 65 x 7), C keep
+the 6807 fixed to the hub. **Decision (kc): "A go".**
+
+- HWM-0006, McMaster 6656K225 (library PR #38); model in Fusion `OTS library/HWM`.
+- `turntable_hub` v8: `bearing_bore` = 45 mm, journal `bearing_bore/2 - journal_clearance/2`
+  (0.05 mm slip, bearing stays in the carrier); shoulder above the inner ring r 24.
+- `turntable_carrier` v6: `bearing_od` = 58 mm, `seat_clearance` = 0.15 mm (agent-proposed:
+  the 6807 seat cut at size had to be sanded; adjust to the printer); relief r 29.5; shoulder
+  bore r 26.5 so only the outer ring is held and the M4 heads (to r 21.5) pass through the bore.
+  Wall to the M4 insert holes 5.7 mm; thrust washer still supported from r 29.5.
+- `assembly_bottom_housing` v38: bearing swapped, joint re-made, no new interference.
+  `assembly_plate_resort_v3` v3 points to it.
+- Not checked: the FEA was not re-run with the larger hub and carrier.
+- Base v35 was a recovered copy saved with a stray LSN-A-0002 board; v34 was promoted (v36).
+
+### 10.2 Hub disc, tray fasteners, tray check (2026-12-09)
+
+- kc: "the hub can be slightly bigger so that the din rail actually rests entirely on the hub".
+  The rail feet reach r 66.2 mm, so the 130 mm disc left them overhanging. `turntable_hub` v9:
+  new user parameter `hub_od` = 140 mm drives the disc. `assembly_bottom_housing` v39 has no
+  new interference.
+- kc: "we should still install all standoffs because we want to be able to freely swap the
+  trays". `Tower 600 mm 40 plates` v5 fills all 10 holes of each of the 8 tray stacks:
+  80 each of 93590A106 coupling nut, HWB-0028 M6x10 flat and HWB-0032 M6x10 button (was 32).
+  Each set is jointed to its hole, the same way as the existing sets.
+- `assembly_plate_resort_v3` v4 uses base v39 and tower v5. The lowest tray is at z 119.7.
+  The highest static base part is the Oldham disc at z 87.3, and the hub top is at z 98.5.
+  The trays interfere with nothing.
+- Tray stiffness, FEA (`analysis/tower_tray_fea/`, MAPDL, 18 k quadratic tets at 3 mm, solid PETG
+  E = 2000 MPa, held at the two M6 holes on the back face, 10 N spread over the plate
+  footprint; 42 s, lowest free RAM 1.1 GB): the front edge drops 0.57 mm at 10 N, nearly the
+  same across the width (0.56 mm at the centre). The tray tilts forward as a whole, about 0.34 deg,
+  because the 4 mm spine bends around the two screws; the shelf itself bends little. Peak stress
+  2.4 MPa at the top hole. Linear, so per plate: 0.1 kg about 0.06 mm, 0.35 kg deep-well about
+  0.2 mm. Real infill and PETG creep make it larger, perhaps 2 to 3 times. The agent's first
+  hand estimate (0.05 mm) was wrong: it treated the walls as fixed and missed the spine.
+  Stiffer options if wanted: thicker spine, side walls carried further forward, or ribs.
+- The tray has no fillets. The only edge treatment is the lip chamfer. The shelf-to-wall and
+  shelf-to-spine inside corners are sharp, which is where the cantilever moment peaks.
+  `Gusset cut sketch` is not fully constrained.
+- Shelf top to the next shelf's underside is 46 mm: SBS plates at 14.4 mm fit. A deep-well
+  plate of about 44 mm does not leave room to lift it over the 3 mm lip.
+- The OTS model HWB-0028 holds two overlapping bodies (Screw 1, Screw 2). It shows up as 80
+  self-interferences in the tower. This is a library model defect and was not fixed here.
+
+### 10.3 Oldham coupling play (2026-12-09)
+
+- kc: "there is some backlash for the oldham coupling im not sure i like it", and asked whether
+  the bearing, which sits flush with the top surface, needed to go deeper.
+- Bearing: the flush position is correct. The 6809 pocket is 7 mm deep and the bearing is 7 mm
+  wide. The hub height is set by the thrust stack, with a 0.5 mm gap above the inner ring.
+- Cause found in the CAD: the printed tongue on `turntable_hub` was full width only from
+  z 87.9 to 85.7, with a 1 mm chamfer below that. It gripped the disc's 3.7 mm deep slot over
+  only 1.6 mm. The width fit (7.88 mm tongue in a 7.92 mm slot, `oldham_fit` 0.02 mm a side)
+  is tighter than a print holds, so the real play is set by the print.
+- Change, kc "Yes, lengthen it": `turntable_hub` v10, with new parameter `oldham_tongue_len`
+  = 3.9 mm (was 3.2) and the lead-in chamfer at 0.3 mm (was 1). The tongue is now full width
+  from z 84.3 to 87.9, so it engages 3.0 mm, and its tip is 0.35 mm above the slot floor. No
+  interference. Base v40 and top v5 use it.
+- Not checked: the gearbox's own backlash (HG100 spec not found). The encoder is on the motor
+  shaft and sees neither the gearbox play nor the coupling play.
+- Software option, not done: end every move in the same direction (overshoot and come back),
+  and keep the motor energized while the robot works at the tower.
+- Tray decision (kc, 2026-12-09): "0.34 deg doesnt sound awful"; the tray stays as is. Constraint
+  for any later tray redesign, from kc: "any stiffer and more material added underneath limits how
+  much room there is to put a tray underneath", so stiffening must not add depth below the shelf.
+
+### 10.4 Tower tipping and a hub hold-down (2026-12-09)
+
+- kc: "if someone knocks into it i think theres a good chance this thing just falls over".
+  Nothing holds the hub down; it rests on the thrust stack. A tower of about 600 mm tips over the
+  thrust bearing edge (r 39 mm) at a push at the top of about 6 % of its weight (estimate).
+- kc: "for the current build of the 80 storage solution, i have a top bearing so it wont come
+  off. but for other designs im not sure becuase shorter ones should just be freestanding".
+  Superseded below: kc wants the hold-down for the first build.
+- Concept for freestanding variants (sketched, not modelled): a retaining ring under the 6809
+  inner race (r 15-25.5, about z 66-70.5, 4 x M3 into heat-set inserts in the 8.5 mm hub
+  journal wall, 0.2 mm gap so it does not preload the bearing), and a 1.5 mm cover ring over
+  the outer race, held by 4 x M2.5 into the carrier. The carrier's thrust-washer face drops from
+  z 79.5 to 78 to make room, so the stack height is unchanged. The ring clears the gearbox M4
+  heads by about 3 mm and the carrier pocket wall by 1 mm. Open: the hub, bearing and ring go
+  in as one unit, so the bearing seat must be a slip fit; and a hard knock still loads printed
+  parts in tilt.
+- kc, 2026-12-09: "i still want this option? the first build will actually be freestanding with the
+  3m one i think". A retainer under the inner race and a cover over the outer race were
+  modelled first (hub v11, carrier v7, base v41) and then dropped: drawing the exploded view
+  showed they cannot be assembled. The cover screws end up under the thrust stack and the hub
+  disc, and the retainer screws can only be driven from inside the carrier. They also stopped the
+  hub dropping in. Hub v12 and carrier v8 restore v10 and v6. The two designs are in
+  `v3/base/Obsolete`, named `OBSOLETE ...` (never released).
+- kc: "remember i still need to be able to pretty much drop this thing in", then "Yes, model the
+  ring". Modelled:
+  - New `hub_lip_ring_half` v1 (sizes below were changed in v2), used twice: a 180 deg L-section ring. Wall d 142-150 from the
+    deck up, 1 mm clear of the 140 mm hub disc. Lip from d 135, 2.5 mm thick, 0.3 mm over the hub
+    disc top (`lip_gap`), 1.3 mm clear of the DIN rail feet. Flange d 150-168, 3 mm, on the deck,
+    3 x HWB-0006 (M3 x 6 flat head) per half. Parameters `lip_ring_*`, `hub_top_h`, `lip_gap`,
+    `lip_t`.
+  - The ring is split because a one-piece ring cannot pass over the disc: the lip overlaps it.
+    Each half slides in from the side at lip height, after the hub is in; the tower can stay on.
+  - `base_deck` v20: 6 x HWN-0008 holes (5.23 mm, through) at r 80 (`lip_ring_screw_r`),
+    30 deg + n x 60, so the split lines are at 0 and 180 deg.
+  - `assembly_bottom_housing` v43, `assembly_plate_resort_v3` v7. No interference from the ring,
+    its screws or inserts.
+- Load path: a knock lifts the hub until its disc rim hits the lip, and the deck takes it at r 70
+  instead of the bearing and carrier at r 25. In normal running nothing touches.
+- Not checked: the lip only overlaps the flat top of the disc by 0.5 mm (r 67.5-68); outside r 68
+  the disc has a 2 mm edge break, so on a hard lift the lip bears on that edge. Strength of a
+  4 mm printed wall 43 mm tall is not estimated. The ring also covers the pinch point at the
+  disc rim (RISK-004): check this when the risk file is next reviewed.
+- kc, 2026-12-09: "how much of a gap is there between the din rail and the lip ring we need some
+  tolerance there". It was 1.3 mm radial. The lip cannot simply open up: the hub disc's flat top
+  ends 2 mm inside its rim (edge fillet). So `hub_od` 140 -> 146 (`turntable_hub` v13), lip ID
+  135 -> 139, wall ID 142 -> 148, flange OD 168 -> 180, screws r 80 -> 83 (`hub_lip_ring_half` v2,
+  `base_deck` v21). Measured in `assembly_plate_resort_v3` v8: lip to DIN rails 3.3 mm, lip over
+  the flat top of the disc 1.5 mm, ring to hub 0.3 mm. Base v44.
+- kc: "the outer lip should just be optional ... for my big configuration 80 one, i wont need it".
+  Proposed: the deck always has the 6 inserts; the ring is fitted or not per build, and nothing
+  else depends on it. Decision open.
+- Seen in the same check, not caused by this change: the hub's `home_cam` overlaps the SS-5 lever
+  by 2.4 mm3 at the modelled position, and the hub touches a 4844N111 gusset (the part being
+  replaced).
+- Gusset (kc, 2026-12-09): "repalce with this gusset" (McMaster 4844N124). New OTS part HWX-0006,
+  supplier simplified STEP in `OTS library/HWX`, bracket black, screws and T-nuts silver. In
+  `Tower 600 mm 40 plates` v6 the four 4844N111 gussets are replaced, each jointed to the spine end
+  face with its back faces on the same planes as before (bracket 25 mm tall, 22 mm wide, centred on
+  the slot). The model's spine-side T-nut overlaps the slot lips (64.6 mm3): the supplier model
+  shows the nut higher than it sits when tightened.
+- Checked in `assembly_plate_resort_v3` v10 (tower v6, base v44): each gusset's bottom-leg hole is
+  on a hub HWN-0011 insert, as before, and the kit's button head screw reaches 6 mm into it. The
+  bottom-leg T-nut is not used on this build (the screw goes into the insert); in the model it
+  sits inside the hub. `RG_tower` was rebuilt after the swap (it held the removed gussets).

@@ -1,0 +1,3 @@
+reaction_FZ_N    -9.954  uz_min_mm   -0.5748 at     70.0   -93.5    47.2
+seqv_max_MPa     2.448 at     -0.0     4.0    41.5
+uz front-left   -0.5748 front-right   -0.5748 back-left    0.0276 front-centre   -0.5616
