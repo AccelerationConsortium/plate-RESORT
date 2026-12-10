@@ -1,28 +1,32 @@
 # Requirements (SOP-004 section 5). Frozen at G1, DR-001, 2026-12-10. Changes follow SOP-001.
+# 2026-12-10: plate hotel PST-A-0004 added to scope after G1 (plan.yaml); applies_to says which
+# variant each requirement covers: resort (PST-A-0001), hotel (PST-A-0004) or both.
 # agent-proposed = the agent's number, accepted by kc as a first guess; re-checked at G3.
 - id: REQ-001
-  statement: With the robot taught on one slot in one column, turning to any other column puts the same
-    slot within 1 mm of the taught position in every direction, at the bottom and the top tray, over 20
-    moves under the design load. Key functional test.
-  source: 'kc: indexes the column to the robot; 0.2 deg too tight (2026-12-10). 1 mm agent-proposed, about
-    0.45 deg at a plate centre about 130 mm from the axis (radius to confirm in CAD)'
+  statement: With the robot taught on one slot in one column, turning to any other column puts the same slot within
+    1 mm of the taught position in every direction, at the bottom and the top tray, over 20 moves under the design
+    load. Key functional test.
+  source: 'kc: indexes the column to the robot; 0.2 deg too tight (2026-12-10). 1 mm agent-proposed, about 0.45
+    deg at a plate centre about 130 mm from the axis (radius to confirm in CAD)'
   standard: null
   verification: test
-  verified_by: 'Physical: visit every column 20 times, bottom and top tray, measure the offset from the
-    taught column. Method is the tester''s choice, e.g. a robot arm taught on one slot, or a fixed camera
-    with a target in the slot and overlaid images'
+  verified_by: 'Physical: visit every column 20 times, bottom and top tray, measure the offset from the taught column.
+    Method is the tester''s choice, e.g. a robot arm taught on one slot, or a fixed camera with a target in the
+    slot and overlaid images'
   item: hardware
+  applies_to: resort
 - id: REQ-002
-  statement: Carries the largest supported tower, 100 standard SBS plates fully loaded (design load 25
-    kg), with the hub sagging no more than 0.5 mm.
-  source: 'kc: 100 standard SBS plates fully loaded is the maximum (2026-12-10). About 21 kg (empty tower
-    about 11 kg, plates about 0.1 kg each); 25 kg with margin. 0.5 mm agent-proposed: half of REQ-001''s
-    1 mm, since a sagging hub drops every tray'
+  statement: Carries the largest supported tower, 100 standard SBS plates fully loaded (design load 25 kg), with
+    the hub sagging no more than 0.5 mm.
+  source: 'kc: 100 standard SBS plates fully loaded is the maximum (2026-12-10). About 21 kg (empty tower about
+    11 kg, plates about 0.1 kg each); 25 kg with margin. 0.5 mm agent-proposed: half of REQ-001''s 1 mm, since a
+    sagging hub drops every tray'
   standard: null
   verification: analysis
-  verified_by: 'Base FEA (analysis/base_225_fea): 0.37 mm at 20 kg, about 0.46 mm at 25 kg (linear). Creep
-    in service: REQ-003'
+  verified_by: 'Base FEA (analysis/base_225_fea): 0.37 mm at 20 kg, about 0.46 mm at 25 kg (linear). Creep in service:
+    REQ-003'
   item: hardware
+  applies_to: resort
 - id: REQ-003
   statement: Under the design load left in place, the hub drops no more than 0.2 mm in a week (creep).
   source: 'kc: creep is what the standoffs are for (2026-12-09); 0.2 mm and one week agent-proposed'
@@ -30,14 +34,16 @@
   verification: test
   verified_by: Hub height before and after a one-week soak
   item: hardware
+  applies_to: resort
 - id: REQ-004
-  statement: Finds its home position by itself after power-up, and every column then lands within REQ-001's
-    1 mm, 5 times out of 5.
+  statement: Finds its home position by itself after power-up, and every column then lands within REQ-001's 1 mm,
+    5 times out of 5.
   source: as built (SS-5 home switch); numbers agent-proposed
   standard: null
   verification: test
   verified_by: 'Physical: power-cycle and home 5 times, indicator at a tray'
   item: hardware
+  applies_to: resort
 - id: REQ-005
   statement: Bolts down to a deck.
   source: 'as built (v3 base); kc: say only that it bolts to a deck (2026-12-10)'
@@ -45,42 +51,47 @@
   verification: inspection
   verified_by: Bolt it to a deck
   item: hardware
+  applies_to: both
 - id: REQ-006
-  statement: 'Runs for an hour as in service in a normal lab room without overheating: the controller
-    does not throttle and the inside stays below 55 C.'
+  statement: 'Runs for an hour as in service in a normal lab room without overheating: the controller does not throttle
+    and the inside stays below 55 C.'
   source: kc raised heat (2026-12-05); 55 C agent-proposed (PETG softens about 75 C)
   standard: null
   verification: test
   verified_by: One hour as in service; inside temperature and the controller's throttle flag
   item: hardware
+  applies_to: resort
 - id: REQ-007
-  statement: With the base bolted down, the tower stays seated when pushed sideways at its top with 20
-    N.
+  statement: Bolted down, the tower on its base, or a standalone column, stays in place and upright when pushed
+    sideways at its top with 20 N.
   source: 'kc: a knock could tip it (2026-12-09); 20 N agent-proposed (finding F-007)'
   standard: null
   verification: test
-  verified_by: 'Physical: spring scale at the tower top'
+  verified_by: 'Physical: spring scale at the top of the tower and of the standalone column'
   item: hardware
+  applies_to: both
 - id: REQ-008
   statement: 'Holds SBS-footprint labware in the number of columns and trays per column set by the configuration;
-    a loaded tray''s front edge is no more than 1 mm below unloaded. First configuration verified: 4 columns
-    of 10 trays on 600 mm rails.'
+    a loaded tray''s front edge is no more than 1 mm below unloaded. First configuration verified: 4 columns of
+    10 trays on 600 mm rails (resort); 1 column of 10 trays on a 600 mm rail (plate hotel).'
   source: 'kc: modular, columns and trays vary (2026-12-10); tray accepted as is (2026-12-09); 1 mm agent-proposed
     (FEA 0.57 mm at 10 N)'
   standard: ANSI SLAS 1-2004 (footprint)
   verification: analysis, inspection
   verified_by: Tray FEA (analysis/tower_tray_fea); the configuration is built as listed
   item: hardware
+  applies_to: both
 - id: REQ-009
-  statement: Within a column, every slot sits at its nominal pitch from the first slot within 1 mm in
-    every direction, so a robot taught on one slot reaches the others by offset.
-  source: 'kc: robot programs teach one tray and offset from it; printing five trays on one plate keeps
-    them aligned; 1 mm (2026-12-10)'
+  statement: Within a column, every slot sits at its nominal pitch from the first slot within 1 mm in every direction,
+    so a robot taught on one slot reaches the others by offset.
+  source: 'kc: robot programs teach one tray and offset from it; printing five trays on one plate keeps them aligned;
+    1 mm (2026-12-10)'
   standard: null
   verification: inspection
-  verified_by: 'Physical: height gauge or calipers from the first seat to each other seat, and a dial
-    indicator run down the column on the seat edge'
+  verified_by: 'Physical: height gauge or calipers from the first seat to each other seat, and a dial indicator
+    run down the column on the seat edge'
   item: hardware
+  applies_to: both
 - id: REQ-010
   statement: Has a wired network connection as a backup to wireless.
   source: 'kc: Ethernet is a backup connection (2026-12-10); as built (panel RJ45)'
@@ -88,29 +99,31 @@
   verification: test
   verified_by: Connect over the cable with wireless off
   item: hardware
+  applies_to: resort
 - id: REQ-011
-  statement: The controller can be reached remotely over the network for updates and diagnosis, without
-    opening the base.
+  statement: The controller can be reached remotely over the network for updates and diagnosis, without opening
+    the base.
   source: 'kc: remote access to the controller is a requirement (2026-12-10)'
   standard: null
   verification: test
   verified_by: Log in from another computer on the lab network
   item: software
+  applies_to: resort
 - id: REQ-012
-  statement: 'Has a connection on the panel for an external E-stop: when it opens, the motor stops within
-    0.5 s and the controller stays on and keeps its position; a shorting plug allows standalone use.'
+  statement: 'Has a connection on the panel for an external E-stop: when it opens, the motor stops within 0.5 s
+    and the controller stays on and keeps its position; a shorting plug allows standalone use.'
   source: 'kc: a panel connection to wire an E-stop is good enough (2026-12-10); 0.5 s agent-proposed'
   standard: null
   verification: test
-  verified_by: 'Physical: open the connection mid-move; time the stop; check the controller still reports
-    its position'
+  verified_by: 'Physical: open the connection mid-move; time the stop; check the controller still reports its position'
   item: hardware
+  applies_to: resort
 - id: REQ-013
-  statement: Each column's pickup position can be checked by eye against a fixed mark on the base, for
-    any supported column count (at least 4 and 6).
-  source: 'kc: an alignment feature tied to homing and the column count; 4 and 6 columns are reasonable
-    (2026-12-10)'
+  statement: Each column's pickup position can be checked by eye against a fixed mark on the base, for any supported
+    column count (at least 4 and 6).
+  source: 'kc: an alignment feature tied to homing and the column count; 4 and 6 columns are reasonable (2026-12-10)'
   standard: null
   verification: inspection
   verified_by: Home, visit each column, check the marks line up
   item: hardware
+  applies_to: resort
