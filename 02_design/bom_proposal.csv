@@ -12,7 +12,7 @@ base,P5,PST-0005,"custom, allocated 2026-12-10",Base floor,1,,,Fusion base_floor
 base,P6,PST-0006,"custom, allocated 2026-12-10",AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v9
 base,P7,PST-0009,"custom, allocated 2026-12-10",Hub lip ring half,2,,,"Fusion hub_lip_ring_half v2; tower hold-down, two halves screwed to the deck over the hub disc rim (2026-12-09)"
 base,,PST-0010,"custom, allocated 2026-12-10",Limit switch mount,1,,,"Fusion limit_switch_mount v3; new part, split from the deck (kc 2026-12-05). Number not suggested yet"
-base,B1,ECA-0001,in library,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,model in CAD
+base,B1,ECA-0001,in library,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,"model in CAD; DISCONTINUED by the supplier (2026-12-10): build from lab stock; redesign in the next revision (FI-003, RISK-009)"
 base,B2,HWM-0001,in library,"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T207,modelled as a local component
 base,B3,HWM-0002,in library,"Oldham coupling disc, acetal",1,McMaster-Carr,59985K63,modelled as a local component
 base,B4,HWM-0003,in library,"Needle thrust bearing, 55 x 78 x 3 mm",1,McMaster-Carr,5909K22,modelled as a local component
