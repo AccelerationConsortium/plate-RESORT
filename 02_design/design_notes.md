@@ -530,3 +530,24 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   and bottom hole of each five-tray part on each rail: 24 in place of 80.
 - **Threadlocker:** Loctite 243 (HWA-0001, ghost design) on each button head into its coupling
   nut, so the nut does not loosen on the rail. Not on the tray flat heads.
+
+## 13. Tray gusset clears a plate with lid, 2026-12-10
+
+- **Problem:** the support gusset under each tray was a quarter-ellipse 31 mm deep that ran from
+  the tray floor below up to the tray above. A plate taller than about 16 mm (most plates with a
+  lid) hit it at the plate's back edge, 2 mm in front of the spine.
+- **Change (`PST-0007 Well plate tray stack` v4; configuration `5 trays` v7):**
+  - new user parameters `plate_clear_h` = 25 mm and `gusset_depth` = 46 mm;
+  - the gusset now starts `plate_clear_h` above each tray floor at the spine face and reaches
+    `gusset_depth` out, tangent to the underside of the tray above;
+  - side wall depth = `gusset_depth` + 4 mm;
+  - `Gusset cut sketch` redrawn and fully constrained;
+  - `Lip chamfer` had lost one edge (back inner edge, right half); re-selected.
+- **Clearance above the tray floor** (checked on the solid at the gusset): 29 mm at 1 mm from the
+  spine, 31 mm at the plate's back edge, 38 mm at 10 mm, 46 mm from 45 mm out. A plate with lid
+  up to 25 mm tall clears it, including the 3 mm lift over the lip.
+- **Pocket left as is** (128.0 x 85.5 mm, chamfered lip): kc confirmed plates drop in neatly.
+- **Open:** the tray FEA behind REQ-008 (0.57 mm at 10 N) was run on the old gusset. The new
+  gusset is shallower at the spine (21 mm high, was 46 mm), so the tray may droop more; re-run the
+  FEA before REQ-008 is verified. The tower still references `5 trays` v6 until its references
+  are updated.
