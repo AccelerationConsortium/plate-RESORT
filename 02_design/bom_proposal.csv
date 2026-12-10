@@ -43,7 +43,7 @@ base,,ECX-0001,in library,"Memory card, microSD 64 GB",1,SanDisk,SDSQXCU-064G-GN
 base,W5,ECW new,drop,"Cable, Qwiic, 200 mm",1,,,kc 2026-12-10: the 100 mm cable (ECW-0001) is long enough; the line below covers it
 base,W8,ECW-0003,in library (PR open),"Patch cable, Cat6, 15 cm",1,Tripp Lite,N201-06N-BK,"Pi to the RJ45 coupler; kc has one, listed so the BOM is complete (kc 2026-12-10). Ghost design"
 base,W9,ECW new,drop,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,"ghost design; CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it could not power the Pi or reach it); RJ45 is the backup way in"
-tower,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"hub (4 take the gusset screws HWB-0032, 4 spare)"
+tower,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"hub, all 8 take the bracket screws HWB-0032"
 base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4, shell 4 (floor 4 removed: standoffs are screwed from below). Library part, fitted as listed (kc 2026-12-10)"
 base,H3,HWN-0008,in library,"Heat-set insert, M3",13,E-Z LOK,TH-M30-SV,"shell top 5; deck 2 for the limit switch mount; deck 6 for the hub lip ring (2026-12-09). Library part, fitted as listed (kc 2026-12-10)"
 base,H4,HWN-0007,in library,"Heat-set insert, M2.5",8,McMaster-Carr,94180A321,"floor Pi bosses 4; encoder mount 4, pressed in from the back (replaces the self-tapping screws)"
@@ -72,9 +72,9 @@ tower,B1,PST-0007,"custom, allocated 2026-12-10","Well plate tray stack, 5 trays
 tower,,,"custom, not allocated (not built)","Well plate tray stack, 2 trays, 50 mm pitch",0,,,"Fusion well_plate_tray_multiple, configuration '2 trays'; not used in the default tower"
 tower,,,"custom, not allocated (not built)","Well plate tray, single",0,,,"plate hotel well_plate_tray v11, its own design (kc 2026-12-05); not used in the default tower"
 tower,B5,PST-0008,"custom, allocated 2026-12-10",Rail adapter,3,,,3 per tower (kc 2026-12-10). Fusion '4 channel 8020 rail adapter'
-tower,A8,HWX-0001,in library,"Extrusion, 25 mm square, 2 ft",1,McMaster-Carr,4633N77,"2 ft length; the old BOM said 4633N79, which McMaster treats as the same item"
+tower,A8,HWX-0007,in library (PR open),"Extrusion, 25 mm square, 2 ft, black anodized",1,McMaster-Carr,4633N13,black anodized (kc 2026-12-10); same profile as HWX-0001. Sits directly on the hub: no bottom end cap
 tower,A7,HWX-0002,in library,"DIN 3 rail, 600 mm",4,McMaster-Carr,8961K96,
-tower,A6,HWX-0006,new (library branch parts/hwx-4844n124),"Gusset, corner, 25 mm rail, black, with 2 M6 button head screw and T-nut sets",4,McMaster-Carr,4844N124,"replaces 4844N111 (HWX-0003, notched underside), kc 2026-12-09; the screws and T-nuts that come with it are not used (kc 2026-12-10); our own are listed"
+tower,A6,HWX-0008,in library (PR open),"Corner bracket, extended, 25 mm rail, black, 2 holes per leg",4,McMaster-Carr,4844N122,replaces the single-hole gusset HWX-0006 (kc 2026-12-10); its own screws and nuts are not used
 tower,A9,HWN-0013,in library,"Coupling nut, M6, 18 mm",80,McMaster-Carr,93590A106,"every rail hole: 10 per five-tray part per rail, 8 parts; threadlocked to the button head"
 tower,A12,HWB-0028,in library,"Screw, M6 x 10 mm, flat head",24,McMaster-Carr,92125A234,"tray side, no threadlocker: top, middle and bottom hole per five-tray part per rail (kc 2026-12-10)"
 tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",80,McMaster-Carr,92095A224,"rail side, one per coupling nut, with threadlocker"
@@ -82,8 +82,8 @@ tower,A11,HWB-0033,in library,"Screw, M6 x 15 mm, button head",12,McMaster-Carr,
 tower,A10,HWS-0003,in library,"Spacer, M6, 1/4 in, nylon",12,McMaster-Carr,94639A569,"between adapter and rail, 4 per adapter, 3 adapters"
 tower,A17,HWN-0011,in library,"Heat-set insert, M6",12,McMaster-Carr,94180A371,"in the adapter diagonal faces, 4 per adapter, 3 adapters"
 tower,,HWB-0031,in library,"Screw, M6 x 25 mm, flat head",12,,,"rail adapter to extrusion, 4 per adapter, 3 adapters, into HWN-0014 T-nuts. Countersink top to extrusion face 18.2 mm in the adapter CAD; the tip reaches 6.8 mm into the slot. CHECK the tip does not bottom in the slot at the first build"
-tower,,HWB-0032,in library,"Screw, M6 x 10 mm, button head",8,,,"gussets: 4 into the hub inserts, 4 into HWN-0014 T-nuts in the extrusion. Same size as the gusset-kit screws (kit hardware not used, kc 2026-12-10)"
-tower,,HWN-0014,in library (PR open),"T-slot nut, M6, end feed, self-aligning, 25 mm rail",12,,,"8 for the rail adapters, 4 for the gussets; McMaster 5278N52, pack of 4. Slide in from the extrusion ends before the end caps go on"
+tower,,HWB-0032,in library,"Screw, M6 x 10 mm, button head",16,,,"brackets: 8 into the hub inserts, 8 into HWN-0014 T-nuts in the extrusion (2 per leg)"
+tower,,HWN-0014,in library (PR open),"T-slot nut, M6, end feed, self-aligning, 25 mm rail",20,,,"12 for the rail adapters, 8 for the brackets; McMaster 5278N52, pack of 4 (5 packs). Slide in from the extrusion ends before the extrusion goes on the hub and the top end cap goes on"
 tower,,HWX-0004,in library,"End cap, 25 mm rail",1,McMaster-Carr,3136N534,from the hotel BOM
 tower,A16,HWA-0001,in library,"Threadlocker, Loctite 243",1,McMaster-Carr,91458A115,ghost design; on the button head into each coupling nut (rail side) only
 tower,B6,,drop,Regrip plate,2,,,"Rev A regrip tray: not the hub lip ring (that is on every build, DR-001 D5). Not in the default tower (2026-12-10)"
