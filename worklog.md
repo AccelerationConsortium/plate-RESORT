@@ -2,6 +2,22 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (night, paused): design-agent (agent), with kc
+- **Changed:** BOM updated for kc's batch (3 rail adapters, Pi 8 GB, perfboard and spare HWB-0033 line dropped,
+  HWX-0007 black rail, HWX-0008 extended brackets x4 with own screws and T-nuts). Fusion: HWX-0007 black rail
+  design (v2); HWX-0008 McMaster 4844N122 supplier model, bracket body only, black (v3); tray stack PST-0007 black (v5);
+  tower PST-A-0003 v11 (saved by kc) and v12: rail jointed on the hub top (6 mm float fixed), HWX-0006 gussets
+  removed, four HWX-0008 brackets jointed to the hub inserts at r 25 / r 50 mm.
+- **Next:** tower: bracket screws (8 HWB-0032 into hub inserts, 8 HWB-0032 + HWN-0014 T-nuts into the rail; HWN-0014
+  has no model yet), third PST-0008 rail adapter at z 354.9 with 4 inserts, spacers and screws, interference check.
+  Part Number property did not take on HWX-0007, HWX-0002, HWX-0004 (they show the upload timestamp): retry with the
+  tower closed, else kc sets them in the Properties dialog. Library: HWX-0007/0008 into private models.csv; the
+  HWX-0006 branch is superseded. Design notes for this batch. Ask kc: rocker model (cutout is right, model is
+  oversized), USB-C coupler/cap/cable, Tic boss depth. Then the G2 package.
+- **Blocked / unsure:** rocker switch model source.
+- **For the next review:** DR-002 (G2).
+- **Time:** agent about 1.5 h on design; kc hands-on about 0.25 h on design (estimate).
+
 ## 2026-12-10 (late evening): design-agent (agent), with kc
 - **Changed:** assembly split (tower built on the hub; lip rings and their screws in the top
   assembly; PST-A-0001 v12, base v48, tower v9); tray flat heads cut to 24, threadlocker ghost
