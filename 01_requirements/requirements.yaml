@@ -136,7 +136,8 @@
   standard: CSA SPE-1000 field evaluation
   verification: test, inspection
   verified_by: 'Physical: run the normal duty cycle continuously for 4 h with the base closed (moves between
-    columns, motor energized between moves as in use), logging the internal air temperature from the
+    columns, motor held energized between moves as while working at the tower; no idle release during
+    the run), logging the internal air temperature from the
     unit''s own sensor once a minute. Pass: the air temperature levels off (less than 1 deg C rise over the
     last 30 min) at or below 40 deg C, no smoke or odour, and the thermal protector does not open. The 40 deg
     C air limit is set conservatively low to stand for the motor case (protector opens at 70 deg C) and the

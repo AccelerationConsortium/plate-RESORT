@@ -624,8 +624,9 @@ kc's answers to the open G2 points:
   tuned at the first build.
 - **REQ-014 temperature test:** no stall test and no contact thermometer (kc, 2026-12-10). The
   test is the normal duty cycle run continuously for 4 h, base closed, with the internal air
-  temperature from the BME280 logged; pass at or below 40 deg C, levelled off. The motor is held
-  energized between moves, and the Tic holds the set current whether the motor turns, holds or is
+  temperature from the BME280 logged; pass at or below 40 deg C, levelled off. The motor is energized while the
+  robot works at the tower and released when idle (kc, 2026-12-10); the run keeps it energized
+  throughout, and the Tic holds the set current whether the motor turns, holds or is
   stalled, so this run heats the motor about as much as a stall does. The 40 deg C air limit is an
   agent estimate, set low because the air reads below the motor case; the thermal protector
   (opens at 70 deg C) stays as the backstop. Confirmed or revised at the G3 review.
