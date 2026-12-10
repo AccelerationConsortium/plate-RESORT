@@ -4,13 +4,13 @@ top,,PST-A-0002,"custom, allocated 2026-12-10","Base, stepper turntable",1,,,sam
 top,,PST-A-0003,"custom, allocated 2026-12-10","Tower, 600 mm, 4 rails, 40 trays",1,,,first tower configuration; other configurations get their own PNs
 top,F12,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,CONFIRM head and length on the unit: old BOM says only 'M6 screw'
 (none),,PST-A-0004,"void, never used",Plate hotel (withdrawn),0,,,allocated 2026-12-10 and withdrawn the same day: the plate hotel is a separate project. Not reused (SOP-002 section 3)
-base,P1,PST-0001,"custom, allocated 2026-12-10",Turntable hub,1,,,Fusion turntable_hub v13
+tower,P1,PST-0001,"custom, allocated 2026-12-10",Turntable hub,1,,,"Fusion PST-0001 v15; grounded part of the tower: the tower is built on the hub, then dropped on the base (kc 2026-12-10)"
 base,P2,PST-0002,"custom, allocated 2026-12-10",Turntable carrier,1,,,Fusion turntable_carrier v4
 base,P3,PST-0003,"custom, allocated 2026-12-10",Base deck,1,,,Fusion base_deck v15
 base,P4,PST-0004,"custom, allocated 2026-12-10",Base shell,1,,,Fusion base_shell v18
 base,P5,PST-0005,"custom, allocated 2026-12-10",Base floor,1,,,Fusion base_floor v15
 base,P6,PST-0006,"custom, allocated 2026-12-10",AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v9
-base,P7,PST-0009,"custom, allocated 2026-12-10",Hub lip ring half,2,,,"Fusion hub_lip_ring_half v2; tower hold-down, two halves screwed to the deck over the hub disc rim (2026-12-09)"
+top,P7,PST-0009,"custom, allocated 2026-12-10",Hub lip ring half,2,,,"Fusion PST-0009 v4 (go/no-go reference window); tower hold-down, two halves screwed to the deck over the hub rim after the tower is dropped on"
 base,,PST-0010,"custom, allocated 2026-12-10",Limit switch mount,1,,,"Fusion limit_switch_mount v3; new part, split from the deck (kc 2026-12-05). Number not suggested yet"
 base,B1,ECA-0001,in library,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,"model in CAD; DISCONTINUED by the supplier (2026-12-10): build from lab stock; redesign in the next revision (FI-003, RISK-009)"
 base,B2,HWM-0001,in library,"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T207,modelled as a local component
@@ -42,7 +42,7 @@ base,,ECX-0001,in library,"Memory card, microSD 64 GB",1,SanDisk,SDSQXCU-064G-GN
 base,W5,ECW new,new,"Cable, Qwiic, 200 mm",1,,,ghost design; ECW-0001 (100 mm) if it reaches
 base,W8,ECW new,new,"Patch cable, Cat5e, 15 cm",1,,,ghost design; CONFIRM part
 base,W9,ECW new,drop,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,"ghost design; CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it could not power the Pi or reach it); RJ45 is the backup way in"
-base,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,hub
+tower,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"hub (4 take the gusset kit screws, 4 spare)"
 base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4, shell 4 (floor 4 removed: standoffs are screwed from below). CONFIRM the inserts fitted are this type (hole size differs by make)"
 base,H3,HWN-0008,in library,"Heat-set insert, M3",13,E-Z LOK,TH-M30-SV,shell top 5; deck 2 for the limit switch mount; deck 6 for the hub lip ring (2026-12-09). CONFIRM as H2
 base,H4,HWN-0007,in library,"Heat-set insert, M2.5",8,McMaster-Carr,94180A321,"floor Pi bosses 4; encoder mount 4, pressed in from the back (replaces the self-tapping screws)"
@@ -53,7 +53,7 @@ base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,enco
 base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",9,McMaster-Carr,,"SD-15 2; limit switch mount to deck 2; deck to shell 5 (kc 2026-12-08: flat heads, not button heads; deck holes now countersunk)"
 base,F7,HWB-0003,in library,"Screw, M2.5 x 6 mm, pan head",4,McMaster-Carr,,Pi
 base,F8,HWB-0037,in library,"Screw, M2.5 x 8 mm, pan head",4,McMaster-Carr,92000A105,AS5600 into the encoder-mount inserts; M2.5 x 6 gives only 1 mm of thread. CAD shows HWB-0003 as a placeholder: swap the model
-base,F13,HWB-0006,in library,"Screw, M3 x 6 mm, flat head",6,McMaster-Carr,92125A126,hub lip ring halves into the deck inserts
+top,F13,HWB-0006,in library,"Screw, M3 x 6 mm, flat head",6,McMaster-Carr,92125A126,hub lip ring halves into the deck inserts
 base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as built (kc taps M2 and uses machine screws). Insert needs a 5.5 mm boss tip, the boss is 4.5 mm: kc to check the board for room"
 base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
@@ -73,15 +73,15 @@ tower,B5,PST-0008,"custom, allocated 2026-12-10",Rail adapter,2,,,"Fusion '4 cha
 tower,A8,HWX-0001,in library,"Extrusion, 25 mm square, 2 ft",1,McMaster-Carr,4633N77,"2 ft length; the old BOM said 4633N79, which McMaster treats as the same item"
 tower,A7,HWX-0002,in library,"DIN 3 rail, 600 mm",4,McMaster-Carr,8961K96,
 tower,A6,HWX-0006,new (library branch parts/hwx-4844n124),"Gusset, corner, 25 mm rail, black, with 2 M6 button head screw and T-nut sets",4,McMaster-Carr,4844N124,"replaces 4844N111 (HWX-0003, notched underside), kc 2026-12-09; screws and T-nuts included per the McMaster listing"
-tower,A9,HWN-0013,in library,"Coupling nut, M6, 18 mm",32,McMaster-Carr,93590A106,"4 per stack as modelled (bottom and top tray, 2 holes each); the stack has 10 holes. CONFIRM how many are used"
-tower,A12,HWB-0028,in library,"Screw, M6 x 10 mm, flat head",32,McMaster-Carr,92125A234,tray side; one per coupling nut
-tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",32,McMaster-Carr,92095A224,rail side; one per coupling nut
+tower,A9,HWN-0013,in library,"Coupling nut, M6, 18 mm",80,McMaster-Carr,93590A106,"every rail hole: 10 per five-tray part per rail, 8 parts; threadlocked to the button head"
+tower,A12,HWB-0028,in library,"Screw, M6 x 10 mm, flat head",24,McMaster-Carr,92125A234,"tray side, no threadlocker: top, middle and bottom hole per five-tray part per rail (kc 2026-12-10)"
+tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",80,McMaster-Carr,92095A224,"rail side, one per coupling nut, with threadlocker"
 tower,A11,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,"rail to adapter, 4 per adapter; 15 mm reaches the insert exactly in the model"
 tower,A10,HWS-0003,in library,"Spacer, M6, 1/4 in, nylon",8,McMaster-Carr,94639A569,"between adapter and rail, 4 per adapter"
 tower,A17,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"in the adapter diagonal faces, 4 per adapter"
 tower,,HWX-0006,from the gusset kits,"Screw, M6, button head, from the gusset kits (HWX-0006), adapter to extrusion",8,,,kc 2026-12-10: use the M6 screws that come with the gusset kits; the kit T-nuts are discarded. CHECK: the adapter holes are countersunk for flat heads
 tower,,HWX-0004,in library,"End cap, 25 mm rail",1,McMaster-Carr,3136N534,from the hotel BOM
-tower,A16,HWA-0001,in library,"Threadlocker, Loctite 243",1,McMaster-Carr,91458A115,ghost design
+tower,A16,HWA-0001,in library,"Threadlocker, Loctite 243",1,McMaster-Carr,91458A115,ghost design; on the button head into each coupling nut (rail side) only
 tower,B6,,drop,Regrip plate,2,,,"Rev A regrip tray: not the hub lip ring (that is on every build, DR-001 D5). Not in the default tower (2026-12-10)"
 tower,B7 A14 A15 A18,,later,"Top bearing, M6-M8 adapter, M8 screw, igus bearings",,,,"Not in this release. Needed next, for the frame in another lab: FI-005"
 tower,A1-A5,,drop,M4 screws and standoffs,,,,Rev A Dynamixel base hardware; not in the v3 base or the tower
