@@ -551,3 +551,14 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   gusset is shallower at the spine (21 mm high, was 46 mm), so the tray may droop more; re-run the
   FEA before REQ-008 is verified. The tower still references `5 trays` v6 until its references
   are updated.
+- **Tray FEA re-run on v4, 2026-12-10** (same setup as the first run: one tray unit cut from the
+  stack, MAPDL, 17.6 k quadratic tets at 3 mm, solid PETG E = 2000 MPa, both M6 holes of the unit
+  held, 10 N over the plate footprint; `step/PST-0007 v4 5 trays.step`, results in
+  `results/result_tray_v4.txt` and `results/tray_v4_*.png`):
+  - front edge drops 0.81 mm at 10 N (was 0.57 mm with the old gusset), 0.80 mm at the centre;
+  - peak stress 4.1 MPa (was 2.4) at the gusset root on the spine, about 30 mm above the floor.
+  - The shorter gusset costs about 40 % in stiffness. Solid PETG is still under REQ-008's 1 mm,
+    but with real infill and creep (2 to 3 times) it would not be.
+  - Not modelled: only 3 of the 10 holes per five-tray part now carry a tray screw (section 12),
+    and the spine bearing on the rail between screws. The single-unit model holds every unit at
+    both holes, so it flatters the trays between screws.
