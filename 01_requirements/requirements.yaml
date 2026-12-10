@@ -116,8 +116,10 @@
   item: hardware
 - id: REQ-014
   statement: A stalled or blocked drive, left powered with no time limit, causes no fire or smoke, and no
-    printed part reaches a temperature at which it softens. A wiring fault inside the unit cannot draw more
-    than a limited, fused current from the supply.
+    printed part reaches a temperature at which it softens. A certified thermal protector on the motor cuts
+    the motor supply if the motor overheats, without depending on the controller or its settings, and motion
+    does not resume by itself when it recloses. A wiring fault inside the unit cannot draw more than a
+    limited, fused current from the supply.
   source: 'kc: stall and overcurrent protection must be provided, for the field evaluation (2026-12-10).
     Added at G2, after the G1 freeze; reviewed in the G2 review. 60 deg C limit on printed parts agent-proposed
     (PETG softens near 80 deg C)'
@@ -125,6 +127,8 @@
   verification: test, inspection
   verified_by: 'Physical: block the turntable, command a move, keep the drive powered for 1 h with the base
     closed; log motor case and nearby printed part temperatures (printed parts at or below 60 deg C, no
-    smoke or odour). Inspection: supply marked as a certified limited power source, inlet fuse fitted with
-    the rating in the BOM, controller current limit at or below the motor rating in the saved settings'
+    smoke or odour). Heat the motor case past the protector''s opening temperature (e.g. a heat gun, drive
+    running): the motor supply opens and the motor stops; after it recloses, the drive stays stopped until
+    commanded and homed. Inspection: supply marked as a certified limited power source, inlet fuse fitted
+    with the rating in the BOM, controller current limit at or below the motor rating in the saved settings'
   item: hardware
