@@ -2,6 +2,27 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (late evening): design-agent (agent), with kc
+- **Changed:** assembly split (tower built on the hub; lip rings and their screws in the top
+  assembly; PST-A-0001 v12, base v48, tower v9); tray flat heads cut to 24, threadlocker ghost
+  HWA-0001. Tray gusset clears a 25 mm plate with lid (PST-0007 v4). Trays printed in PLA. Tray
+  FEA re-run and a five-tray stack FEA (`02_design/analysis/tower_tray_fea/README.md`); REQ-008
+  passed on analysis (kc). Home offset set by eye (REQ-013).
+- **G2 decisions (design notes section 14):** 2 A slow-blow inline fuse, 100 mm Qwiic cable, 15 cm
+  patch cable, fork terminals on the converter, own M6 screws and T-nuts in place of the gusset
+  kit hardware, no thermocouple, RJ45 overlap is the model only, front panel in one line.
+- **Library (PR #42):** HWN-0014 T-nut, ECS-0002/0003 fuse holder and fuse, ECW-0003 patch cable,
+  ECJ-0009 fork terminal, ECJ-0010/0011 crimp housing and pins.
+- **Blocked:** the front-panel edit to PST-0004 (four parts in one line at z 40.6 mm, 28 mm apart,
+  rocker turned 90 deg) was made but its save did not land: the top assembly was open with unsaved
+  changes, so the shell had a second open copy. The edit is ready to re-run. The SS-5T supplier
+  model (TraceParts, in kc's Downloads) waits for the same reason.
+- **Next:** shell edit and SS-5T model once the top assembly is closed; base assembly joints for
+  the moved panel parts and the home cam check; 12 V adapter label (LPS or Class 2); REQ-014 case
+  temperature without a thermocouple; risks (kc); build package and G2 review.
+- **Time:** agent about 4 h; kc about 1 to 1.5 h of messages (estimate from the session; correct
+  if wrong). Split: product about 3.5 h agent, 1 to 1.5 h kc; qms (library parts) about 0.5 h agent.
+
 ## 2026-12-10 (evening): design-agent (agent), with kc
 - **Changed:** G2 parts added to the OTS library (PR #42, not merged): ECM-0008 Tic T825 (connectors
   not soldered), ECJ-0005 RJ45 coupler, ECJ-0006/0007 M12 E-stop socket and plug, ECX-0003 rocker,
