@@ -1,16 +1,16 @@
 assembly,old_ref,suggested_pn,status,description,qty,manufacturer,mpn,note
-top,,PST-A-0001,custom new,"Plate Resort, 40 plates (base + 600 mm tower)",1,,,project code PST (kc 2026-12-04); not registered until G0
-top,,PST-A-0002,custom new,"Base, stepper turntable",1,,,same in every configuration
-top,,PST-A-0003,custom new,"Tower, 600 mm, 4 rails, 40 trays",1,,,80-plate config later: tower PST-A-0004 and top PST-A-0005 (new PNs; no suffixes)
+top,,PST-A-0001,"custom, allocated 2026-12-10","Plate Resort, base and 600 mm tower (first configuration: 4 columns of 10)",1,,,project code PST (kc 2026-12-04); not registered until G0
+top,,PST-A-0002,"custom, allocated 2026-12-10","Base, stepper turntable",1,,,same in every configuration
+top,,PST-A-0003,"custom, allocated 2026-12-10","Tower, 600 mm, 4 rails, 40 trays",1,,,first tower configuration; other configurations get their own PNs
 top,F12,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,CONFIRM head and length on the unit: old BOM says only 'M6 screw'
-base,P1,PST-0001,custom new,Turntable hub,1,,,Fusion turntable_hub v13
-base,P2,PST-0002,custom new,Turntable carrier,1,,,Fusion turntable_carrier v4
-base,P3,PST-0003,custom new,Base deck,1,,,Fusion base_deck v15
-base,P4,PST-0004,custom new,Base shell,1,,,Fusion base_shell v18
-base,P5,PST-0005,custom new,Base floor,1,,,Fusion base_floor v15
-base,P6,PST-0006,custom new,AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v9
-base,P7,PST new,custom new,Hub lip ring half,2,,,"Fusion hub_lip_ring_half v2; tower hold-down, two halves screwed to the deck over the hub disc rim (2026-12-09)"
-base,,PST new,custom new,Limit switch mount,1,,,"Fusion limit_switch_mount v3; new part, split from the deck (kc 2026-12-05). Number not suggested yet"
+base,P1,PST-0001,"custom, allocated 2026-12-10",Turntable hub,1,,,Fusion turntable_hub v13
+base,P2,PST-0002,"custom, allocated 2026-12-10",Turntable carrier,1,,,Fusion turntable_carrier v4
+base,P3,PST-0003,"custom, allocated 2026-12-10",Base deck,1,,,Fusion base_deck v15
+base,P4,PST-0004,"custom, allocated 2026-12-10",Base shell,1,,,Fusion base_shell v18
+base,P5,PST-0005,"custom, allocated 2026-12-10",Base floor,1,,,Fusion base_floor v15
+base,P6,PST-0006,"custom, allocated 2026-12-10",AS5600 encoder mount,1,,,Fusion as5600_encoder_mount v9
+base,P7,PST-0009,"custom, allocated 2026-12-10",Hub lip ring half,2,,,"Fusion hub_lip_ring_half v2; tower hold-down, two halves screwed to the deck over the hub disc rim (2026-12-09)"
+base,,PST-0010,"custom, allocated 2026-12-10",Limit switch mount,1,,,"Fusion limit_switch_mount v3; new part, split from the deck (kc 2026-12-05). Number not suggested yet"
 base,B1,ECA-0001,in library,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,STEPPERONLINE,17HS08-1004S-HG100,model in CAD
 base,B2,HWM-0001,in library,"Oldham coupling hub, 8 mm clamp",1,McMaster-Carr,9889T207,modelled as a local component
 base,B3,HWM-0002,in library,"Oldham coupling disc, acetal",1,McMaster-Carr,59985K63,modelled as a local component
@@ -59,10 +59,10 @@ base,C6,ECW new,new,"Heat-shrink, assorted",as needed,,,ghost design
 base,C7,ECW new,new,"Hookup wire, 20 / 22 / 24 AWG",as needed,,,ghost design; one PN per gauge if they are bought apart
 base,F1,,move,"M6 x 15 screw + T-nut, base to frame",4,,,"frame is out of scope: installation hardware, not a base BOM line"
 base,,,drop,Perfboard FIT0203 and TMC5160 breakout,,,,in the Fusion OTS folder but not on the unit: CONFIRM unused
-tower,B1,PST-0007,custom new,"Well plate tray stack, 5 trays, 50 mm pitch",8,,,"2 per rail. Fusion well_plate_tray_multiple, configuration '5 trays' (253 mm tall: prints on the H2S, over the P1S 250 mm limit)"
-tower,,PST-0009,custom new,"Well plate tray stack, 2 trays, 50 mm pitch",0,,,"Fusion well_plate_tray_multiple, configuration '2 trays'; not used in the default tower"
-tower,,PST-0010,custom new,"Well plate tray, single",0,,,"plate hotel well_plate_tray v11, its own design (kc 2026-12-05); not used in the default tower"
-tower,B5,PST-0008,custom new,Rail adapter,2,,,"Fusion '4 channel 8020 rail adapter' v9. 2 modelled, 400 mm apart; old 1 m BOM had 4, Rev A model 3: CONFIRM for 600 mm"
+tower,B1,PST-0007,"custom, allocated 2026-12-10","Well plate tray stack, 5 trays, 50 mm pitch",8,,,"2 per rail. Fusion well_plate_tray_multiple, configuration '5 trays' (253 mm tall: prints on the H2S, over the P1S 250 mm limit)"
+tower,,,"custom, not allocated (not built)","Well plate tray stack, 2 trays, 50 mm pitch",0,,,"Fusion well_plate_tray_multiple, configuration '2 trays'; not used in the default tower"
+tower,,,"custom, not allocated (not built)","Well plate tray, single",0,,,"plate hotel well_plate_tray v11, its own design (kc 2026-12-05); not used in the default tower"
+tower,B5,PST-0008,"custom, allocated 2026-12-10",Rail adapter,2,,,"Fusion '4 channel 8020 rail adapter' v9. 2 modelled, 400 mm apart; old 1 m BOM had 4, Rev A model 3: CONFIRM for 600 mm"
 tower,A8,HWX-0001,in library,"Extrusion, 25 mm square, 2 ft",1,McMaster-Carr,4633N77,"2 ft length; the old BOM said 4633N79, which McMaster treats as the same item"
 tower,A7,HWX-0002,in library,"DIN 3 rail, 600 mm",4,McMaster-Carr,8961K96,
 tower,A6,HWX-0006,new (library branch parts/hwx-4844n124),"Gusset, corner, 25 mm rail, black, with 2 M6 button head screw and T-nut sets",4,McMaster-Carr,4844N124,"replaces 4844N111 (HWX-0003, notched underside), kc 2026-12-09; screws and T-nuts included per the McMaster listing"
