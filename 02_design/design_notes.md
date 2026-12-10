@@ -569,3 +569,21 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   0.54 mm at 10 N in PLA (old gusset: about 0.33 to 0.38 mm). Watch: PLA softens from about
   50 to 60 C (keep the tower out of incubators and warm spots), and it cracks more readily (do
   not over-torque the M6 flat heads in their countersinks).
+- **Five-tray stack FEA, PLA, 2026-12-10** (`make_stack_cases.py`, `case_stack.tpl`,
+  `run_stack.py`; results `results/result_stack_A.txt`, `_B.txt`, `stack_*.png`). The whole
+  `PST-0007` v4 stack, solid PLA E = 3000 MPa (low end of printed PLA), 10 N on every tray. The mesh
+  is 3.7 mm (59 k quadratic tets, 119 k nodes), because the student MAPDL licence allows 128 k nodes. On
+  the single unit, 3.7 mm gives 0.83 mm against 0.81 mm at 3 mm (PETG), so the mesh is good to about 3 %.
+  - Case A, held only at the 3 holes with a tray screw: front edge drops 0.32 to 0.36 mm on trays
+    1 to 4 and 0.55 mm on tray 5 (the top tray of the part).
+  - Case B, A plus the other 7 coupling-nut faces stopping the spine front-to-back: 0.31 to 0.34 mm
+    on trays 1 to 4, 0.54 mm on tray 5.
+  - A and B differ by under 7 %: the spine carries the load between screws, so cutting the tray
+    screws to 3 per part costs almost no stiffness.
+  - Trays 1 to 4 are stiffer than the single-unit model because the spine continues above them.
+    The top tray has no spine above it and behaves like the single unit; it is the weakest tray.
+  - Peak stress 5.4 MPa at the top screw hole. PLA strength is about ten times that.
+  - Against REQ-008 (1 mm): 0.55 mm at 10 N for the top tray, solid. A real plate (0.1 to 0.35 kg)
+    gives about 0.05 to 0.2 mm. The full 10 N with a 2 to 3 times allowance for infill and creep
+    gives 1.1 to 1.7 mm on the top tray only. If that matters, carry the spine a few mm above the
+    top tray or add a rib over it; not done.

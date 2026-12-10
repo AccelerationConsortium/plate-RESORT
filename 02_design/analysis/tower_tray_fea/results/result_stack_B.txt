@@ -1,0 +1,6 @@
+reaction_FZ_N   -49.656  seqv_max_MPa    5.249 at     -2.2     4.0   240.7
+tray 1. uz front-left  -0.3390 front-centre  -0.3237 front-right  -0.3397 back  -0.0006  spine uy  -0.0015
+tray 2. uz front-left  -0.3232 front-centre  -0.3074 front-right  -0.3231 back  -0.0001  spine uy  -0.0010
+tray 3. uz front-left  -0.3256 front-centre  -0.3101 front-right  -0.3257 back  -0.0015  spine uy  -0.0017
+tray 4. uz front-left  -0.3195 front-centre  -0.3042 front-right  -0.3192 back  -0.0023  spine uy  -0.0012
+tray 5. uz front-left  -0.5399 front-centre  -0.5297 front-right  -0.5397 back   0.0032  spine uy  -0.0368
