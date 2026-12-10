@@ -13,6 +13,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   moved to `v3/Obsolete`. Every reference in PST-A-0002 and PST-A-0003 resolves. Still in
   `v3/OTS parts` (no library PN yet or open check): 10-03609, 4633N79 extrusion (library HWX-0001
   is 4633N77), meanwell-sd-15, RCP-5SPFFH RJ45 coupler, rocker switch, Tic T825.
+- **Fusion, Rev A retired:** 24 Rev A designs in the `plate RESORT` root moved to
+  `plate RESORT/Obsolete` with an `OBSOLETE` prefix. Kept in place because other projects use them:
+  the Vention frame assembly and its rails, side mounts, spacers and top bearing mount
+  (SDL3 Lab Design), and the XL-430 and XM/H-430 motor models. `plate hotel` and `tree topper`
+  folders untouched.
 - **Next:** G2: Part Number properties (set with the next real save of each design), E-stop connector, Tic screw terminals, home cam vs SS-5,
   alignment marks, BOM for the 2026-12-11 order.
 - **Blocked / unsure:** where per-assembly BOM sources live for a three-assembly repo (rev A has one
