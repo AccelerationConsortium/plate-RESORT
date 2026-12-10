@@ -13,12 +13,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   kit hardware, no thermocouple, RJ45 overlap is the model only, front panel in one line.
 - **Library (PR #42):** HWN-0014 T-nut, ECS-0002/0003 fuse holder and fuse, ECW-0003 patch cable,
   ECJ-0009 fork terminal, ECJ-0010/0011 crimp housing and pins.
-- **Blocked:** the front-panel edit to PST-0004 (four parts in one line at z 40.6 mm, 28 mm apart,
-  rocker turned 90 deg) was made but its save did not land: the top assembly was open with unsaved
-  changes, so the shell had a second open copy. The edit is ready to re-run. The SS-5T supplier
-  model (TraceParts, in kc's Downloads) waits for the same reason.
-- **Next:** shell edit and SS-5T model once the top assembly is closed; base assembly joints for
-  the moved panel parts and the home cam check; 12 V adapter label (LPS or Class 2); REQ-014 case
+- **Fusion (after kc closed the top assembly):** PST-0004 Base shell v24 (front panel in one
+  line), ECX-0002 SS-5T v2 (supplier model), base assembly PST-A-0002 v49 (references updated,
+  rocker joint 90 deg, interference checked). Library: ECX-0002 model recorded as supplier.
+- **Next:** top assembly picks up base v49 and tray v7 (kc); 12 V adapter label (LPS or Class 2); REQ-014 case
   temperature without a thermocouple; risks (kc); build package and G2 review.
 - **Time:** agent about 4 h; kc about 1 to 1.5 h of messages (estimate from the session; correct
   if wrong). Split: product about 3.5 h agent, 1 to 1.5 h kc; qms (library parts) about 0.5 h agent.

@@ -505,8 +505,7 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   intended overlaps (heat-set inserts, screws into the SD-15, panel parts in their cutouts) and
   the known home cam vs SS-5 (2.4 mm3).
 - **Open, waiting on files:**
-  - Home cam vs SS-5T: needs the Omron SS-5T model (kc's download); the model in the assembly
-    is the solder-terminal SS-5.
+  - Home cam vs SS-5T: done 2026-12-10, see section 14.
   - Oldham coupling: in the model the gearbox shaft end reaches about 2 mm into the coupling
     disc's tongue. Check on the unit how far the clamp hub sits on the shaft.
   - RJ45 coupler model overlaps the shell wall by 687 mm3: check its cutout against the model.
@@ -605,8 +604,15 @@ kc's answers to the open G2 points:
 - **RJ45 coupler:** no clash with the shell on the unit; the overlap in the CAD is the model.
 - **Front panel:** the DC barrel jack sits directly in front of a standoff. Rearrange the four
   panel parts in one line: E-stop socket beside the RJ45 coupler, barrel jack beside the rocker
-  switch, rocker turned 90 degrees for room.
+  switch, rocker turned 90 degrees for room. Done in PST-0004 v24: all four at z 40.6 mm on the
+  shell, 28 mm apart (RJ45 +40, E-stop +12, barrel jack -12, rocker -40, vertical); the jack now
+  clears the standoff. Base assembly v49: panel joints follow, rocker joint at 90 deg.
+  Interference: the rocker's snap clips in the wall (modelled free, smaller than before the turn),
+  a thin ring of the E-stop thread in its hole, and the RJ45 model overlap above.
 - **SS-5T model:** kc downloaded the supplier model (TraceParts, SS-5T, quick-connect tabs). It
-  replaces the solder-terminal stand-in in ECX-0002; the home cam is checked against it.
+  replaces the solder-terminal stand-in in ECX-0002 (v2); frame, holes and plunger match the old
+  model, the tabs reach 4.2 mm further down and touch nothing. The home cam shows no overlap with
+  it in the v49 check (the stand-in overlapped 2.4 mm3); plunger travel at home is not checked in
+  CAD and is checked on the unit.
 - **Home offset:** set once per build by eye: home, jog until the home mark is centred in the
   window, save the offset (REQ-013).
