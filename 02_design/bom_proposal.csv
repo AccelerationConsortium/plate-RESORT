@@ -66,7 +66,7 @@ base,C6,ECW new,new,"Heat-shrink, assorted",as needed,,,ghost design
 base,C7,ECW new,new,"Hookup wire, 20 / 22 / 24 AWG",as needed,,,ghost design; one PN per gauge if they are bought apart
 base,F1,,move,"M6 x 15 screw + T-nut, base to frame",4,,,"frame is out of scope: installation hardware, not a base BOM line"
 base,,,drop,Perfboard FIT0203 and TMC5160 breakout,,,,in the Fusion OTS folder but not on the unit: CONFIRM unused
-tower,B1,PST-0007,"custom, allocated 2026-12-10","Well plate tray stack, 5 trays, 50 mm pitch",8,,,"2 per rail. Fusion well_plate_tray_multiple, configuration '5 trays' (253 mm tall: prints on the H2S, over the P1S 250 mm limit)"
+tower,B1,PST-0007,"custom, allocated 2026-12-10","Well plate tray stack, 5 trays, 50 mm pitch",8,,,"2 per rail. Fusion well_plate_tray_multiple, configuration '5 trays' (253 mm tall: prints on the H2S, over the P1S 250 mm limit). Printed in PLA"
 tower,,,"custom, not allocated (not built)","Well plate tray stack, 2 trays, 50 mm pitch",0,,,"Fusion well_plate_tray_multiple, configuration '2 trays'; not used in the default tower"
 tower,,,"custom, not allocated (not built)","Well plate tray, single",0,,,"plate hotel well_plate_tray v11, its own design (kc 2026-12-05); not used in the default tower"
 tower,B5,PST-0008,"custom, allocated 2026-12-10",Rail adapter,2,,,"Fusion '4 channel 8020 rail adapter' v9. 2 modelled, 400 mm apart; old 1 m BOM had 4, Rev A model 3: CONFIRM for 600 mm"

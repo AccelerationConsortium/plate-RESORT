@@ -562,3 +562,10 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   - Not modelled: only 3 of the 10 holes per five-tray part now carry a tray screw (section 12),
     and the spine bearing on the rail between screws. The single-unit model holds every unit at
     both holes, so it flatters the trays between screws.
+- **Material (kc, 2026-12-10): the trays are printed in PLA.** The PETG in the FEA was carried
+  over from the base, which is PETG because of the heat inside it. The trays sit in the tower at
+  room temperature. PLA is stiffer (printed, about 3 to 3.5 GPa against about 2 GPa for PETG;
+  typical values, not measured). The model is linear, so the v4 result scales to about 0.46 to
+  0.54 mm at 10 N in PLA (old gusset: about 0.33 to 0.38 mm). Watch: PLA softens from about
+  50 to 60 C (keep the tower out of incubators and warm spots), and it cracks more readily (do
+  not over-torque the M6 flat heads in their countersinks).
