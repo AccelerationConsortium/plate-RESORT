@@ -479,6 +479,14 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   90 deg; both halves are the same design, so there are two reference marks 180 deg apart. The
   part of each hub mark that shows is r 63 to 69.5 mm (the lip covers the rest). Parameters:
   `alignment_mark_count`, `alignment_mark_depth`.
+- **Reference window (REQ-013, REQ-001):** `PST-0009` v4 replaces the single lip mark with a
+  go/no-go window: two 1 mm lines, 6 mm long (r 69 to 75), 0.6 mm deep, with a 2.11 mm clear gap
+  between them. The gap is the 1 mm hub mark plus REQ-001's tolerance on each side, scaled from the
+  plate (seat centre 124 mm from the axis, the larger of 121 to 124 mm in the tower CAD) to r 69:
+  `reference_window_gap = alignment_mark_w + 2 * window_check_r * position_tolerance /
+  plate_centre_radius` (about +/-0.46 deg). A column passes when a gap shows on both sides of the hub
+  mark. It checks the hub angle only; REQ-001's measured test still covers tray flex and column
+  fit. A 6-column tower with a different plate radius changes `plate_centre_radius`.
 - **Inside temperature (REQ-006, RISK-003):** `PST-0003 Base deck` v22 has two M3 heat-set bosses
   under the deck for the BME280 board (ECM-0001), on its H1/H2 holes (20.32 mm square pattern,
   hole positions from the SparkFun board file), board centre at deck x 47, y 10: beside the
@@ -487,12 +495,16 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   still in the LSN product folder and is to be moved to the shared OTS library first.
 - **Thermal protector (REQ-014):** no printed part. Held flat on the motor case with a cable tie
   and Kapton tape; leads to the 12 V feed of the motor controller with the E-stop loop.
-- **Base assembly** `PST-A-0002 Base` v45 updated to these versions. Interference check: only the
+- **E-stop socket (REQ-012):** `PST-0004 Base shell` v23 has a 15.4 mm hole at x -17, z 64 (panel
+  wall right of the RJ45 coupler, above the jack), 1 mm x 45 deg chamfer outside for the socket's
+  O-ring, and a 28 mm x 2 mm pocket inside so the panel is 3 mm (Phoenix PG9 drawing: hole 15.3
+  +0.1, panel 2 to 3 mm). Model ECJ-0006 is Phoenix's STEP, jointed flange to the hole in
+  `PST-A-0002` v47.
+- **Base assembly** `PST-A-0002 Base` v45 updated to these versions (v47 with the window and the
+  E-stop socket). Interference check: only the
   intended overlaps (heat-set inserts, screws into the SD-15, panel parts in their cutouts) and
   the known home cam vs SS-5 (2.4 mm3).
 - **Open, waiting on files:**
-  - M12 E-stop socket hole in the shell: needs Phoenix Contact's STEP model and PG9 mounting
-    drawing (1693788). Proposed place: the panel wall right of the RJ45 coupler.
   - Home cam vs SS-5T: needs the Omron SS-5T model (kc's download); the model in the assembly
     is the solder-terminal SS-5.
   - Oldham coupling: in the model the gearbox shaft end reaches about 2 mm into the coupling

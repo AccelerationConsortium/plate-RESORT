@@ -106,13 +106,16 @@
     its position'
   item: hardware
 - id: REQ-013
-  statement: Each column's pickup position can be checked by eye against a fixed mark on the base, for
-    any supported column count (at least 4 and 6).
+  statement: After homing, each column's position can be checked by eye against a fixed reference window on
+    the base, for any supported column count (at least 4 and 6). The window passes a column only when it
+    is within REQ-001's 1 mm at the plate.
   source: 'kc: an alignment feature tied to homing and the column count; 4 and 6 columns are reasonable
-    (2026-12-10)'
+    (2026-12-10). Window sized to REQ-001 so the check has a limit (kc, 2026-12-10, at G2, after the G1
+    freeze; reviewed in the G2 review). Plate seat centre 124 mm from the axis in the 4-column tower CAD'
   standard: null
   verification: inspection
-  verified_by: Home, visit each column, check the marks line up
+  verified_by: 'Physical: home, visit each column; pass if a gap shows on both sides of the hub mark inside
+    the window'
   item: hardware
 - id: REQ-014
   statement: A stalled or blocked drive, left powered with no time limit, causes no fire or smoke, and no
