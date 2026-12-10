@@ -120,8 +120,9 @@
     freeze; reviewed in the G2 review). Plate seat centre 124 mm from the axis in the 4-column tower CAD'
   standard: null
   verification: inspection
-  verified_by: 'Physical: home, visit each column; pass if a gap shows on both sides of the hub mark inside
-    the window'
+  verified_by: 'Physical: once per build, home, jog until the home mark sits centred in the window by eye,
+    and save that as the home offset (kc, 2026-12-10); then home again, visit each column; pass if a gap shows
+    on both sides of the hub mark inside the window'
   item: hardware
 - id: REQ-014
   statement: A stalled or blocked drive, left powered with no time limit, causes no fire or smoke, and no

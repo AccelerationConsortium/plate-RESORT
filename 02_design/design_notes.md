@@ -587,3 +587,26 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
     gives about 0.05 to 0.2 mm. The full 10 N with a 2 to 3 times allowance for infill and creep
     gives 1.1 to 1.7 mm on the top tray only. If that matters, carry the spine a few mm above the
     top tray or add a rib over it. kc decided to leave the top tray as it is (2026-12-10).
+
+## 14. G2 decisions, 2026-12-10 (evening)
+
+kc's answers to the open G2 points:
+- **Inlet fuse:** 2 A slow-blow, inline, after the barrel jack (part picked in the BOM).
+- **Qwiic cable:** the 100 mm cable (ECW-0001) is long enough; the 200 mm line is dropped.
+- **Patch cable:** kc has one; a short Mouser patch cable goes on the BOM anyway.
+- **Terminals and connectors:** picked by the agent. The DC-DC converter takes insulated fork
+  (spade) terminals, kc's preference; the unit has ring terminals on it now.
+- **12 V adapter (ECP-0003):** UL certified, per kc. REQ-014's inspection asks for a supply marked
+  as a limited power source (LPS or Class 2); the label is still to be read for that marking.
+- **Gusset hardware:** the screws and T-nuts that come with the gusset kits are not used. The BOM
+  lists our own M6 screws and T-nuts, so every screw is a BOM line.
+- **Temperature:** no thermocouple. REQ-006 uses the BME280 inside the base. REQ-014's stall test
+  asks for the motor case and printed-part temperatures; the BME280 reads the air, not the case.
+- **RJ45 coupler:** no clash with the shell on the unit; the overlap in the CAD is the model.
+- **Front panel:** the DC barrel jack sits directly in front of a standoff. Rearrange the four
+  panel parts in one line: E-stop socket beside the RJ45 coupler, barrel jack beside the rocker
+  switch, rocker turned 90 degrees for room.
+- **SS-5T model:** kc downloaded the supplier model (TraceParts, SS-5T, quick-connect tabs). It
+  replaces the solder-terminal stand-in in ECX-0002; the home cam is checked against it.
+- **Home offset:** set once per build by eye: home, jog until the home mark is centred in the
+  window, save the offset (REQ-013).
