@@ -135,11 +135,12 @@
     (PETG softens near 80 deg C)'
   standard: CSA SPE-1000 field evaluation
   verification: test, inspection
-  verified_by: 'Physical: block the turntable, command a move, keep the drive powered for 1 h with the base
-    closed; log motor case and nearby printed part temperatures with a contact thermocouple meter (probes
-    taped on; printed parts at or below 60 deg C, no
-    smoke or odour). Heat the motor case past the protector''s opening temperature (e.g. a heat gun, drive
-    running): the motor supply opens and the motor stops; after it recloses, the drive stays stopped until
-    commanded and homed. Inspection: supply marked as a certified limited power source, inlet fuse fitted
-    with the rating in the BOM, controller current limit at or below the motor rating in the saved settings'
+  verified_by: 'Physical: run the normal duty cycle continuously for 4 h with the base closed (moves between
+    columns, motor energized between moves as in use), logging the internal air temperature from the
+    unit''s own sensor once a minute. Pass: the air temperature levels off (less than 1 deg C rise over the
+    last 30 min) at or below 40 deg C, no smoke or odour, and the thermal protector does not open. The 40 deg
+    C air limit is set conservatively low to stand for the motor case (protector opens at 70 deg C) and the
+    printed parts (60 deg C limit). Inspection: thermal protector fitted on the motor case in series with the
+    motor supply; supply marked as a certified limited power source; inlet fuse fitted with the rating in
+    the BOM; controller current limit at or below the motor rating in the saved settings'
   item: hardware

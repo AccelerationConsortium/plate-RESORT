@@ -622,8 +622,11 @@ kc's answers to the open G2 points:
   departs from the heat-set insert rule for printed parts, by kc's decision (2026-12-10).
 - **Tic current limit:** set in software and adjustable at any time over USB; 0.7 A proposed,
   tuned at the first build.
-- **Temperature for the REQ-014 stall test:** the BME280 reads the air inside the base, not the
-  motor case, so the test uses a contact thermocouple meter: a two-channel K-type meter with two
-  bead probes (e.g. Proster, Amazon.ca B071V7T6TZ), one on the motor case and one on the nearest
-  printed part. Test equipment, not on the product BOM; bought with the first order (kc, 2026-12-10).
+- **REQ-014 temperature test:** no stall test and no contact thermometer (kc, 2026-12-10). The
+  test is the normal duty cycle run continuously for 4 h, base closed, with the internal air
+  temperature from the BME280 logged; pass at or below 40 deg C, levelled off. The motor is held
+  energized between moves, and the Tic holds the set current whether the motor turns, holds or is
+  stalled, so this run heats the motor about as much as a stall does. The 40 deg C air limit is an
+  agent estimate, set low because the air reads below the motor case; the thermal protector
+  (opens at 70 deg C) stays as the backstop. Confirmed or revised at the G3 review.
 - **12 V adapter:** kc supplies a 12 V 3 A adapter for the first build; ECP-0003 stays the BOM part.
