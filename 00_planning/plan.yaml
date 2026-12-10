@@ -1,0 +1,51 @@
+# Development plan (SOP-004 section 4). Change through a PR; old values stay in git history.
+# G0 and G1 passed together in DR-001, 2026-12-10.
+involvement: balanced   # kc, 2026-12-10: "yes switch to blaanced" (DR-001 D1); was agent-driven in the first draft
+product: PST-A-0001        # top assembly: base + first tower configuration (DR-001 D2; allocated after G1)
+origin: existing        # adopted from the v3 base and the Rev A tower as found (02_design/as_found/), then redesigned
+qms_rev: "1.0.0"   # the minimalQMS release this project runs under (1.0.0 is QMS-rev-A); it changes only between pieces of work (SOP-004 section 4)
+goal: >-
+  A plate resort (README: "an open-source, motorized plate carousel for self-driving labs and
+  high-throughput experiments"; random access plate storage) for dense lab automation decks:
+  a stepper turntable base that turns a tower of plate hotel columns holding SBS-footprint labware (well plates, vial trays, tip
+  racks; first configuration 4 columns, 40 positions) so the requested column faces a robot arm. Modular: column height
+  and tray count change with the workflow. One working unit by the end of 2026,
+  rebuildable by someone else from this package.
+problem: >-
+  From kc (2026-12-10, in the agent's words): lab automation decks are dense, and a
+  robot arm can usually reach only one side of a storage unit. Turning the storage gives the
+  arm more labware (well plates, vial trays, tip racks) in the same footprint. Commercial
+  random access plate storage exists but is often sold as an accessory to a larger system,
+  tied to the vendor's software; buying one on its own is hard and makes less sense. This
+  one is open, built from off-the-shelf and printed parts, and integrates with any arm
+  through a Python library or a simple REST or SiLA 2 interface. How many plates are
+  needed depends on the workflow, so the design is reconfigurable.
+addresses: []              # after the first release: the ECRs in work, by ID
+scope:
+  in:
+    - "Base PST-A-0002, 225 mm round: drive, homing, encoder, Pi 5, power, housing, frame mount, tower hold-down lip ring on every build (DR-001 D5), alignment marks, E-stop connection"
+    - "Tower PST-A-0003, the first configuration: 4 columns of 10 trays on 600 mm DIN rails, 2 ft extrusion spine, rail adapters, gussets. The design is modular: column count (4 or 6) and trays per column vary, up to 100 standard plates"
+    - "Build package for the top assembly PST-A-0001 at G2: BOM, make files, checks (design stage stops at CAD; the build document follows at G2)"
+    - "Hardware bring-up test (software/scripts/bringup.py) as the hardware verification"
+  out:
+    - "Control software (REST / SiLA 2 server): its own item, released by itself"
+    - "Other tower configurations (taller, 6 columns, up to 100 plates): later variants, each with its own PN"
+    - "Standalone plate hotel: likely its own product (NOT DECIDED)"
+    - "Deep-well and other labware taller than about 40 mm: does not fit the 46 mm shelf gap with the 3 mm lip (finding F-002)"
+    - "Robot arm integration and the frame the base bolts to"
+make_buy:
+  - {item: "printed parts (shell, floor, deck, hub, carrier, mounts, lip ring, rail adapters, trays)", decision: make, note: "FDM, PETG; deck printed dense"}
+  - {item: "motor and gearbox, Tic T825, Pi 5, SD-15, bearings, coupling, extrusion, DIN rails, gussets, fasteners", decision: buy}
+roles: roles.yaml
+gates:                     # gates passed together share one actual date and approval
+  - {gate: G0, target: 2026-12-10, actual: 2026-12-10, approval: "DR-001, kc: plan looks good ... design review is good"}
+  - {gate: G1, target: 2026-12-10, actual: 2026-12-10, approval: "DR-001, kc: plan looks good ... design review is good"}   # G0 + G1 together (balanced), review DR-001
+  - {gate: G2, target: 2026-12-11, actual: null, approval: null}   # before the pooled order
+  - {gate: G3, target: 2026-12-31, actual: null, approval: null}
+  - {gate: G4, target: 2026-12-31, actual: null, approval: null}   # G3 + G4 together
+skipped_gates: []
+# Deviation DEV-001 (approved 2026-12-10): design work (Fusion redesign, FEA, heat estimate, 2026-12-04 to 12-10) was
+# done before G0 and G1, on kc's instruction of 2026-12-04 ("start changing fusion files").
+items: [hardware, software]  # what the product is made of (SOP-004 section 5)
+releases: [hardware]         # the items this project releases; the software is released by itself
+next: []                     # written at G4

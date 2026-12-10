@@ -1,0 +1,23 @@
+# Who holds which role (SOP-001 section 3). Procedures name roles, never people.
+# One person can hold several roles. When the team changes, update this file through a PR.
+
+people:
+  - id: kc
+    name: Kelvin Chow
+
+roles:
+  quality_lead: [kc]
+  approver:
+    design: [kc]
+    documents: [kc]
+    release: [kc]
+    nonconformance: [kc]
+  builder: [kc]   # builds, inspects and tests units (SOP-006, SOP-007)
+  internal_auditor: []     # must not audit their own work; name an outside person
+
+# Agents are authors and reviewers, never approvers.
+agents:
+  - id: design-agent
+    tool: "Claude Code (Claude Opus 5.5)"
+  - id: review-agent
+    tool: "<independent session, ideally a different model>"

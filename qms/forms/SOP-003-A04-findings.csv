@@ -1,0 +1,3 @@
+id,raised,source,finding,recommendation,decision,decided_by,status,record
+F-001,2026-12-01,DR-003 (G2),Insert bosses are 3.8 mm from a full-height wall; the insert tool may touch it,"Move the bosses 6 mm from the wall; reason: the tool needs 2 mm of air",accept,"kc 2026-12-02: ""yes""",closed,02_design/reviews/DR-003/package.md
+F-002,2026-12-03,B001 build,Lid snap on the left side does not click,"Print a test piece of the snap; reason: cheap to check",not decided,-,open,"example rows - delete; decision: accept / reject (reason) / defer to <gate or later change> / not decided; status: open / later: <what closes it> / closed"

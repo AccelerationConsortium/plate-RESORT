@@ -1,0 +1,14 @@
+# Changes here will be overwritten by Copier
+_commit: 1.0.0
+_src_path: C:/Users/kthch/Documents/github/mini-qms-ai
+approver_id: kc
+approver_name: Kelvin Chow
+description: 'A rotating plate store: a stepper turntable base that turns a tower
+    of well-plate hotels so the requested column faces a robot arm.'
+ecad_tool: KiCad
+involvement: balanced
+mcad_tool: Fusion
+origin: existing
+project_code: PST
+project_name: Plate Resort
+repo_name: plate-RESORT

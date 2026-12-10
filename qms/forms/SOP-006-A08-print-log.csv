@@ -1,0 +1,2 @@
+pn,description,qty,file,printer,filament,state,started,finished,notes
+PRX-0004,"Lid, rev C",2,B002_print_P1S.3mf,EQ-004 headache (P1S),PETG HF orange (AMS 1 slot 1),done,2026-12-01 10:05,2026-12-01 12:40,example row - delete; state: sliced / printing / done / failed / not used

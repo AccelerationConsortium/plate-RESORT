@@ -1,0 +1,4 @@
+ref,internal_pn,rev,description,category,class,match,match_check,qty,unit,manufacturer,manufacturer_pn,supplier,supplier_pn,link,unit_price,pack_qty,currency,price_date,cad_source,notes
+A1,PRX-0004,B,"Lid, 3D printed",Custom (part),A,-,-,1,EA,,,,,,,,,,Fusion: PRX-A-0001 v12,example row - delete
+B1,ECM-0001,,"Microcontroller board",OTS,A,mpn,-,1,EA,Raspberry Pi,SC0721,Mouser,358-SC0721,https://www.mouser.ca/,25.92,1,CAD,2026-11-24,Fusion: PRX-A-0001 v12,example row - delete
+B2,HWN-0008,,"Heat-set insert, M3, brass",OTS,B,spec,insert hole diameter and depth,4,EA,E-Z LOK,TH-M30-SV,DigiKey,5519-TH-M30-SV-ND,https://www.digikey.ca/en/products/detail/e-z-lok/TH-M30-SV/22193504,0.227,1,CAD,2026-11-30,Fusion: PRX-A-0001 v12,example row - delete; match: mpn (only this MPN or a library alternate) or spec (any part to the description; match_check: the feature to check if it differs)

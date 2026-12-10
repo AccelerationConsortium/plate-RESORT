@@ -1,0 +1,2 @@
+id,raised,found_in,observation,suggestion,raised_by,status,taken_up_in
+FI-001,2026-01-15,build B001,"The fan is hard to reach: the lid and one board come off first",Move the fan to the lid side,name (in their words where given),open,"example row - delete; status: open / taken up / dropped; taken_up_in: the ECR or iteration that takes it up, or why it was dropped"

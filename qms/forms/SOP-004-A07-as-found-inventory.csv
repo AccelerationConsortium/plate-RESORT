@@ -1,0 +1,4 @@
+item,description,qty,kind,on_unit,in_cad,identified_as,supplier,available,pn,ends_as,notes
+1,"Base plate, printed",1,custom,yes,modelled,-,-,-,PRX-0001,make file,example row - delete
+2,"Stepper motor, NEMA 17",2,ots,yes,missing,"maker and part number from the label",supplier name,yes,ECM-0012,BOM line,"example row - delete; kind: custom / ots / unknown; on_unit: yes / no / no unit; in_cad: modelled / missing / wrong"
+3,"Bracket on the left side",1,unknown,yes,missing,not identified,-,unknown,-,-,"example row - delete; available: yes / no / unknown; ends_as: BOM line / make file / not needed (say why)"

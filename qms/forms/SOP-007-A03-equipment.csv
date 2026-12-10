@@ -1,0 +1,4 @@
+id,description,kind,model,serial,location,cal_required,cal_due,cal_ref,notes
+EQ-001,Bench multimeter,measuring,-,-,-,yes,2027-06-30,CERT-1234,example row - delete
+EQ-002,USB power meter,measuring,-,-,-,no,,,indicative checks only - not used for accept/reject
+EQ-003,3D printer,production,<model>,<serial>,-,no,,,makes parts; kept fit for use; qualified by model in qualifications.csv

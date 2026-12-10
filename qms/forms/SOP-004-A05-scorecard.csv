@@ -1,0 +1,11 @@
+work,activity,agent_hours,human_hours,human_hours_before_estimate,notes
+first release,planning,,,,
+first release,requirements,,,,
+first release,design,,,,CAD and PCB work
+first release,part_selection,,,,searching and choosing parts
+first release,purchasing,,,,order files and records
+first release,documentation,,,,"requirements, minutes, instructions, records"
+first release,review,,,,formal reviews and approvals
+first release,build,,,,
+first release,test,,,,
+first release,release,,,,release and close-out

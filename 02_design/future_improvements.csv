@@ -1,0 +1,3 @@
+id,raised,found_in,observation,suggestion,raised_by,status,taken_up_in
+FI-001,2026-12-10,"tower tray FEA (design_notes 10.2)","Tray tilts about 0.34 deg at 10 N because the 4 mm spine bends around its two screws; corners have no fillets","Redesign the tray when time allows: stiffer spine, side walls carried forward, fillets; no added depth below the shelf (kc)",kc,open,
+FI-002,2026-12-10,"DR-001 review conversation","Controller wiring uses Dupont jumpers on the Tic; for this build kc chose 2.54 mm pluggable screw terminals (option B)","A small carrier PCB (KiCad) for the Tic and Pi wiring with locking connectors, the E-stop connector and the encoder",kc,open,

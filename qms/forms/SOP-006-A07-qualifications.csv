@@ -1,0 +1,3 @@
+id,process,model,material,profile,nozzle_mm,status,date,approved_by,record,notes
+QUAL-001,3D printing,Bambu Lab P1S,PETG,0.20mm Standard (Bambu system preset),0.4,qualified,2026-12-01,ae,qualifications/QUAL-001/,"example row - delete; material: the family (PLA, PETG, TPU, ASA/ABS), the exact material goes in the record; status: qualified / not qualified / superseded; approved_by: id from roles.yaml"
+QUAL-002,3D printing,Bambu Lab H2S,PETG,0.20mm Standard (Bambu system preset),0.4,not qualified,-,-,-,example row - delete; a planned qualification with no record yet

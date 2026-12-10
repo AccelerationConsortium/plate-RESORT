@@ -1,0 +1,21 @@
+# SOP-006-A01 Build record header (appendix to SOP-006; revised with it)
+build: B002
+started: YYYY-MM-DD
+builder: ae                    # id from roles.yaml
+assembly: {pn: PRX-A-0001, rev: B, state: approved-for-build}   # or released (SOP-002 section 5)
+built_from: {commit: 3f9c2e1, cad: "Fusion PRX-A-0001 v40"}   # git commit and CAD version
+qms_rev: "1.0.0"   # as in plan.yaml
+config:                        # revision of every made part and firmware used
+  PRX-A-0003: A
+  PRX-0004: C
+  PRX-0006: v1.2.0
+units: [PRX-A-0001-261202A, PRX-A-0001-261202B]   # may be added at assembly
+purchases: [P-0012, P-0013]    # purchase lines bought for this build (purchases.csv)
+from_stock:                    # parts taken from stock, not bought for this build
+  - {pn: ECM-0004, qty: 2, source: "Mouser order 4100, 2026-10-02"}
+  - {pn: ECP-0001, qty: 1, source: unknown, check: "marking 1260 matches the BOM; undamaged; powers the unit in TP-002 (kc, 2026-12-01)"}   # SOP-005 section 5a
+made_in_house:                 # from print_log.csv; process as qualified (lab repository qualifications.csv)
+  - {pns: [PRX-0004], file: B002_print_P1S.3mf, machine: EQ-004, process: "Bambu Lab P1S, Bambu PETG HF, 0.20mm Standard, 0.4 mm nozzle"}
+equipment: [EQ-002]            # instruments used for accept or reject decisions
+deviations: []                 # e.g. [DEV-001]
+nonconformances: []            # e.g. [NC-003]

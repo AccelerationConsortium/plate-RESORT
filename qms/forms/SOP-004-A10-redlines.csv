@@ -1,0 +1,2 @@
+id,raised,build,where,was,now,reason,raised_by,status,incorporated_in,document,find
+RL-001,2026-12-02,B001,"Step 4, notes",Fit the lid.,"Fit the lid, vents over the sensor.",Builder fitted the lid the wrong way round,"kc: ""which way does the lid go""",incorporated,"PR #25, 2026-12-04",assembly_instructions,"example row - delete; status: open / incorporated; document: part of the file name of each PDF it marks, separated by ; (empty = every document that prints the old text); find: words to box when the old text is not printed as written, separated by ;"
