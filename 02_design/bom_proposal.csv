@@ -34,13 +34,14 @@ base,B20,ECF-0001,in library,"Active cooler, Raspberry Pi 5",1,Raspberry Pi,SC11
 base,,ECJ-0006,in library,"M12 panel socket, A-coded, 4-position, female, front mount, 0.5 m leads",1,Phoenix Contact,1693788,E-stop connection (REQ-012); its loop and the thermal protector switch the 12 V to the motor controller
 base,,ECJ-0007,in library,"M12 plug, A-coded, 4-position, male, field-wireable",1,Phoenix Contact,1681088,Shorting plug for standalone use: two pins bridged inside
 base,,ECS-0001,in library,"Thermal protector, normally closed, opens at 70 C, leads",1,Cantherm,F20A07005ACFA06E,"On the motor case, in series with the 12 V to the motor controller (REQ-014, RISK-010). DC rating to confirm with Cantherm"
-base,,ECS new,new,"Fuse holder, inline, with 2 A slow-blow fuse",1,,,"12 V inlet, after the barrel jack (REQ-014). Part to pick"
+base,,ECS-0002,in library (PR open),"Fuse holder, inline, 5 x 20 mm, 18 AWG leads",1,Schurter,8601.2001.08,"12 V inlet, after the barrel jack (REQ-014, RISK-010)"
+base,,ECS-0003,in library (PR open),"Fuse, 5 x 20 mm, 2 A slow-blow",1,Littelfuse,0218002.HXP,"in ECS-0002; slow-blow, kc 2026-12-10. Buy 2 (one spare)"
 base,,ECM-0001,in library,"Sensor board, BME280 temperature/humidity/pressure, Qwiic",1,SparkFun,SEN-15440,"Inside temperature (REQ-006, RISK-003): under the deck near the carrier, chained from the AS5600 board. Software stops the drive on high temperature"
 base,,ECW-0001,in library,"Cable, Qwiic, 100 mm",1,Adafruit,4210,AS5600 board to the BME280 board; ghost design
 base,B21,ECJ new,drop,"Dust cap, USB-C",1,,,"CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it could not power the Pi or reach it); RJ45 is the backup way in"
 base,,ECX-0001,in library,"Memory card, microSD 64 GB",1,SanDisk,SDSQXCU-064G-GN6MA,missing from the old BOM; CONFIRM the card in the unit; ghost design
 base,W5,ECW new,drop,"Cable, Qwiic, 200 mm",1,,,kc 2026-12-10: the 100 mm cable (ECW-0001) is long enough; the line below covers it
-base,W8,ECW new,new,"Patch cable, Cat5e, 15 cm",1,,,ghost design; CONFIRM part
+base,W8,ECW-0003,in library (PR open),"Patch cable, Cat6, 15 cm",1,Tripp Lite,N201-06N-BK,"Pi to the RJ45 coupler; kc has one, listed so the BOM is complete (kc 2026-12-10). Ghost design"
 base,W9,ECW new,drop,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,"ghost design; CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it could not power the Pi or reach it); RJ45 is the backup way in"
 tower,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"hub (4 take the gusset screws HWB-0032, 4 spare)"
 base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4, shell 4 (floor 4 removed: standoffs are screwed from below). CONFIRM the inserts fitted are this type (hole size differs by make)"
@@ -58,10 +59,11 @@ base,F9,HWB new,new,"Screw, M2 x 6 mm, pan head, self-tapping",2,,,"Tic; as buil
 base,F10,HWB-0002,in library,"Screw, M2 x 10 mm, socket head cap",2,McMaster-Carr,91292A833,SS-5; kc has M2 x 10. Deck nut channel deepened to 4.5 mm so it passes through the captive nut
 base,F11,HWN-0001,in library,"Hex nut, M2",2,McMaster-Carr,91828A111,
 base,C1,ECJ-0003,in library,"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), fully insulated",2,KS Terminals,FDFNY1-110(5)A,for the SS-5T tabs; replaces the 0.187 in receptacle. Agent's pick from the supplier listing: CONFIRM fit on a real switch
-base,C2,ECJ new,new,"Ring terminal, M3, 22-18 AWG, insulated",6,,,qty changes with the new 5 V path
+base,C2,ECJ-0009,in library (PR open),"Fork terminal, insulated, 22-18 AWG, #6 (M3) stud",4,Molex,19131-0042,"DC-DC converter screw terminals (M3): 12 V in +/-, 5 V out +/-. Forks, kc 2026-12-10 (the unit has rings now). CHECK the tongue fits between the terminal barriers"
 base,C3,ECJ-0001,in library,"Ferrule, 0.5 mm2",2,Phoenix Contact,3201369,Mouser 651-3201369
 base,C4,ECJ-0002,in library,"Ferrule, 0.25 mm2",4,Phoenix Contact,3203024,Mouser 651-3203024
-base,C5,ECJ new,new,"Dupont housing, 1 x 3, with 2 female crimp pins",1,,,
+base,C5,ECJ-0010,in library (PR open),"Crimp connector housing, 0.1 in, 1 x 3",1,PCX,Pololu 1902,
+base,C5,ECJ-0011,in library (PR open),"Crimp pin, female, 0.1 in, 22-28 AWG",2,PCX,Pololu 1930,for ECJ-0010; Pololu showed it as backorder on 2026-12-10
 base,C6,ECW new,new,"Heat-shrink, assorted",as needed,,,ghost design
 base,C7,ECW new,new,"Hookup wire, 20 / 22 / 24 AWG",as needed,,,ghost design; one PN per gauge if they are bought apart
 base,F1,,move,"M6 x 15 screw + T-nut, base to frame",4,,,"frame is out of scope: installation hardware, not a base BOM line"
