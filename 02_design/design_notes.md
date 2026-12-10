@@ -512,3 +512,21 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   - RJ45 coupler model overlaps the shell wall by 687 mm3: check its cutout against the model.
 - **Deck ribs:** the suppressed rib features (unhealthy, kept from the 2026-12-09 study) are still
   in `PST-0003`; delete them before the deck is released.
+
+## 12. Assembly split: the tower is built on the hub, 2026-12-10
+
+- **Order of build:** the tower is assembled on its turntable hub, then dropped onto the base,
+  then the hub lip ring halves are screwed down over the hub rim. The CAD follows that order:
+  - `PST-A-0003 Tower` v9: `PST-0001 Turntable hub` is the grounded part, with its 8 M6 inserts.
+    The spine's four corner gussets sit on four of the hub inserts (the other four are spare).
+  - `PST-A-0002 Base` v48: carrier and its screws, 6809 bearing, thrust washers and needle
+    bearing, Oldham hub and disc, deck with the M3 inserts for the lip ring. The hub, its
+    inserts and the lip rings are no longer in the base. Nothing screws the hub to the carrier;
+    it sits on the upper thrust washer and its tongue drives the Oldham disc.
+  - `PST-A-0001 Plate Resort` v12: base, tower (hub seated on the upper thrust washer, rigid
+    joint), the two lip ring halves and their six M3 x 6 flat heads.
+- **Tray screws:** every rail hole keeps its M6 x 10 button head and coupling nut (80 each). The
+  M6 x 10 flat heads from the trays into the coupling nuts are cut to the top, middle (5th of 10)
+  and bottom hole of each five-tray part on each rail: 24 in place of 80.
+- **Threadlocker:** Loctite 243 (HWA-0001, ghost design) on each button head into its coupling
+  nut, so the nut does not loosen on the rail. Not on the tray flat heads.
