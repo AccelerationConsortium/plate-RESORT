@@ -71,10 +71,11 @@
   verification: analysis, inspection
   verified_by: Tray FEA (02_design/analysis/tower_tray_fea/README.md); the configuration is built as listed
   item: hardware
-  result: null
-  result_note: 'Analysis done 2026-12-10: five-tray stack PST-0007 v4, solid PLA, 10 N on every tray, held at
-    the 3 screwed holes; largest front-edge drop 0.55 mm (top tray), trays 1 to 4 0.31 to 0.36 mm. Infill
-    and creep not modelled. Inspection (configuration built as listed) is done at the build.'
+  result: pass
+  result_note: 'Passed on analysis, 2026-12-10: five-tray stack PST-0007 v4, solid PLA, 10 N on every tray, held
+    at the 3 screwed holes; largest front-edge drop 0.55 mm (top tray), trays 1 to 4 0.31 to 0.36 mm. Infill and
+    creep not modelled. kc decided the analysis is enough to verify this requirement (2026-12-10); confirmed
+    at the G3 review.'
   evidence: 02_design/analysis/tower_tray_fea/README.md
 - id: REQ-009
   statement: Within a column, every slot sits at its nominal pitch from the first slot within 1 mm in
