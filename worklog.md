@@ -7,7 +7,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   (branch projects/pst, not merged). Allocated PST-A-0001 top, PST-A-0002 base, PST-A-0003 tower;
   PST-0001 to PST-0010 custom parts (02_design/bom_proposal.csv). The 2-tray stack and single tray
   are not allocated (not built).
-- **Next:** G2: Fusion clean-up with PNs, E-stop connector, Tic screw terminals, home cam vs SS-5,
+- **Fusion (no design saved, names and folders only):** the 13 v3 designs renamed to
+  `<PN> <name>`; 11 OTS models moved from `v3/OTS parts` to the shared OTS library under their PNs
+  (ECA-0001, ECX-0002, HWM-0001 to 0005, HWN-0013, HWS-0003, HWX-0002, HWX-0004); 7 unused models
+  moved to `v3/Obsolete`. Every reference in PST-A-0002 and PST-A-0003 resolves. Still in
+  `v3/OTS parts` (no library PN yet or open check): 10-03609, 4633N79 extrusion (library HWX-0001
+  is 4633N77), meanwell-sd-15, RCP-5SPFFH RJ45 coupler, rocker switch, Tic T825.
+- **Next:** G2: Part Number properties (set with the next real save of each design), E-stop connector, Tic screw terminals, home cam vs SS-5,
   alignment marks, BOM for the 2026-12-11 order.
 - **Blocked / unsure:** where per-assembly BOM sources live for a three-assembly repo (rev A has one
   build_document/bom.csv); bom_proposal.csv holds the allocations until then.
