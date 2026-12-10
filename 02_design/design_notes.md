@@ -470,3 +470,33 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   on a hub HWN-0011 insert, as before, and the kit's button head screw reaches 6 mm into it. The
   bottom-leg T-nut is not used on this build (the screw goes into the insert); in the model it
   sits inside the hub. `RG_tower` was rebuilt after the swap (it held the removed gussets).
+
+## 11. G2 design changes, 2026-12-10
+
+- **Alignment marks (REQ-013):** `PST-0001 Turntable hub` v15 has 24 radial marks on the top face,
+  15 deg apart (1 mm wide, 0.6 mm deep, from r 63 mm to the edge), and a longer home mark at
+  90 deg (from r 54 mm). `PST-0009 Hub lip ring half` v3 has a matching mark on the lip top at
+  90 deg; both halves are the same design, so there are two reference marks 180 deg apart. The
+  part of each hub mark that shows is r 63 to 69.5 mm (the lip covers the rest). Parameters:
+  `alignment_mark_count`, `alignment_mark_depth`.
+- **Inside temperature (REQ-006, RISK-003):** `PST-0003 Base deck` v22 has two M3 heat-set bosses
+  under the deck for the BME280 board (ECM-0001), on its H1/H2 holes (20.32 mm square pattern,
+  hole positions from the SparkFun board file), board centre at deck x 47, y 10: beside the
+  carrier, clear of the motor, the carrier screws and the standoffs. Bosses 9 mm x 4 mm, insert
+  holes 5.23 x 7 mm, 1.5 mm base fillets. The board is not in the assembly yet: its model is
+  still in the LSN product folder and is to be moved to the shared OTS library first.
+- **Thermal protector (REQ-014):** no printed part. Held flat on the motor case with a cable tie
+  and Kapton tape; leads to the 12 V feed of the motor controller with the E-stop loop.
+- **Base assembly** `PST-A-0002 Base` v45 updated to these versions. Interference check: only the
+  intended overlaps (heat-set inserts, screws into the SD-15, panel parts in their cutouts) and
+  the known home cam vs SS-5 (2.4 mm3).
+- **Open, waiting on files:**
+  - M12 E-stop socket hole in the shell: needs Phoenix Contact's STEP model and PG9 mounting
+    drawing (1693788). Proposed place: the panel wall right of the RJ45 coupler.
+  - Home cam vs SS-5T: needs the Omron SS-5T model (kc's download); the model in the assembly
+    is the solder-terminal SS-5.
+  - Oldham coupling: in the model the gearbox shaft end reaches about 2 mm into the coupling
+    disc's tongue. Check on the unit how far the clamp hub sits on the shaft.
+  - RJ45 coupler model overlaps the shell wall by 687 mm3: check its cutout against the model.
+- **Deck ribs:** the suppressed rib features (unhealthy, kept from the 2026-12-09 study) are still
+  in `PST-0003`; delete them before the deck is released.

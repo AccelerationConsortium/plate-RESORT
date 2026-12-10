@@ -2,6 +2,23 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (evening): design-agent (agent), with kc
+- **Changed:** G2 parts added to the OTS library (PR #42, not merged): ECM-0008 Tic T825 (connectors
+  not soldered), ECJ-0005 RJ45 coupler, ECJ-0006/0007 M12 E-stop socket and plug, ECX-0003 rocker,
+  ECF-0001 Pi 5 cooler, ECS-0001 thermal protector, HWB-0037 M2.5 x 8. Six models moved from
+  `v3/OTS parts` to the shared OTS library under their PNs; that folder is now empty.
+- **Safety:** REQ-014 and RISK-010 (stall and overcurrent, for the CSA SPE-1000 field evaluation):
+  current-limited drive, thermal protector on the motor in the controller's 12 V feed, certified
+  limited-power supply, inlet fuse. FI-004 torque limiter, FI-005 top bearing for the frame.
+- **Fusion:** hub alignment marks (PST-0001 v15), lip ring mark (PST-0009 v3), BME280 bosses
+  (PST-0003 v22), base assembly updated (PST-A-0002 v45). Part Number properties set on these four.
+- **BOM proposal:** G2 parts, regrip tray dropped, top bearing later, M2.5 x 8 row fixed.
+- **Next:** E-stop hole (needs the Phoenix STEP and PG9 drawing), home cam (needs the SS-5T model),
+  inline fuse part, 12 V adapter LPS check, Tic current limit, build package.
+- **Time:** agent about 3 h; kc about 1 to 1.5 h of messages (estimate from the session; correct
+  if wrong). Split: product (PST design and records) about 2.5 h agent, 1 h kc; qms (library
+  parts, agent-models list) about 0.5 h agent.
+
 ## 2026-12-10 (afternoon): design-agent (agent), with kc
 - **Changed:** G0 + G1 passed (DR-001, DEV-001 approved). PST registered in the parts library
   (branch projects/pst, not merged). Allocated PST-A-0001 top, PST-A-0002 base, PST-A-0003 tower;
