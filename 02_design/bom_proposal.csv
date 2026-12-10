@@ -3,7 +3,7 @@ top,,PST-A-0001,"custom, allocated 2026-12-10","Plate Resort, base and 600 mm to
 top,,PST-A-0002,"custom, allocated 2026-12-10","Base, stepper turntable",1,,,same in every configuration
 top,,PST-A-0003,"custom, allocated 2026-12-10","Tower, 600 mm, 4 rails, 40 trays",1,,,first tower configuration; other configurations get their own PNs
 top,F12,HWB-0033,in library,"Screw, M6 x 15 mm, button head",8,McMaster-Carr,92095A128,CONFIRM head and length on the unit: old BOM says only 'M6 screw'
-hotel,,PST-A-0004,"custom, allocated 2026-12-10","Plate hotel, standalone column of 10 trays on a breadboard base",1,,,second top assembly (variant); base part numbered when designed; column: 2 x PST-0007 on a 600 mm DIN rail
+(none),,PST-A-0004,"void, never used",Plate hotel (withdrawn),0,,,allocated 2026-12-10 and withdrawn the same day: the plate hotel is a separate project. Not reused (SOP-002 section 3)
 base,P1,PST-0001,"custom, allocated 2026-12-10",Turntable hub,1,,,Fusion turntable_hub v13
 base,P2,PST-0002,"custom, allocated 2026-12-10",Turntable carrier,1,,,Fusion turntable_carrier v4
 base,P3,PST-0003,"custom, allocated 2026-12-10",Base deck,1,,,Fusion base_deck v15

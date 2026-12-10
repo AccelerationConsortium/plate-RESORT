@@ -1,7 +1,5 @@
 # Development plan (SOP-004 section 4). Change through a PR; old values stay in git history.
 # G0 and G1 passed together in DR-001, 2026-12-10.
-# Scope change 2026-12-10, after G1: plate hotel PST-A-0004 added (kc: "sure that makes sense yes rescope this").
-# Reviewed with the resort at G2; requirements and risks say which variant they cover (applies_to).
 involvement: balanced   # kc, 2026-12-10: "yes switch to blaanced" (DR-001 D1); was agent-driven in the first draft
 product: PST-A-0001        # top assembly: base + first tower configuration (DR-001 D2; allocated after G1)
 origin: existing        # adopted from the v3 base and the Rev A tower as found (02_design/as_found/), then redesigned
@@ -28,15 +26,15 @@ scope:
     - "Base PST-A-0002, 225 mm round: drive, homing, encoder, Pi 5, power, housing, frame mount, tower hold-down lip ring on every build (DR-001 D5), alignment marks, E-stop connection"
     - "Tower PST-A-0003, the first configuration: 4 columns of 10 trays on 600 mm DIN rails, 2 ft extrusion spine, rail adapters, gussets. The design is modular: column count (4 or 6) and trays per column vary, up to 100 standard plates"
     - "Build package for the top assembly PST-A-0001 at G2: BOM, make files, checks (design stage stops at CAD; the build document follows at G2)"
-    - "Plate hotel PST-A-0004, a second top assembly (variant, SOP-002 section 8): one standalone column of 10 trays at the tower's 50 mm pitch on a 600 mm DIN rail, on a stationary base bolted to an optical breadboard (M6 on a 25 mm grid). Shares the column parts with the tower; released with its own tag"
     - "Hardware bring-up test (software/scripts/bringup.py) as the hardware verification"
   out:
     - "Control software (REST / SiLA 2 server): its own item, released by itself"
     - "Other tower configurations (taller, 6 columns, up to 100 plates): later variants, each with its own PN"
+    - "Standalone plate hotel: a separate project with its own repo and project code (kc, 2026-12-10); it may use this project's column parts by their PNs"
     - "Deep-well and other labware taller than about 40 mm: does not fit the 46 mm shelf gap with the 3 mm lip (finding F-002)"
     - "Robot arm integration and the frame the base bolts to"
 make_buy:
-  - {item: "printed parts (shell, floor, deck, hub, carrier, mounts, lip ring, rail adapters, trays, hotel base)", decision: make, note: "FDM, PETG; deck printed dense"}
+  - {item: "printed parts (shell, floor, deck, hub, carrier, mounts, lip ring, rail adapters, trays)", decision: make, note: "FDM, PETG; deck printed dense"}
   - {item: "motor and gearbox, Tic T825, Pi 5, SD-15, bearings, coupling, extrusion, DIN rails, gussets, fasteners", decision: buy}
 roles: roles.yaml
 gates:                     # gates passed together share one actual date and approval
