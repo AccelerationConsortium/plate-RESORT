@@ -7,8 +7,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   sub-assembly folders by PN and name, old designs in `Archive - original design`. Tower v19:
   12 rail adapter screws (HWB-0031) and 12 T-nuts (HWN-0014) added. All PST parts and
   assemblies re-saved with sketches and joints hidden; RG_tower rebuilt (top v17).
-- **QMS (playbook PR #41):** fusion-cad: relationships hidden on save; folders named by PN and
-  name, no version folders.
+- **QMS (playbook PR #41, merged on kc's word "merge the skill"):** fusion-cad: relationships
+  hidden on save; folders named by PN and name, no version folders. Applied to LSN in Fusion
+  (folder renamed, 4 designs re-saved; LSN session told); Photoreactor left to its own session,
+  which had unsaved work open (told). About 0.2 h agent, qms.
 - **Next:** G2 package.
 - **Blocked / unsure:** none.
 - **For the next review:** DR-002 (G2).
