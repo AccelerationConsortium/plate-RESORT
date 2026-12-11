@@ -7,8 +7,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   mounted in the base CAD (v55) with 2 inserts and 2 M3 x 6 button heads (BOM: HWN-0008 to 15,
   HWB-0011 x 2 added). 12 ghost designs made, 23 ghost occurrences in the base. Part Number set
   on 16 designs. Library: 12 parts model = ghost.
-- **Next:** top assembly reference update and a full CAD BOM read (Fusion froze twice; kc
-  restarting it). kc to decide the fastener differences below. Private models.csv rows for the
+- **Later the same session:** top assembly v18 (base v55). Then, on kc's word, the BME280 moved
+  from under the deck to the floor (floor v26, deck v24, base v56, top v19) and the Pi 5 moved
+  8 mm toward the centre for a 90 deg USB adapter.
+- **Next:** a full CAD BOM read in small pieces (Fusion froze twice). kc to decide the fastener differences below. Private models.csv rows for the
   12 ghosts. Then the G2 package.
 - **Fastener differences, CAD v55 against the BOM (not changed):** HWB-0003 M2.5 x 6 pan head
   CAD 8, BOM 4 (the AS5600 uses HWB-0037 M2.5 x 8 on the BOM; no model of HWB-0037 yet).
@@ -19,7 +21,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Blocked / unsure:** the adapter's LPS rating (now the only wiring-short control) is
   unconfirmed until its label is checked at inspection.
 - **For the next review:** DR-002 (G2).
-- **Time:** agent about 1.5 h product (design/CAD); kc about 0.2 h (Fusion restarts).
+- **Time:** agent about 2.5 h product (design/CAD); kc about 0.4 h (Fusion restarts, layout calls).
 
 ## 2026-12-10 (late night, cleanup): design-agent (agent), with kc
 - **Changed:** Fusion folders: `v3` removed; product folder renamed `PST-A-0001 Plate Resort`,

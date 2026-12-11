@@ -487,13 +487,19 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   plate_centre_radius` (about +/-0.46 deg). A column passes when a gap shows on both sides of the hub
   mark. It checks the hub angle only; REQ-001's measured test still covers tray flex and column
   fit. A 6-column tower with a different plate radius changes `plate_centre_radius`.
-- **Inside temperature (REQ-006, RISK-003):** `PST-0003 Base deck` v22 has two M3 heat-set bosses
-  under the deck for the BME280 board (ECM-0001), on its H1/H2 holes (20.32 mm square pattern,
-  hole positions from the SparkFun board file), board centre at deck x 47, y 10: beside the
-  carrier, clear of the motor, the carrier screws and the standoffs. Bosses 9 mm x 4 mm, insert
-  holes 5.23 x 7 mm, 1.5 mm base fillets. Base v55: board jointed on the two bosses, sensor side down (z 43.5 to 48), 2 HWN-0008
-  inserts and 2 HWB-0011 M3 x 6 button heads; only the insert press fit overlaps. The model
-  was moved from the LSN folder to the shared OTS library (2026-12-11).
+- **Inside temperature (REQ-006, RISK-003):** the BME280 board (ECM-0001) sits on the floor
+  (`PST-0005` v26), between the motor and the panel-side standoff, sensor side up (kc 2026-12-11:
+  "it makes more sense for the sensor to just sit on the deck", for assembly; it was under the
+  deck, deck v22 to v23). Two M3 heat-set bosses, 9 mm across, 4 mm tall (to the Pi boss step),
+  5.23 x 7 mm holes, 1.5 mm base fillets, on the board's diagonal H1/H2 holes (20.32 mm square,
+  SparkFun board file); pattern centre on the floor's y axis, 40 mm from the centre. Board 6 mm
+  from the motor and 6 mm from the standoff pad; about 40 mm from the AS5600, so the 100 mm Qwiic
+  cable reaches. 2 HWN-0008 and 2 HWB-0011 M3 x 6 button heads from above. It now reads the air
+  at floor level, which is cooler than under the deck: the REQ-006 test reading is less
+  conservative. Deck v24 has the bosses removed. Base v56.
+- **Pi 5 moved 8 mm toward the centre** (kc 2026-12-11), floor v26 (pattern 38.5 to 30.5 mm from
+  the floor centre), so a 90 deg USB adapter can stay plugged in and be reached with the case
+  open. Board edge now 5.8 mm from the motor and 3.5 mm from the Tic board, at the same height.
 - **Thermal protector (REQ-014):** no printed part. Held flat on the motor case with a cable tie
   and Kapton tape; leads to the 12 V feed of the motor controller with the E-stop loop.
 - **E-stop socket (REQ-012):** `PST-0004 Base shell` v23 has a 15.4 mm hole at x -17, z 64 (panel
