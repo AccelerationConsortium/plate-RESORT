@@ -10,8 +10,22 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Later the same session:** top assembly v18 (base v55). Then, on kc's word, the BME280 moved
   from under the deck to the floor (floor v26, deck v24, base v56, top v19) and the Pi 5 moved
   8 mm toward the centre for a 90 deg USB adapter.
-- **Next:** a full CAD BOM read in small pieces (Fusion froze twice). kc to decide the fastener differences below. Private models.csv rows for the
-  12 ghosts. Then the G2 package.
+- **Decided by kc, late 2026-12-11:** a wall adapter rated as a limited power source goes on the
+  BOM (now ECP-0004, MEAN WELL GST36U12-P1J; datasheet: passes LPS); a second Qwiic cable (ECW-0001
+  x 2); reconcile fasteners from the CAD; the BME280 position and the Pi position stand. Done in
+  records only; the CAD is not changed yet.
+- **Next, for the session that picks this up (Fusion):**
+  1. Base CAD: replace the ECP-0003 ghost with a new ECP-0004 ghost design (shared OTS library,
+     `ECP/`), add a second ECW-0001 ghost occurrence.
+  2. Reconcile the fastener differences below from the CAD: find where each CAD screw is used,
+     correct the BOM counts, add HWB-0018 and HWB-0029 lines if they are real, model HWB-0037 for
+     the AS5600, place the 4th standoffs. List every change for kc.
+  3. Component names and descriptions (kc): every component in the browser shows its PN and short
+     name, and every design's description is filled in (what it is, manufacturer and MPN,
+     supplier PN). Playbook fusion-cad change to match, by PR.
+  4. Full CAD BOM read in small pieces (Fusion froze twice). Private models.csv rows for the 12
+     ghosts and ECP-0004. Then the G2 package.
+  - ECP-0004 still needs its supplier PN and CAD price (DigiKey and Mouser block automated reads).
 - **Fastener differences, CAD v55 against the BOM (not changed):** HWB-0003 M2.5 x 6 pan head
   CAD 8, BOM 4 (the AS5600 uses HWB-0037 M2.5 x 8 on the BOM; no model of HWB-0037 yet).
   HWB-0007 M3 x 10 flat CAD 8, BOM 9. HWB-0017 M4 x 10 flat CAD 12, BOM 20. HWB-0018 M4 x 15

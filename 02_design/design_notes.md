@@ -603,8 +603,11 @@ kc's answers to the open G2 points:
 - **Patch cable:** kc has one; a short Mouser patch cable goes on the BOM anyway.
 - **Terminals and connectors:** picked by the agent. The DC-DC converter takes insulated fork
   (spade) terminals, kc's preference; the unit has ring terminals on it now.
-- **12 V adapter (ECP-0003):** UL certified, per kc. REQ-014's inspection asks for a supply marked
-  as a limited power source (LPS or Class 2); the label is still to be read for that marking.
+- **12 V adapter (ECP-0004, was ECP-0003):** 2026-12-11, changed to the MEAN WELL GST36U12-P1J,
+  whose datasheet states it passes LPS (UL62368-1). The Same Sky SWI36-12-N-P5 was dropped because
+  no LPS or Class 2 rating could be confirmed for it. REQ-014's inspection still reads the label.
+- **Second Qwiic cable:** 2026-12-11, ECW-0001 goes from 1 to 2: one from the pHAT to the AS5600
+  board, one from the AS5600 board to the BME280.
 - **Gusset hardware:** the screws and T-nuts that come with the gusset kits are not used. The BOM
   lists our own M6 screws and T-nuts, so every screw is a BOM line.
 - **Temperature:** no thermocouple. REQ-006 uses the BME280 inside the base. REQ-014's stall test
