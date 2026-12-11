@@ -656,7 +656,9 @@ kc's answers to the open G2 points:
 - **SD card:** ECX-0001, any card of 16 GB or more; nothing heavy runs on it.
 - **Quick-connect:** ECJ-0003 bought without a datasheet check; crimped on 22 AWG wire, the same
   gauge as the Dupont leads (ECJ-0003 is rated 22-18 AWG).
-- **Rocker switch cutout:** the panel window matches the supplier's 19.2 x 13.2 mm cutout with a
-  2 mm wall at the window. The CAD model of the switch is oversized (about 35 x 17 mm face against
-  a 21 x 15 mm bezel); no supplier STEP was found. Open: a community model, or one built from the
-  datasheet.
+- **Rocker switch model:** the oversized stand-in is replaced by Adam Tech's own STEP for
+  SW-R2-1A-F-XX-0 (ECX-0003 v2), checked against its data sheet: bezel 21.0 x 15.0 mm, cutout
+  19.2 x 13.2 mm, tabs 7.0 mm apart and 8.2 mm long. The model's tab width (7.1 mm) differs from
+  the drawing (4.75 mm, 0.187 in) and is unconfirmed; it affects only the wiring. The panel
+  window is right. Base assembly v51: rocker rejointed to the window centre, long side vertical,
+  terminals inside; only the snap clips overlap the wall (1.1 mm3).

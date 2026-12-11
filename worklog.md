@@ -2,6 +2,17 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (late night): design-agent (agent), with kc
+- **Changed:** ECX-0003 rocker switch: Adam Tech's STEP (kc chose it over building from the data
+  sheet) replaces the oversized stand-in, v2, checked against the data sheet. Base assembly
+  PST-A-0002 v50 (saved by kc after the Fusion MCP link hung mid-edit: reference updated, joint
+  deleted) and v51 (rocker rejointed). Library ECX-0003 model = supplier; private models.csv row.
+- **Next:** ask kc: USB-C coupler/cap/cable, Tic boss depth; timeline item Group4 in the base
+  assembly reports health 5 (seen in v50, not investigated). Then the G2 package.
+- **Blocked / unsure:** none.
+- **For the next review:** DR-002 (G2).
+- **Time:** agent about 0.5 h on design; kc hands-on about 0.1 h (Fusion reset).
+
 ## 2026-12-10 (night, continued): design-agent (agent), with kc
 - **Changed:** tower PST-A-0003 v13-v16: third PST-0008 rail adapter at z 348.9 with its 4 inserts,
   spacers and screws; 16 HWB-0032 bracket screws (8 into the hub inserts, 8 into the rail);
@@ -14,7 +25,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   call closed the other chat's open document 'Photoreactor transmission unit assembly' by mistake.
 - **Next:** ask kc: rocker model, USB-C coupler/cap/cable, Tic boss depth.
   Then the G2 package (BOM from CAD, make files, traveller, purchase list, DR-002).
-- **Blocked / unsure:** rocker switch model source.
+- **Blocked / unsure:** none.
 - **For the next review:** DR-002 (G2).
 - **Time:** agent about 1 h on design; kc hands-on under 0.1 h (one message).
 
@@ -30,7 +41,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   tower closed, else kc sets them in the Properties dialog. Library: HWX-0007/0008 into private models.csv; the
   HWX-0006 branch is superseded. Design notes for this batch. Ask kc: rocker model (cutout is right, model is
   oversized), USB-C coupler/cap/cable, Tic boss depth. Then the G2 package.
-- **Blocked / unsure:** rocker switch model source.
+- **Blocked / unsure:** none.
 - **For the next review:** DR-002 (G2).
 - **Time:** agent about 1.5 h on design; kc hands-on about 0.25 h on design (estimate).
 
