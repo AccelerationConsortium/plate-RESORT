@@ -14,17 +14,22 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   BOM (now ECP-0004, MEAN WELL GST36U12-P1J; datasheet: passes LPS); a second Qwiic cable (ECW-0001
   x 2); reconcile fasteners from the CAD; the BME280 position and the Pi position stand. Done in
   records only; the CAD is not changed yet.
-- **Next, for the session that picks this up (Fusion):**
-  1. Base CAD: replace the ECP-0003 ghost with a new ECP-0004 ghost design (shared OTS library,
-     `ECP/`), add a second ECW-0001 ghost occurrence.
-  2. Reconcile the fastener differences below from the CAD: find where each CAD screw is used,
-     correct the BOM counts, add HWB-0018 and HWB-0029 lines if they are real, model HWB-0037 for
-     the AS5600, place the 4th standoffs. List every change for kc.
-  3. Component names and descriptions (kc): every component in the browser shows its PN and short
-     name, and every design's description is filled in (what it is, manufacturer and MPN,
-     supplier PN). Playbook fusion-cad change to match, by PR.
-  4. Full CAD BOM read in small pieces (Fusion froze twice). Private models.csv rows for the 12
-     ghosts and ECP-0004. Then the G2 package.
+- **Done after that (same session):** base v60 and top v20: ECP-0004 ghost in place of ECP-0003,
+  second ECW-0001 ghost; 31 base designs have descriptions (what it is, manufacturer and MPN,
+  supplier PN) and the base points at their new versions. BOM fasteners reconciled with the CAD
+  and the 2026-12-09 standoff decision: HWB-0017 12, HWB-0007 8, HWN-0008 14, HWS-0002 3,
+  HWS-0004 dropped, HWS-0005 3, HWB-0018 3, HWB-0029 4 added. Playbook PR #42 (names, descriptions).
+- **Still open:**
+  1. Tower descriptions (11 designs) and the tray stack's file name `5 trays` (Fusion crashed
+     before they ran); then the tower and top assemblies point at the new versions.
+  2. 21 designs show a working name in the browser (`base_deck`, `10-03609`,
+     `assembly_plate_resort_v3`, ...). The API cannot rename a root component; only a new
+     design fixes it (kc to decide).
+  3. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
+     M4 inserts under the standoffs are not in the CAD (HWN-0009 shows 8; the BOM keeps 8 until
+     checked). HWB-0029 thread length against the frame is unchecked.
+  4. Full CAD BOM read in small pieces; private models.csv rows for the ghosts and ECP-0004;
+     reduce the Pi 5 model (271 components, likely why Fusion crashes). Then the G2 package.
   - ECP-0004 still needs its supplier PN and CAD price (DigiKey and Mouser block automated reads).
 - **Fastener differences, CAD v55 against the BOM (not changed):** HWB-0003 M2.5 x 6 pan head
   CAD 8, BOM 4 (the AS5600 uses HWB-0037 M2.5 x 8 on the BOM; no model of HWB-0037 yet).
