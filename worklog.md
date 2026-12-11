@@ -21,20 +21,18 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   HWS-0004 dropped, HWS-0005 3, HWB-0018 3, HWB-0029 4 added. Playbook PR #42 (names, descriptions).
 - **Browser names and grouping (kc, later 2026-12-11):** 12 off-the-shelf designs that showed a
   supplier name (10-03609, 9889T207 ..., tic-t825-..., 8961K96 ..., and others) were replaced by Save As copies named by PN;
-  the old uploads are marked OBSOLETE and moved to OTS library/Obsolete. Custom parts keep their working
-  names (base_deck, turntable_hub, ...) so their version history is not split (kc); rename at
-  their next revision. The tray stack shows `5 trays` because it is a configuration row; the API
+  the old uploads are marked OBSOLETE and moved to OTS library/Obsolete. Custom parts and the three assemblies then got the same fix on kc's
+  word, before any milestone exists (design notes, "Fusion designs renamed by PN"). The tray stack shows `5 trays` because it is a configuration row; the API
   cannot rename it. Base v66, tower v23, top v21: browser is Custom parts / OTS parts
   (Electronics, Mechanical, Fasteners, BOM only); all joints healthy. HWX-0002 Part Number set.
   Grounding the floor conflicted with J_floor_to_shell and was undone: what fixes the base is
   still to be checked. Playbook PR #42 updated (STEP product name via step_reduce --name,
   Mechanical group, crash note).
 - **Still open:**
-  1. Custom-part working names stay until each part's next revision (kc).
-  2. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
+  1. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
      M4 inserts under the standoffs are not in the CAD (HWN-0009 shows 8; the BOM keeps 8 until
      checked). HWB-0029 thread length against the frame is unchecked.
-  3. Full CAD BOM read in small pieces; private models.csv rows for the ghosts and ECP-0004;
+  2. Full CAD BOM read in small pieces; private models.csv rows for the ghosts and ECP-0004;
      reduce the Pi 5 model (271 components, likely why Fusion crashes). Then the G2 package.
   - ECP-0004 still needs its supplier PN and CAD price (DigiKey and Mouser block automated reads).
 - **Fastener differences, CAD v55 against the BOM (not changed):** HWB-0003 M2.5 x 6 pan head

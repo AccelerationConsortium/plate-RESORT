@@ -701,3 +701,28 @@ kc's answers to the open G2 points:
   they are not in the CAD. Fastener counts that differ between the CAD and the BOM are listed in
   the worklog for kc; not changed.
 - **Inlet fuse dropped** (kc, 2026-12-11): see the "Inlet fuse" entry above.
+
+## Fusion designs renamed by PN (2026-12-11)
+
+The browser shows a design's root component name, which the API cannot change. Each design that
+showed a working name was replaced by a Save As copy named by its PN (full timeline kept; the
+copy's version history starts at v1). The old designs are prefixed `OBSOLETE` and kept in
+`PST-A-0001 Plate Resort/Obsolete` with their history. Nothing had a milestone yet (pre-G2).
+
+| PN | Was | Last old version | New design |
+|---|---|---|---|
+| PST-A-0001 Plate Resort | assembly_plate_resort_v3 | v21 | v1 |
+| PST-A-0002 Base | assembly_bottom_housing | v66 | v1 |
+| PST-A-0003 Tower | Tower 600 mm 40 plates | v23 | v1 |
+| PST-0001 Turntable hub | turntable_hub | v17 | v1 |
+| PST-0003 Base deck | base_deck | v25 | v1 |
+| PST-0004 Base shell | base_shell | v26 | v1 |
+| PST-0008 Rail adapter | 4 channel 8020 rail adapter | v12 | v1 |
+| PST-0009 Hub lip ring half | hub_lip_ring_half | v6 | v1 |
+| PST-0010 Limit switch mount | limit_switch_mount | v6 | v1 |
+
+- The tower folder is renamed `PST-A-0003 Tower`.
+- PST-0007 still shows `5 trays`: it is a configuration row, left as is (kc).
+- All joints in the base, tower and top checked healthy after the swap.
+- 12 off-the-shelf designs that showed a supplier name were replaced the same way earlier the
+  same day (old ones in `OTS library/Obsolete`).
