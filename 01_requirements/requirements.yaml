@@ -128,8 +128,8 @@
   statement: A stalled or blocked drive, left powered with no time limit, causes no fire or smoke, and no
     printed part reaches a temperature at which it softens. A certified thermal protector on the motor cuts
     the motor supply if the motor overheats, without depending on the controller or its settings, and motion
-    does not resume by itself when it recloses. A wiring fault inside the unit cannot draw more than a
-    limited, fused current from the supply.
+    does not resume by itself when it recloses. A wiring fault inside the unit cannot draw more than the
+    limited current of a certified limited power source.
   source: 'kc: stall and overcurrent protection must be provided, for the field evaluation (2026-12-10).
     Added at G2, after the G1 freeze; reviewed in the G2 review. 60 deg C limit on printed parts agent-proposed
     (PETG softens near 80 deg C)'
@@ -142,6 +142,6 @@
     last 30 min) at or below 40 deg C, no smoke or odour, and the thermal protector does not open. The 40 deg
     C air limit is set conservatively low to stand for the motor case (protector opens at 70 deg C) and the
     printed parts (60 deg C limit). Inspection: thermal protector fitted on the motor case in series with the
-    motor supply; supply marked as a certified limited power source; inlet fuse fitted with the rating in
-    the BOM; controller current limit at or below the motor rating in the saved settings'
+    motor supply; supply marked as a certified limited power source (no inlet fuse: kc
+    2026-12-10); controller current limit at or below the motor rating in the saved settings'
   item: hardware

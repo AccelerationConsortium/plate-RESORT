@@ -2,6 +2,25 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-11: design-agent (agent), with kc
+- **Changed:** inlet fuse and holder dropped (kc): BOM, REQ-014, RISK-010, notes. BME280 board
+  mounted in the base CAD (v55) with 2 inserts and 2 M3 x 6 button heads (BOM: HWN-0008 to 15,
+  HWB-0011 x 2 added). 12 ghost designs made, 23 ghost occurrences in the base. Part Number set
+  on 16 designs. Library: 12 parts model = ghost.
+- **Next:** top assembly reference update and a full CAD BOM read (Fusion froze twice; kc
+  restarting it). kc to decide the fastener differences below. Private models.csv rows for the
+  12 ghosts. Then the G2 package.
+- **Fastener differences, CAD v55 against the BOM (not changed):** HWB-0003 M2.5 x 6 pan head
+  CAD 8, BOM 4 (the AS5600 uses HWB-0037 M2.5 x 8 on the BOM; no model of HWB-0037 yet).
+  HWB-0007 M3 x 10 flat CAD 8, BOM 9. HWB-0017 M4 x 10 flat CAD 12, BOM 20. HWB-0018 M4 x 15
+  flat CAD 3, not on the BOM. HWB-0029 M6 x 15 flat CAD 4, not on the BOM. HWN-0008 CAD 14,
+  BOM 15. Standoffs: CAD 3 HWS-0002 and 3 HWS-0005 (M4 x 35); BOM 4 HWS-0002 and 4 HWS-0004
+  (F-F, no model placed).
+- **Blocked / unsure:** the adapter's LPS rating (now the only wiring-short control) is
+  unconfirmed until its label is checked at inspection.
+- **For the next review:** DR-002 (G2).
+- **Time:** agent about 1.5 h product (design/CAD); kc about 0.2 h (Fusion restarts).
+
 ## 2026-12-10 (late night, cleanup): design-agent (agent), with kc
 - **Changed:** Fusion folders: `v3` removed; product folder renamed `PST-A-0001 Plate Resort`,
   sub-assembly folders by PN and name, old designs in `Archive - original design`. Tower v19:

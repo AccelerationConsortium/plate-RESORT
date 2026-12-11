@@ -491,8 +491,9 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   under the deck for the BME280 board (ECM-0001), on its H1/H2 holes (20.32 mm square pattern,
   hole positions from the SparkFun board file), board centre at deck x 47, y 10: beside the
   carrier, clear of the motor, the carrier screws and the standoffs. Bosses 9 mm x 4 mm, insert
-  holes 5.23 x 7 mm, 1.5 mm base fillets. The board is not in the assembly yet: its model is
-  still in the LSN product folder and is to be moved to the shared OTS library first.
+  holes 5.23 x 7 mm, 1.5 mm base fillets. Base v55: board jointed on the two bosses, sensor side down (z 43.5 to 48), 2 HWN-0008
+  inserts and 2 HWB-0011 M3 x 6 button heads; only the insert press fit overlaps. The model
+  was moved from the LSN folder to the shared OTS library (2026-12-11).
 - **Thermal protector (REQ-014):** no printed part. Held flat on the motor case with a cable tie
   and Kapton tape; leads to the 12 V feed of the motor controller with the E-stop loop.
 - **E-stop socket (REQ-012):** `PST-0004 Base shell` v23 has a 15.4 mm hole at x -17, z 64 (panel
@@ -590,7 +591,9 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
 ## 14. G2 decisions, 2026-12-10 (evening)
 
 kc's answers to the open G2 points:
-- **Inlet fuse:** 2 A slow-blow, inline, after the barrel jack (part picked in the BOM).
+- **Inlet fuse:** dropped (kc, 2026-12-10, late). A short in the 12 V wiring is limited by the
+  wall adapter, which must be a certified limited power source (checked at inspection, REQ-014);
+  the controller, thermal protector and E-stop cover a stall. Was a 2 A slow-blow inline fuse.
 - **Qwiic cable:** the 100 mm cable (ECW-0001) is long enough; the 200 mm line is dropped.
 - **Patch cable:** kc has one; a short Mouser patch cable goes on the BOM anyway.
 - **Terminals and connectors:** picked by the agent. The DC-DC converter takes insulated fork
@@ -681,3 +684,12 @@ kc's answers to the open G2 points:
   RG_tower rigid group was rebuilt from the tower and all its children: it still listed the
   deleted gussets. PST-0003 base deck has four suppressed rib features; they are suppressed on
   purpose, not broken.
+- **CAD against the BOM (2026-12-11):** 16 designs in the assembly had no Part Number property
+  (the hub carrier, floor, encoder mount, limit switch mount, Pi 5, Tic, motor, Oldham hub and
+  disc, thrust bearing and washers, both standoffs, barrel jack, RJ45 coupler, DC-DC converter);
+  all set. 14 parts that are on the BOM but not worth modelling are ghost designs in the base's
+  `OTS parts/BOM only` group (23 occurrences); the BME280, Qwiic cable and microSD designs moved
+  from the LSN folder to the shared OTS library. Hookup wire and heat-shrink have no PN yet, so
+  they are not in the CAD. Fastener counts that differ between the CAD and the BOM are listed in
+  the worklog for kc; not changed.
+- **Inlet fuse dropped** (kc, 2026-12-11): see the "Inlet fuse" entry above.
