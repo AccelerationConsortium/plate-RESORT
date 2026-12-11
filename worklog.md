@@ -2,6 +2,19 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-10 (late night, cleanup): design-agent (agent), with kc
+- **Changed:** Fusion folders: `v3` removed; product folder renamed `PST-A-0001 Plate Resort`,
+  sub-assembly folders by PN and name, old designs in `Archive - original design`. Tower v19:
+  12 rail adapter screws (HWB-0031) and 12 T-nuts (HWN-0014) added. All PST parts and
+  assemblies re-saved with sketches and joints hidden; RG_tower rebuilt (top v17).
+- **QMS (playbook PR #41):** fusion-cad: relationships hidden on save; folders named by PN and
+  name, no version folders.
+- **Next:** G2 package.
+- **Blocked / unsure:** none.
+- **For the next review:** DR-002 (G2).
+- **Time:** agent about 1 h (0.6 h product design, 0.4 h Fusion cleanup); kc about 0.1 h. QMS
+  (playbook rules) about 0.1 h agent.
+
 ## 2026-12-10 (late night): design-agent (agent), with kc
 - **Changed:** ECX-0003 rocker switch: Adam Tech's STEP (kc chose it over building from the data
   sheet) replaces the oversized stand-in, v2, checked against the data sheet. Base assembly

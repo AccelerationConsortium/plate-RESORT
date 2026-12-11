@@ -81,7 +81,7 @@ tower,A13,HWB-0032,in library,"Screw, M6 x 10 mm, button head",80,McMaster-Carr,
 tower,A11,HWB-0033,in library,"Screw, M6 x 15 mm, button head",12,McMaster-Carr,92095A128,"rail to adapter, 4 per adapter, 3 adapters; 15 mm reaches the insert exactly in the model"
 tower,A10,HWS-0003,in library,"Spacer, M6, 1/4 in, nylon",12,McMaster-Carr,94639A569,"between adapter and rail, 4 per adapter, 3 adapters"
 tower,A17,HWN-0011,in library,"Heat-set insert, M6",12,McMaster-Carr,94180A371,"in the adapter diagonal faces, 4 per adapter, 3 adapters"
-tower,,HWB-0031,in library,"Screw, M6 x 25 mm, flat head",12,,,"rail adapter to extrusion, 4 per adapter, 3 adapters, into HWN-0014 T-nuts. Countersink top to extrusion face 18.2 mm in the adapter CAD; the tip reaches 6.8 mm into the slot. CHECK the tip does not bottom in the slot at the first build"
+tower,,HWB-0031,in library,"Screw, M6 x 25 mm, flat head",12,,,"rail adapter to extrusion, 4 per adapter, 3 adapters, into HWN-0014 T-nuts; in the tower CAD (v19). Countersink top to extrusion face 18.2 mm in the adapter CAD; the tip reaches 6.8 mm into the slot. CHECK the tip does not bottom in the slot at the first build"
 tower,,HWB-0032,in library,"Screw, M6 x 10 mm, button head",16,,,"brackets: 8 into the hub inserts, 8 into HWN-0014 T-nuts in the extrusion (2 per leg)"
 tower,,HWN-0014,in library (PR open),"T-slot nut, M6, end feed, self-aligning, 25 mm rail",20,,,"12 for the rail adapters, 8 for the brackets; McMaster 5278N52, pack of 4 (5 packs). Slide in from the extrusion ends before the extrusion goes on the hub and the top end cap goes on"
 tower,,HWX-0004,in library,"End cap, 25 mm rail",1,McMaster-Carr,3136N534,from the hotel BOM

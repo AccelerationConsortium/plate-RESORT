@@ -667,3 +667,17 @@ kc's answers to the open G2 points:
   floor (PST-0005 v23) are 1.7 mm x 6 mm deep: 4.4 mm of thread through the 1.6 mm board plus
   1.6 mm spare. Both screws are now in the base assembly (v52); the only overlap is the thread in
   the tap holes.
+- **Rail adapter fasteners in the CAD:** the 12 HWB-0031 M6 x 25 flat heads and their 12 HWN-0014
+  T-nuts were on the BOM but not modelled. Tower PST-A-0003 v19: each screw sits in an adapter
+  countersink, each nut 1.43 mm below the rail face as at the brackets; the screw passes through
+  the nut and ends 5.7 mm from the rail axis. No interference with the rail, nuts or adapters.
+- **Fusion folders (2026-12-10, kc):** the product folder is `PST-A-0001 Plate Resort` (was
+  `plate RESORT`), with the top assembly in its root and the sub-assemblies in
+  `PST-A-0002 Base` and `PST-A-0003 Tower 600 mm 4x10`; the `v3` folder is gone. Retired v3
+  designs are in `Obsolete`; the original (Rev A) designs are in `Archive - original design`.
+  The `tree topper` folder is not part of this product and was left where it was.
+- **Saved views:** every PST design was re-saved with sketches, construction geometry, origins
+  and joints hidden (parts and assemblies; base v53, tower v20, top v17). The top assembly's
+  RG_tower rigid group was rebuilt from the tower and all its children: it still listed the
+  deleted gussets. PST-0003 base deck has four suppressed rib features; they are suppressed on
+  purpose, not broken.
