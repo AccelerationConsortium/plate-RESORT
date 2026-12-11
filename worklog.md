@@ -28,6 +28,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   Grounding the floor conflicted with J_floor_to_shell and was undone: what fixes the base is
   still to be checked. Playbook PR #42 updated (STEP product name via step_reduce --name,
   Mechanical group, crash note).
+- **Wiring and assembly draft (2026-12-11):** `02_design/build_document/wiring.csv` (12 runs),
+  `steps.json` (7 built wires, 31 steps; text only, no renders) and `check_steps.py`. Every BOM
+  line is used in the steps at its BOM quantity except ECJ-0001 (BOM 2, used 1). The steps need
+  parts the BOM does not have: 2 quick-connect receptacles 0.187 in for the rocker, an inline
+  splice, a USB micro-B to A cable (controller to Pi), 3 more M4 inserts (floor pads), 2 more
+  forks, 1 more 0.25 mm2 ferrule, cable tie, Kapton tape, magnet adhesive. For kc to decide;
+  the BOM is not changed.
 - **Still open:**
   1. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
      M4 inserts under the standoffs are not in the CAD (HWN-0009 shows 8; the BOM keeps 8 until
