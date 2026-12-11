@@ -45,13 +45,16 @@ base,W8,ECW-0003,in library (PR open),"Patch cable, Cat6, 15 cm",1,Tripp Lite,N2
 base,W9,ECW new,drop,"Cable, USB-C to USB-A, 15 to 20 cm",1,,,"ghost design; CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it could not power the Pi or reach it); RJ45 is the backup way in"
 tower,H1,HWN-0011,in library,"Heat-set insert, M6",8,McMaster-Carr,94180A371,"hub, all 8 take the bracket screws HWB-0032"
 base,H2,HWN-0009,in library,"Heat-set insert, M4",8,E-Z LOK,TH-M40-SV,"carrier 4, shell 4 (floor 4 removed: standoffs are screwed from below). Library part, fitted as listed (kc 2026-12-10)"
-base,H3,HWN-0008,in library,"Heat-set insert, M3",15,E-Z LOK,TH-M30-SV,"shell top 5; deck 2 for the limit switch mount; deck 6 for the hub lip ring (2026-12-09). Library part, fitted as listed (kc 2026-12-10); floor 2 for the BME280 board"
+base,H3,HWN-0008,in library,"Heat-set insert, M3",14,E-Z LOK,TH-M30-SV,"shell top 4; deck 2 for the limit switch mount; deck 6 for the hub lip ring; floor 2 for the BME280 board. 2026-12-11: shell 4, as in the CAD"
 base,H4,HWN-0007,in library,"Heat-set insert, M2.5",8,McMaster-Carr,94180A321,"floor Pi bosses 4; encoder mount 4, pressed in from the back (replaces the self-tapping screws)"
-base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",20,McMaster-Carr,,"gearbox 4, deck-carrier 4, floor-shell 4, deck-standoffs 4, floor-standoffs 4 from below"
-base,F3a,HWS-0004,in library (PR open),"Standoff, M4 x 40 mm, female-female, 8 mm hex, aluminum",4,McMaster-Carr,95947A549,"kc 2026-12-08: ""i want the same hex""; lower standoff, screwed from under the floor, matches HWS-0002. Not ordered yet; the unit has HWS-0001 (6 mm hex) until replaced"
-base,F3b,HWS-0002,in library,"Standoff, M4 x 40 mm, male-female, 8 mm hex, aluminum",4,McMaster-Carr,98952A448,"upper standoff, 10 mm stud into F3a; kc 2026-12-05: this is the part he has. No CAD model yet"
+base,F2,HWB-0017,in library,"Screw, M4 x 10 mm, flat head",12,McMaster-Carr,,"gearbox 4, deck to carrier 4, floor to shell 4 (2026-12-11: standoff screws removed; the 3 standoff stacks use HWB-0018 at the deck and an insert at the floor)"
+base,F3a,HWS-0004,drop,"Standoff, M4 x 40 mm, female-female, 8 mm hex, aluminum",0,McMaster-Carr,95947A549,"Dropped by the 3-stack layout (kc 2026-12-09, design notes): HWS-0005 is the lower standoff. Never ordered"
+base,F3b,HWS-0002,in library,"Standoff, M4 x 40 mm, male-female, 8 mm hex, aluminum",3,McMaster-Carr,98952A448,"upper standoff of 3 stacks at (0, 66) and (±32, -58), its stud into HWS-0005 (kc 2026-12-09); the part kc has. In the base CAD"
+base,,HWS-0005,library PR #37,"Standoff, M4 x 35 mm, male-female, 8 mm hex, aluminum",3,McMaster-Carr,98952A447,"lower standoff of 3 stacks, its stud in an M4 insert in a raised floor pad (kc 2026-12-09). In the base CAD"
+base,,HWB-0018,in library,"Screw, M4 x 15 mm, flat head",3,McMaster-Carr,92125A104,deck into the top of the 3 standoff stacks (kc 2026-12-09). In the base CAD
+base,,HWB-0029,in library,"Screw, M6 x 15 mm, flat head",4,McMaster-Carr,92125A111,"floor to the frame at the 4 frame holes (±90, ±104). In the base CAD. Thread length below the floor still to check against the frame"
 base,F4,HWB-0009,in library,"Screw, M3 x 20 mm, flat head",2,McMaster-Carr,,encoder mount to the back of the stepper. kc 2026-12-05: on the unit a pan head was needed in the flat-head clearance hole. OPEN: check the unit; the mount holes or this line change
-base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",9,McMaster-Carr,,"SD-15 2; limit switch mount to deck 2; deck to shell 5 (kc 2026-12-08: flat heads, not button heads; deck holes now countersunk)"
+base,F5,HWB-0007,in library,"Screw, M3 x 10 mm, flat head",8,McMaster-Carr,,"SD-15 2; limit switch mount to deck 2; deck to shell 4 (kc 2026-12-08: flat heads; deck holes countersunk). 2026-12-11: 4, as in the CAD"
 base,,HWB-0011,in library,"Screw, M3 x 6 mm, button head",2,McMaster-Carr,92095A179,"BME280 board (ECM-0001) into the 2 floor inserts: 1.6 mm board, 4.4 mm of thread"
 base,F7,HWB-0003,in library,"Screw, M2.5 x 6 mm, pan head",4,McMaster-Carr,,Pi
 base,F8,HWB-0037,in library,"Screw, M2.5 x 8 mm, pan head",4,McMaster-Carr,92000A105,AS5600 into the encoder-mount inserts; M2.5 x 6 gives only 1 mm of thread. CAD shows HWB-0003 as a placeholder: swap the model
