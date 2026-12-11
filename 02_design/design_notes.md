@@ -489,8 +489,7 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   fit. A 6-column tower with a different plate radius changes `plate_centre_radius`.
 - **Inside temperature (REQ-006, RISK-003):** the BME280 board (ECM-0001) sits on the floor
   (`PST-0005` v26), between the motor and the panel-side standoff, sensor side up (kc 2026-12-11:
-  "it makes more sense for the sensor to just sit on the deck", for assembly; it was under the
-  deck, deck v22 to v23). Two M3 heat-set bosses, 9 mm across, 4 mm tall (to the Pi boss step),
+  moved for easier assembly; it was under the deck, deck v22 to v23). Two M3 heat-set bosses, 9 mm across, 4 mm tall (to the Pi boss step),
   5.23 x 7 mm holes, 1.5 mm base fillets, on the board's diagonal H1/H2 holes (20.32 mm square,
   SparkFun board file); pattern centre on the floor's y axis, 40 mm from the centre. Board 6 mm
   from the motor and 6 mm from the standoff pad; about 40 mm from the AS5600, so the 100 mm Qwiic
