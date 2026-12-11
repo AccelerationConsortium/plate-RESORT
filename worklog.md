@@ -9,10 +9,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   property set on HWX-0002 v2, HWX-0004 v2, HWX-0007 v3, HWN-0013 v2, HWS-0003 v2, PST-0008 v10;
   every tower component has its PN. Library: HWX-0007/0008 model = supplier (PR #42); private
   models.csv rows added. Design notes section 15.
-- **Next:** HWN-0014 T-nut model (kc downloads McMaster 5278N52 STEP; agent browser downloads
-  failed), then 8 T-nuts in the tower. Ask kc: rocker model, USB-C coupler/cap/cable, Tic boss depth.
+- **Also:** kc downloaded the 5278N52 STEP; HWN-0014 design uploaded (Part Number set on the
+  second save) and 8 T-nuts placed in the tower (v17, no interference). The agent's Fusion close
+  call closed the other chat's open document 'Photoreactor transmission unit assembly' by mistake.
+- **Next:** ask kc: rocker model, USB-C coupler/cap/cable, Tic boss depth.
   Then the G2 package (BOM from CAD, make files, traveller, purchase list, DR-002).
-- **Blocked / unsure:** T-nut STEP; rocker switch model source.
+- **Blocked / unsure:** rocker switch model source.
 - **For the next review:** DR-002 (G2).
 - **Time:** agent about 1 h on design; kc hands-on under 0.1 h (one message).
 

@@ -647,11 +647,12 @@ kc's answers to the open G2 points:
   4 inserts, spacers and HWB-0033 rail screws as the others. No interference with the trays.
 - **Interference, tower v14:** only the heat-set insert press fits and the screw-in-insert thread
   overlap.
-- **T-nut model:** HWN-0014 has no model yet; the rail-side bracket screws are placed without
-  their nuts. The McMaster 5278N52 STEP could not be saved from the agent's browser; kc to
-  download it.
+- **T-nuts:** eight HWN-0014 (McMaster 5278N52 supplier model) sit in the rail under the bracket
+  upright holes: flange on the 2.1 mm slot lip, shoulder in the slot opening, long side along the
+  rail. The M6 x 10 screws pass the 4 mm leg and engage the full 4.5 mm nut. No interference.
+  Tower v17.
 - **Part Number properties:** set on HWX-0002, HWX-0004, HWX-0007, HWN-0013, HWS-0003 and
-  PST-0008; every component in the tower now has its PN.
+  PST-0008 and HWN-0014; every component in the tower now has its PN.
 - **SD card:** ECX-0001, any card of 16 GB or more; nothing heavy runs on it.
 - **Quick-connect:** ECJ-0003 bought without a datasheet check; crimped on 22 AWG wire, the same
   gauge as the Dupont leads (ECJ-0003 is rated 22-18 AWG).
