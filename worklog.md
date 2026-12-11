@@ -35,19 +35,32 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   splice, a USB micro-B to A cable (controller to Pi), 3 more M4 inserts (floor pads), 2 more
   forks, 1 more 0.25 mm2 ferrule, cable tie, Kapton tape, magnet adhesive. For kc to decide;
   the BOM is not changed.
-- **BOM gaps closed (kc, 2026-12-11):** 6 new library parts (ECW-0004, ECJ-0012, ECJ-0013,
+- **BOM gaps closed (kc, 2026-12-11):** 6 new library parts (ECW-0004, ECJ-0017, ECJ-0013,
   HWX-0009, HWT-0001, HWA-0002; library PR #42) and 4 quantity changes on the BOM (design notes,
   "Wiring walk-through"). `check_steps.py`: 77 BOM lines, 0 differences. Airtable purchases show
   lab stock of WAGO 221 assortments, 15 cm USB micro-B cables, Loctite 401, Kapton tape and cable
   ties; the quick-connects kc bought (McMaster 4916K81) are 0.110 in, not the rocker's 0.187 in.
   Nothing added to the pooled order: kc wants a review document first.
-- **CAD:** 6 ghost designs made in `OTS library` (ECW-0004, ECJ-0012, ECJ-0013, HWX-0009,
+- **CAD:** 6 ghost designs made in `OTS library` (ECW-0004, ECJ-0017, ECJ-0013, HWX-0009,
   HWT-0001, HWA-0002; new subfolder `HWT`) and inserted in the base's `BOM only` group, with 2 more
   ECJ-0009, 1 more ECJ-0002 and 1 more ECJ-0001; base saved as v2, all joints healthy. Not done:
   the top assembly still references base v1, and the 3 floor inserts (HWN-0009) are not modelled.
 - **Order review:** a Claude Doc, "Plate resort: order review, December pooled order"
   (https://claude.ai/artifact/F3deNDQQXs7mXmENMbjg1a), lists what to buy, what comes from stock and
   two mismatches on the pooled list (HWB-0032 80 against 96, HWB-0028 80 against 24) for kc.
+- **Order decisions (kc, 2026-12-11):** `needs/plate-resort.csv` on the December pooled order
+  rewritten to 24 lines: 5 kept (HWS-0005, HWX-0008, HWB-0018, HWB-0029, ECP-0004); 4 removed as on
+  hand (HWN-0013, HWB-0028, HWB-0032, HWN-0008; HWN-0009 also on hand); 16 added on kc's list
+  (ECX-0002, ECX-0003 x2, ECM-0007 x2, ECJ-0006, ECJ-0007, ECS-0001 x2, ECM-0001, ECW-0001 x5,
+  ECW-0003 x2, ECJ-0003/-0010/-0011 x10, HWM-0006, HWN-0001 pack, HWX-0007, HWX-0004); forks and
+  both ferrules x10. Bare hookup wire is not on the BOM yet (kc: later). Five lines have no supplier
+  PN or price in the library yet: ECP-0004, ECM-0007, ECJ-0006, ECJ-0007, ECS-0001.
+- **T-slot nut:** the BOM line changes from HWN-0014 to the economy nut HWN-0015 (McMaster 4976N24,
+  lab stock). The tower CAD still shows the HWN-0014 models.
+- **Part number clash:** the 0.187 in receptacle was renumbered ECJ-0012 to ECJ-0017, because
+  ECJ-0012 was allocated earlier the same day on the library branch `parts/photoreactor-fans`.
+  `parts/pst-g2` now has `main` merged in. The Fusion ghost and the private models list still say
+  ECJ-0012 until Fusion is back.
 - **Still open:**
   1. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
      M4 inserts under the standoffs are not in the CAD (HWN-0009 shows 8; the BOM keeps 8 until

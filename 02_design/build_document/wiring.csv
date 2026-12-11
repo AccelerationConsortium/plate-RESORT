@@ -1,7 +1,7 @@
 wire,from,to,cable,parts,status,notes
-W1,ECJ-0004 barrel jack + lead,ECX-0003 rocker tab 1,jack's own red lead,1 x ECJ-0012 receptacle 0.187 in,ok,Unplugs at the rocker
+W1,ECJ-0004 barrel jack + lead,ECX-0003 rocker tab 1,jack's own red lead,1 x ECJ-0017 receptacle 0.187 in,ok,Unplugs at the rocker
 W1,ECJ-0004 barrel jack - lead,ECP-0002 -Vin,jack's own black lead; splice; 20 AWG black about 100 mm,1 x ECJ-0013 lever splice; 1 x ECJ-0009 fork,ok,The splice lets the shell come off without undoing the converter screws (kc)
-W2,ECX-0003 rocker tab 2,ECP-0002 +Vin,20 AWG red about 120 mm,1 x ECJ-0012 receptacle 0.187 in; 1 x ECJ-0009 fork,ok,
+W2,ECX-0003 rocker tab 2,ECP-0002 +Vin,20 AWG red about 120 mm,1 x ECJ-0017 receptacle 0.187 in; 1 x ECJ-0009 fork,ok,
 W3,ECP-0002 +Vin,ECJ-0006 E-stop socket lead 1,socket's own lead,1 x ECJ-0009 fork,ok,Second fork on the +Vin screw
 W3,ECJ-0006 E-stop socket lead 2,ECS-0001 thermal protector lead 1,both parts' own leads,1 x ECJ-0013 lever splice,check,The protector lead is 24 AWG; the splice is listed for 18 AWG and up: fold the lead double. The 2 unused socket leads are cut back and covered with heat-shrink
 W3,ECS-0001 thermal protector lead 2,ECM-0008 Tic VIN,protector's own 24 AWG lead (150 mm),1 x ECJ-0002 ferrule 0.25 mm2,check,Lead length to check against the route from the motor to the controller

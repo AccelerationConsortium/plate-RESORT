@@ -5,7 +5,7 @@
    "id": "W1",
    "title": "Jack to rocker and 12 V input",
    "parts": {
-    "ECJ-0012": 1,
+    "ECJ-0017": 1,
     "ECJ-0013": 1,
     "ECJ-0009": 1
    }
@@ -14,7 +14,7 @@
    "id": "W2",
    "title": "Rocker to 12 V input",
    "parts": {
-    "ECJ-0012": 1,
+    "ECJ-0017": 1,
     "ECJ-0009": 1
    }
   },
@@ -364,7 +364,7 @@
    "title": "T-nuts and adapters on the extrusion",
    "parts": {
     "HWX-0007": 1,
-    "HWN-0014": 20,
+    "HWN-0015": 20,
     "HWB-0031": 12
    },
    "tools": "hex",

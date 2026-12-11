@@ -734,7 +734,7 @@ checked by `check_steps.py`) were written from the BOM. The steps needed parts t
 have. kc's decisions:
 
 - **Added:** USB cable, controller to Pi (ECW-0004); 2 receptacles 0.187 in for the rocker
-  (ECJ-0012); 2 WAGO 221 inline lever splices (ECJ-0013): one joins the E-stop socket lead to the
+  (ECJ-0017); 2 WAGO 221 inline lever splices (ECJ-0013): one joins the E-stop socket lead to the
   thermal protector lead, one sits in the barrel jack's negative lead so the shell comes off
   without undoing the converter screws; cable tie (HWX-0009), Kapton tape (HWT-0001) and Loctite
   401 (HWA-0002, for the encoder magnet). All lab stock except as ordered below.
@@ -746,5 +746,5 @@ have. kc's decisions:
 - **Pi cooler under the pHAT:** stays on the BOM; fit not checked. If it does not fit, the unit is
   built without it on a deviation and the Pi temperature is watched.
 - **Open:** the 24 AWG thermal protector lead is below the lever splice's listed range (18 AWG
-  stranded and up); the rocker's tab thickness against ECJ-0012; the USB plug length at the
+  stranded and up); the rocker's tab thickness against ECJ-0017; the USB plug length at the
   controller; the splice count at the barrel jack (1 assumed, on the negative lead).
