@@ -726,3 +726,25 @@ copy's version history starts at v1). The old designs are prefixed `OBSOLETE` an
 - All joints in the base, tower and top checked healthy after the swap.
 - 12 off-the-shelf designs that showed a supplier name were replaced the same way earlier the
   same day (old ones in `OTS library/Obsolete`).
+
+## Wiring walk-through, 2026-12-11
+
+A draft wiring table (`build_document/wiring.csv`) and assembly steps (`build_document/steps.json`,
+checked by `check_steps.py`) were written from the BOM. The steps needed parts the BOM did not
+have. kc's decisions:
+
+- **Added:** USB cable, controller to Pi (ECW-0004); 2 receptacles 0.187 in for the rocker
+  (ECJ-0012); 2 WAGO 221 inline lever splices (ECJ-0013): one joins the E-stop socket lead to the
+  thermal protector lead, one sits in the barrel jack's negative lead so the shell comes off
+  without undoing the converter screws; cable tie (HWX-0009), Kapton tape (HWT-0001) and Loctite
+  401 (HWA-0002, for the encoder magnet). All lab stock except as ordered below.
+- **Quantities:** M4 inserts HWN-0009 8 to 11 (3 floor pads); forks ECJ-0009 4 to 6 (to order;
+  the unit has rings); ferrules ECJ-0002 4 to 5 and ECJ-0001 2 to 3.
+- **Motor controller:** stays the version without connectors (ECM-0008); kc solders the supplied
+  terminal blocks and header pins. This is the one soldered job in the build.
+- **5 V into the Qwiic pHAT:** screw terminals; ferrules if they fit, bare stranded wire otherwise.
+- **Pi cooler under the pHAT:** stays on the BOM; fit not checked. If it does not fit, the unit is
+  built without it on a deviation and the Pi temperature is watched.
+- **Open:** the 24 AWG thermal protector lead is below the lever splice's listed range (18 AWG
+  stranded and up); the rocker's tab thickness against ECJ-0012; the USB plug length at the
+  controller; the splice count at the barrel jack (1 assumed, on the negative lead).

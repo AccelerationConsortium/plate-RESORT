@@ -1,43 +1,453 @@
-{"note":"Draft source for the PST-A-0001 assembly instruction. Text only: no renders yet, callouts assigned by check_steps.py in order of first use. Quantities are per unit.",
-"extra":{"X1":"Quick-connect receptacle 0.187 in, insulated (rocker)","X2":"Inline splice, 24-20 AWG (butt splice or lever connector)","X3":"USB cable, micro-B to A, 15-20 cm","X4":"Heat-set insert M4 for the 3 floor pads (HWN-0009, 3 more)","X5":"Cable tie, small","X6":"Kapton tape","X7":"Adhesive for the magnet (5-min epoxy on the unit)","X8":"Fork terminal ECJ-0009, 2 more","X9":"Ferrule ECJ-0002 0.25 mm2, 1 more"},
-"wires":[
- {"id":"W1","title":"Jack to rocker and 12 V input","parts":{"ECJ-0009":1},"extra":{"X1":1}},
- {"id":"W2","title":"Rocker to 12 V input","parts":{"ECJ-0009":1},"extra":{"X1":1}},
- {"id":"W3","title":"12 V to the motor controller through the E-stop socket and the thermal protector","parts":{"ECJ-0001":1},"extra":{"X2":1,"X8":2,"X9":1}},
- {"id":"W4","title":"5 V to the Qwiic pHAT","parts":{"ECJ-0009":2}},
- {"id":"W5","title":"Limit switch to the motor controller","parts":{"ECJ-0003":2,"ECJ-0010":1,"ECJ-0011":2}},
- {"id":"W6","title":"Motor leads","parts":{"ECJ-0002":4}},
- {"id":"W7","title":"Shorting plug","parts":{"ECJ-0007":1}}],
-"steps":[
- {"asm":"base","title":"Inserts: carrier","parts":{"PST-0002":1,"HWN-0009":4},"tools":"insert iron"},
- {"asm":"base","title":"Inserts: shell","parts":{"PST-0004":1,"HWN-0009":4,"HWN-0008":4},"tools":"insert iron","notes":["M4 from below, M3 in the top bosses."]},
- {"asm":"base","title":"Inserts: deck","parts":{"PST-0003":1,"HWN-0008":8},"tools":"insert iron","notes":["2 for the limit switch mount, 6 for the lip ring."]},
- {"asm":"base","title":"Inserts and threads: floor","parts":{"PST-0005":1,"HWN-0007":4,"HWN-0008":2},"extra":{"X4":3},"tools":"insert iron, M2 tap","notes":["Tap the 2 controller bosses M2, 6 mm deep.","3 M4 inserts in the raised pads take the standoff studs."]},
- {"asm":"base","title":"Inserts: encoder mount","parts":{"PST-0006":1,"HWN-0007":4},"tools":"insert iron","notes":["Press in from the back."]},
- {"asm":"base","title":"Magnet on the motor shaft","parts":{"ECA-0001":1,"HWX-0005":1},"extra":{"X7":1},"notes":["Centre the magnet on the rear shaft end.","Keep adhesive out of the bearing."]},
- {"asm":"base","title":"Encoder on the motor","parts":{"HWB-0009":2,"ECM-0005":1,"HWB-0037":4},"tools":"Phillips, hex","notes":["Mount replaces one diagonal pair of the motor's rear screws."]},
- {"asm":"base","title":"Thermal protector on the motor","parts":{"ECS-0001":1},"extra":{"X5":1,"X6":1},"notes":["Flat on the motor case, leads toward the controller."]},
- {"asm":"base","title":"Motor and coupling on the carrier","parts":{"HWB-0017":4,"HWM-0001":1},"tools":"hex","notes":["Clamp the coupling hub on the 8 mm shaft."]},
- {"asm":"base","title":"Carrier on the deck","parts":{"HWB-0017":4},"tools":"hex"},
- {"asm":"base","title":"Limit switch on its mount, mount on the deck","parts":{"PST-0010":1,"ECX-0002":1,"HWB-0002":2,"HWN-0001":2,"HWB-0007":2},"tools":"hex","notes":["Nuts slide in the mount's channel.","Fit wire W5 to the switch tabs first."]},
- {"asm":"base","title":"Power converter and motor controller on the floor","parts":{"ECP-0002":1,"HWB-0007":2,"ECM-0008":1,"HWB-0001":2},"tools":"hex","notes":["Converter screws go up through the floor."]},
- {"asm":"base","title":"Pi: card, cooler, pHAT, then on the floor","parts":{"ECM-0006":1,"ECX-0001":1,"ECF-0001":1,"ECM-0007":1,"HWB-0003":4},"tools":"Phillips","notes":["Card flashed before fitting (software appendix).","Check the pHAT clears the cooler."]},
- {"asm":"base","title":"Temperature sensor on the floor","parts":{"ECM-0001":1,"HWB-0011":2},"tools":"hex","notes":["Sensor side up."]},
- {"asm":"base","title":"Standoff stacks","parts":{"HWS-0005":3,"HWS-0002":3},"notes":["Lower standoff into the floor pad insert, upper standoff into it."]},
- {"asm":"base","title":"Panel parts in the shell","parts":{"ECX-0003":1,"ECJ-0004":1,"ECJ-0005":1,"ECJ-0006":1},"notes":["Rocker snaps in, long side vertical.","Fit W1 and W2 to the rocker before it snaps in if the tabs cannot be reached after."]},
- {"asm":"base","title":"Shell on the floor","parts":{"HWB-0017":4},"tools":"hex","notes":["Screws up through the floor."]},
- {"asm":"base","title":"Wire the base","parts":{"ECW-0001":2,"ECW-0003":1},"wires":["W1","W2","W3","W4","W5","W6"],"extra":{"X3":1},"notes":["Check 12 V polarity at the converter and the controller before power.","Trim the 5 V output to 5.1 V at the pHAT."]},
- {"asm":"base","title":"Deck on the shell","parts":{"HWB-0007":4,"HWB-0018":3},"tools":"hex","notes":["Feed the limit switch and encoder cables down first."]},
- {"asm":"base","title":"Shorting plug and power","parts":{"ECP-0004":1},"wires":["W7"]},
- {"asm":"tower","title":"Inserts: hub","parts":{"PST-0001":1,"HWN-0011":8},"tools":"insert iron"},
- {"asm":"tower","title":"Inserts: rail adapters","times":3,"parts":{"PST-0008":1,"HWN-0011":4},"tools":"insert iron"},
- {"asm":"tower","title":"Coupling nuts on the DIN rails","times":4,"parts":{"HWX-0002":1,"HWN-0013":20,"HWB-0032":20},"shared":{"HWA-0001":1},"tools":"hex","notes":["Threadlocker on each button head.","Head on the back of the rail."]},
- {"asm":"tower","title":"T-nuts and adapters on the extrusion","parts":{"HWX-0007":1,"HWN-0014":20,"HWB-0031":12},"tools":"hex","notes":["Slide all 20 nuts in from the ends first: 12 for the adapters, 8 for the brackets."]},
- {"asm":"tower","title":"Extrusion on the hub with brackets","parts":{"HWX-0008":4,"HWB-0032":16},"tools":"hex"},
- {"asm":"tower","title":"DIN rails on the adapters","parts":{"HWS-0003":12,"HWB-0033":12},"tools":"hex","notes":["One spacer between adapter and rail at each screw."]},
- {"asm":"tower","title":"Tray stacks on the rails","parts":{"PST-0007":8,"HWB-0028":24},"tools":"hex","notes":["Top, middle and bottom hole of each stack. No threadlocker. Do not over-tighten in PLA."]},
- {"asm":"tower","title":"End cap","parts":{"HWX-0004":1}},
- {"asm":"top","title":"Base on the frame","parts":{"HWB-0029":4},"tools":"hex","notes":["Frame nuts are installation hardware, not on this BOM."]},
- {"asm":"top","title":"Bearings and coupling disc","parts":{"HWM-0004":2,"HWM-0003":1,"HWM-0006":1,"HWM-0002":1},"notes":["Washer, needle bearing, washer on the carrier seat."]},
- {"asm":"top","title":"Tower on the base, lip ring","parts":{"PST-0009":2,"HWB-0006":6},"tools":"hex","notes":["Turn the hub until the coupling drops in.","Set the home offset (REQ-013)."]}
-]}
+{
+ "note": "Draft source for the PST-A-0001 assembly instruction. Text only: no renders yet, callouts assigned by check_steps.py in order of first use. Quantities are per unit.",
+ "wires": [
+  {
+   "id": "W1",
+   "title": "Jack to rocker and 12 V input",
+   "parts": {
+    "ECJ-0012": 1,
+    "ECJ-0013": 1,
+    "ECJ-0009": 1
+   }
+  },
+  {
+   "id": "W2",
+   "title": "Rocker to 12 V input",
+   "parts": {
+    "ECJ-0012": 1,
+    "ECJ-0009": 1
+   }
+  },
+  {
+   "id": "W3",
+   "title": "12 V to the motor controller through the E-stop socket and the thermal protector",
+   "parts": {
+    "ECJ-0009": 2,
+    "ECJ-0013": 1,
+    "ECJ-0002": 1,
+    "ECJ-0001": 1
+   }
+  },
+  {
+   "id": "W4",
+   "title": "5 V to the Qwiic pHAT",
+   "parts": {
+    "ECJ-0009": 2,
+    "ECJ-0001": 2
+   }
+  },
+  {
+   "id": "W5",
+   "title": "Limit switch to the motor controller",
+   "parts": {
+    "ECJ-0003": 2,
+    "ECJ-0010": 1,
+    "ECJ-0011": 2
+   }
+  },
+  {
+   "id": "W6",
+   "title": "Motor leads",
+   "parts": {
+    "ECJ-0002": 4
+   }
+  },
+  {
+   "id": "W7",
+   "title": "Shorting plug",
+   "parts": {
+    "ECJ-0007": 1
+   }
+  }
+ ],
+ "steps": [
+  {
+   "asm": "base",
+   "title": "Inserts: carrier",
+   "parts": {
+    "PST-0002": 1,
+    "HWN-0009": 4
+   },
+   "tools": "insert iron"
+  },
+  {
+   "asm": "base",
+   "title": "Inserts: shell",
+   "parts": {
+    "PST-0004": 1,
+    "HWN-0009": 4,
+    "HWN-0008": 4
+   },
+   "tools": "insert iron",
+   "notes": [
+    "M4 from below, M3 in the top bosses."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Inserts: deck",
+   "parts": {
+    "PST-0003": 1,
+    "HWN-0008": 8
+   },
+   "tools": "insert iron",
+   "notes": [
+    "2 for the limit switch mount, 6 for the lip ring."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Inserts and threads: floor",
+   "parts": {
+    "PST-0005": 1,
+    "HWN-0007": 4,
+    "HWN-0008": 2,
+    "HWN-0009": 3
+   },
+   "tools": "insert iron, M2 tap",
+   "notes": [
+    "Tap the 2 controller bosses M2, 6 mm deep.",
+    "3 M4 inserts in the raised pads take the standoff studs."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Inserts: encoder mount",
+   "parts": {
+    "PST-0006": 1,
+    "HWN-0007": 4
+   },
+   "tools": "insert iron",
+   "notes": [
+    "Press in from the back."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Magnet on the motor shaft",
+   "parts": {
+    "ECA-0001": 1,
+    "HWX-0005": 1
+   },
+   "notes": [
+    "Centre the magnet on the rear shaft end; one drop of adhesive.",
+    "Keep adhesive out of the bearing."
+   ],
+   "shared": {
+    "HWA-0002": 1
+   }
+  },
+  {
+   "asm": "base",
+   "title": "Encoder on the motor",
+   "parts": {
+    "HWB-0009": 2,
+    "ECM-0005": 1,
+    "HWB-0037": 4
+   },
+   "tools": "Phillips, hex",
+   "notes": [
+    "Mount replaces one diagonal pair of the motor's rear screws."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Thermal protector on the motor",
+   "parts": {
+    "ECS-0001": 1,
+    "HWX-0009": 1
+   },
+   "notes": [
+    "Flat on the motor case, leads toward the controller."
+   ],
+   "shared": {
+    "HWT-0001": 1
+   }
+  },
+  {
+   "asm": "base",
+   "title": "Motor and coupling on the carrier",
+   "parts": {
+    "HWB-0017": 4,
+    "HWM-0001": 1
+   },
+   "tools": "hex",
+   "notes": [
+    "Clamp the coupling hub on the 8 mm shaft."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Carrier on the deck",
+   "parts": {
+    "HWB-0017": 4
+   },
+   "tools": "hex"
+  },
+  {
+   "asm": "base",
+   "title": "Limit switch on its mount, mount on the deck",
+   "parts": {
+    "PST-0010": 1,
+    "ECX-0002": 1,
+    "HWB-0002": 2,
+    "HWN-0001": 2,
+    "HWB-0007": 2
+   },
+   "tools": "hex",
+   "notes": [
+    "Nuts slide in the mount's channel.",
+    "Fit wire W5 to the switch tabs first."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Power converter and motor controller on the floor",
+   "parts": {
+    "ECP-0002": 1,
+    "HWB-0007": 2,
+    "ECM-0008": 1,
+    "HWB-0001": 2
+   },
+   "tools": "hex",
+   "notes": [
+    "Converter screws go up through the floor.",
+    "Controller: terminal blocks and header pins soldered on first."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Pi: card, cooler, pHAT, then on the floor",
+   "parts": {
+    "ECM-0006": 1,
+    "ECX-0001": 1,
+    "ECF-0001": 1,
+    "ECM-0007": 1,
+    "HWB-0003": 4
+   },
+   "tools": "Phillips",
+   "notes": [
+    "Card flashed before fitting (software appendix).",
+    "Check the pHAT clears the cooler."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Temperature sensor on the floor",
+   "parts": {
+    "ECM-0001": 1,
+    "HWB-0011": 2
+   },
+   "tools": "hex",
+   "notes": [
+    "Sensor side up."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Standoff stacks",
+   "parts": {
+    "HWS-0005": 3,
+    "HWS-0002": 3
+   },
+   "notes": [
+    "Lower standoff into the floor pad insert, upper standoff into it."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Panel parts in the shell",
+   "parts": {
+    "ECX-0003": 1,
+    "ECJ-0004": 1,
+    "ECJ-0005": 1,
+    "ECJ-0006": 1
+   },
+   "notes": [
+    "Rocker snaps in, long side vertical.",
+    "Fit W1 and W2 to the rocker before it snaps in if the tabs cannot be reached after."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Shell on the floor",
+   "parts": {
+    "HWB-0017": 4
+   },
+   "tools": "hex",
+   "notes": [
+    "Screws up through the floor."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Wire the base",
+   "parts": {
+    "ECW-0001": 2,
+    "ECW-0003": 1,
+    "ECW-0004": 1
+   },
+   "wires": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6"
+   ],
+   "notes": [
+    "Check 12 V polarity at the converter and the controller before power.",
+    "Trim the 5 V output to 5.1 V at the pHAT."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Deck on the shell",
+   "parts": {
+    "HWB-0007": 4,
+    "HWB-0018": 3
+   },
+   "tools": "hex",
+   "notes": [
+    "Feed the limit switch and encoder cables down first."
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Shorting plug and power",
+   "parts": {
+    "ECP-0004": 1
+   },
+   "wires": [
+    "W7"
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "Inserts: hub",
+   "parts": {
+    "PST-0001": 1,
+    "HWN-0011": 8
+   },
+   "tools": "insert iron"
+  },
+  {
+   "asm": "tower",
+   "title": "Inserts: rail adapters",
+   "times": 3,
+   "parts": {
+    "PST-0008": 1,
+    "HWN-0011": 4
+   },
+   "tools": "insert iron"
+  },
+  {
+   "asm": "tower",
+   "title": "Coupling nuts on the DIN rails",
+   "times": 4,
+   "parts": {
+    "HWX-0002": 1,
+    "HWN-0013": 20,
+    "HWB-0032": 20
+   },
+   "shared": {
+    "HWA-0001": 1
+   },
+   "tools": "hex",
+   "notes": [
+    "Threadlocker on each button head.",
+    "Head on the back of the rail."
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "T-nuts and adapters on the extrusion",
+   "parts": {
+    "HWX-0007": 1,
+    "HWN-0014": 20,
+    "HWB-0031": 12
+   },
+   "tools": "hex",
+   "notes": [
+    "Slide all 20 nuts in from the ends first: 12 for the adapters, 8 for the brackets."
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "Extrusion on the hub with brackets",
+   "parts": {
+    "HWX-0008": 4,
+    "HWB-0032": 16
+   },
+   "tools": "hex"
+  },
+  {
+   "asm": "tower",
+   "title": "DIN rails on the adapters",
+   "parts": {
+    "HWS-0003": 12,
+    "HWB-0033": 12
+   },
+   "tools": "hex",
+   "notes": [
+    "One spacer between adapter and rail at each screw."
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "Tray stacks on the rails",
+   "parts": {
+    "PST-0007": 8,
+    "HWB-0028": 24
+   },
+   "tools": "hex",
+   "notes": [
+    "Top, middle and bottom hole of each stack. No threadlocker. Do not over-tighten in PLA."
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "End cap",
+   "parts": {
+    "HWX-0004": 1
+   }
+  },
+  {
+   "asm": "top",
+   "title": "Base on the frame",
+   "parts": {
+    "HWB-0029": 4
+   },
+   "tools": "hex",
+   "notes": [
+    "Frame nuts are installation hardware, not on this BOM."
+   ]
+  },
+  {
+   "asm": "top",
+   "title": "Bearings and coupling disc",
+   "parts": {
+    "HWM-0004": 2,
+    "HWM-0003": 1,
+    "HWM-0006": 1,
+    "HWM-0002": 1
+   },
+   "notes": [
+    "Washer, needle bearing, washer on the carrier seat."
+   ]
+  },
+  {
+   "asm": "top",
+   "title": "Tower on the base, lip ring",
+   "parts": {
+    "PST-0009": 2,
+    "HWB-0006": 6
+   },
+   "tools": "hex",
+   "notes": [
+    "Turn the hub until the coupling drops in.",
+    "Set the home offset (REQ-013)."
+   ]
+  }
+ ]
+}

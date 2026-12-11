@@ -35,6 +35,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   splice, a USB micro-B to A cable (controller to Pi), 3 more M4 inserts (floor pads), 2 more
   forks, 1 more 0.25 mm2 ferrule, cable tie, Kapton tape, magnet adhesive. For kc to decide;
   the BOM is not changed.
+- **BOM gaps closed (kc, 2026-12-11):** 6 new library parts (ECW-0004, ECJ-0012, ECJ-0013,
+  HWX-0009, HWT-0001, HWA-0002; library PR #42) and 4 quantity changes on the BOM (design notes,
+  "Wiring walk-through"). `check_steps.py`: 77 BOM lines, 0 differences. Airtable purchases show
+  lab stock of WAGO 221 assortments, 15 cm USB micro-B cables, Loctite 401, Kapton tape and cable
+  ties; the quick-connects kc bought (McMaster 4916K81) are 0.110 in, not the rocker's 0.187 in.
+  Nothing added to the pooled order: kc wants a review document first.
 - **Still open:**
   1. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
      M4 inserts under the standoffs are not in the CAD (HWN-0009 shows 8; the BOM keeps 8 until

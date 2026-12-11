@@ -1,17 +1,17 @@
 wire,from,to,cable,parts,status,notes
-W1,ECJ-0004 barrel jack + lead,ECX-0003 rocker tab 1,jack's own red lead,1 x quick-connect receptacle 0.187 in (NOT ON BOM),open,Rocker tabs are 0.187 in (4.75 mm); ECJ-0003 is 2.8 mm and fits only the limit switch
-W1,ECJ-0004 barrel jack - lead,ECP-0002 -Vin,jack's own black lead,1 x ECJ-0009 fork,ok,
-W2,ECX-0003 rocker tab 2,ECP-0002 +Vin,20 AWG red about 120 mm,1 x quick-connect receptacle 0.187 in (NOT ON BOM); 1 x ECJ-0009 fork,open,
-W3,ECP-0002 +Vin,ECJ-0006 E-stop socket lead 1,socket's own lead,1 x ECJ-0009 fork,open,Third fork on the 12 V input: BOM has 4 forks and this layout needs 6
-W3,ECJ-0006 E-stop socket lead 2,ECS-0001 thermal protector lead 1,both parts' own leads,1 x inline splice (NOT ON BOM),open,No solder: a crimp butt splice or a lever connector. The 2 unused socket leads are cut back and covered with heat-shrink
-W3,ECS-0001 thermal protector lead 2,ECM-0008 Tic VIN,protector's own 24 AWG lead (150 mm),1 x ECJ-0002 ferrule 0.25 mm2,open,Fifth 0.25 mm2 ferrule (BOM has 4 for the motor); lead length to check against the route from the motor to the Tic
-W3,ECP-0002 -Vin,ECM-0008 Tic GND,20 AWG black about 150 mm,1 x ECJ-0009 fork; 1 x ECJ-0001 ferrule 0.5 mm2,open,Fourth fork on the 12 V input. Only 1 of the 2 ECJ-0001 ferrules is used
-W4,ECP-0002 +V and -V (5 V out),ECM-0007 Qwiic pHAT 5V and GND,22 AWG red + black twisted about 250 mm,2 x ECJ-0009 fork; pHAT end NOT DEFINED,open,The unit's pHAT feed is soldered. No-solder would need a header on the pHAT and a 0.1 in housing with 2 pins
-W5,ECX-0002 limit switch COM and NO,ECM-0008 Tic GND and RC,22 AWG pair about 150 mm,2 x ECJ-0003 receptacle 2.8 mm; 1 x ECJ-0010 housing; 2 x ECJ-0011 pin,ok,NO to RC; middle position empty; COM to GND. Needs header pins on the Tic
+W1,ECJ-0004 barrel jack + lead,ECX-0003 rocker tab 1,jack's own red lead,1 x ECJ-0012 receptacle 0.187 in,ok,Unplugs at the rocker
+W1,ECJ-0004 barrel jack - lead,ECP-0002 -Vin,jack's own black lead; splice; 20 AWG black about 100 mm,1 x ECJ-0013 lever splice; 1 x ECJ-0009 fork,ok,The splice lets the shell come off without undoing the converter screws (kc)
+W2,ECX-0003 rocker tab 2,ECP-0002 +Vin,20 AWG red about 120 mm,1 x ECJ-0012 receptacle 0.187 in; 1 x ECJ-0009 fork,ok,
+W3,ECP-0002 +Vin,ECJ-0006 E-stop socket lead 1,socket's own lead,1 x ECJ-0009 fork,ok,Second fork on the +Vin screw
+W3,ECJ-0006 E-stop socket lead 2,ECS-0001 thermal protector lead 1,both parts' own leads,1 x ECJ-0013 lever splice,check,The protector lead is 24 AWG; the splice is listed for 18 AWG and up: fold the lead double. The 2 unused socket leads are cut back and covered with heat-shrink
+W3,ECS-0001 thermal protector lead 2,ECM-0008 Tic VIN,protector's own 24 AWG lead (150 mm),1 x ECJ-0002 ferrule 0.25 mm2,check,Lead length to check against the route from the motor to the controller
+W3,ECP-0002 -Vin,ECM-0008 Tic GND,20 AWG black about 150 mm,1 x ECJ-0009 fork; 1 x ECJ-0001 ferrule 0.5 mm2,ok,Second fork on the -Vin screw
+W4,ECP-0002 +V and -V (5 V out),ECM-0007 Qwiic pHAT 5V and GND screw terminals,22 AWG red + black twisted about 250 mm,2 x ECJ-0009 fork; 2 x ECJ-0001 ferrule 0.5 mm2,check,kc: ferrules if they fit the pHAT terminals; bare stranded wire otherwise
+W5,ECX-0002 limit switch COM and NO,ECM-0008 Tic GND and RC,22 AWG pair about 150 mm,2 x ECJ-0003 receptacle 2.8 mm; 1 x ECJ-0010 housing; 2 x ECJ-0011 pin,ok,NO to RC; middle position empty; COM to GND. Header pins soldered on the controller
 W6,ECA-0001 motor leads,ECM-0008 Tic A1 A2 B1 B2,motor's own lead trimmed,4 x ECJ-0002 ferrule 0.25 mm2,ok,Black A1; green A2; red B1; blue B2. Check the coil pairs with a meter first
 W7,ECJ-0007 shorting plug pin 1,ECJ-0007 shorting plug pin 2,hookup wire jumper inside the plug,,ok,Pins to match the two socket leads used in W3
 W8,ECM-0007 Qwiic pHAT,ECM-0005 AS5600 board,ECW-0001 Qwiic cable 100 mm,,ok,Ready-made
 W9,ECM-0005 AS5600 board,ECM-0001 BME280 board,ECW-0001 Qwiic cable 100 mm,,ok,Ready-made
 W10,ECM-0006 Pi Ethernet,ECJ-0005 RJ45 coupler,ECW-0003 patch cable 15 cm,,ok,Ready-made
-W11,ECM-0008 Tic USB micro-B,ECM-0006 Pi USB-A,USB micro-B to A cable 15 to 20 cm (NOT ON BOM),,open,The software reaches the Tic over USB (ticcmd). Was W4 in the first draft; lost when the BOM was rebuilt
+W11,ECM-0008 Tic USB micro-B,ECM-0006 Pi USB-A,ECW-0004 USB cable 15 cm,,check,Ready-made. Plug length at the controller against the Pi (3.5 mm apart) not checked
 W12,ECP-0004 wall adapter,ECJ-0004 barrel jack,adapter's own cable,,ok,Outside the base

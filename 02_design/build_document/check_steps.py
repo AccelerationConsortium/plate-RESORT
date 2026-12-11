@@ -22,4 +22,4 @@ for pn in sorted(set(bom) | set(used)):
         bad += 1; print("DIFF %s: BOM %d, steps %d" % (pn, bom[pn], used[pn]))
 print("BOM lines %d, differences %d" % (len(bom), bad))
 print("Used in the steps but not on the BOM:")
-for x, q in sorted(extra.items()): print("  %s x%d  %s" % (x, q, d["extra"][x]))
+for x, q in sorted(extra.items()): print("  %s x%d  %s" % (x, q, d.get("extra", {}).get(x, "")))
