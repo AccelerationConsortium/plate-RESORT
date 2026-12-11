@@ -631,3 +631,31 @@ kc's answers to the open G2 points:
   agent estimate, set low because the air reads below the motor case; the thermal protector
   (opens at 70 deg C) stays as the backstop. Confirmed or revised at the G3 review.
 - **12 V adapter:** kc supplies a 12 V 3 A adapter for the first build; ECP-0003 stays the BOM part.
+
+## 15. G2 decisions, 2026-12-10 (night)
+
+- **Colours:** the tray stack (PST-0007) prints black; the tower rail is black anodized. The
+  black rail is its own part, HWX-0007 (McMaster 4633N13), not a recolour of HWX-0001.
+- **Rail on the hub:** the rail now sits directly on the hub top, jointed to the hub centre, with
+  no bottom end cap. It floated 6 mm above the hub in the earlier CAD (tower v10); fixed in v11.
+- **Extended corner brackets:** four HWX-0008 (McMaster 4844N122, black, 2 holes per leg, 4 mm
+  legs) replace the HWX-0006 gussets. Each base leg takes two M6 x 10 button heads (HWB-0032)
+  into the hub's M6 inserts at 25 and 50 mm from the centre; each upright leg takes two HWB-0032
+  into HWN-0014 T-nuts in the rail, holes 12.5 and 37.5 mm above the hub. The bracket's own
+  hardware is not used. Tower v14.
+- **Three rail adapters:** a third PST-0008 at z 348.9 mm, midway between the two, with the same
+  4 inserts, spacers and HWB-0033 rail screws as the others. No interference with the trays.
+- **Interference, tower v14:** only the heat-set insert press fits and the screw-in-insert thread
+  overlap.
+- **T-nut model:** HWN-0014 has no model yet; the rail-side bracket screws are placed without
+  their nuts. The McMaster 5278N52 STEP could not be saved from the agent's browser; kc to
+  download it.
+- **Part Number properties:** set on HWX-0002, HWX-0004, HWX-0007, HWN-0013, HWS-0003 and
+  PST-0008; every component in the tower now has its PN.
+- **SD card:** ECX-0001, any card of 16 GB or more; nothing heavy runs on it.
+- **Quick-connect:** ECJ-0003 bought without a datasheet check; crimped on 22 AWG wire, the same
+  gauge as the Dupont leads (ECJ-0003 is rated 22-18 AWG).
+- **Rocker switch cutout:** the panel window matches the supplier's 19.2 x 13.2 mm cutout with a
+  2 mm wall at the window. The CAD model of the switch is oversized (about 35 x 17 mm face against
+  a 21 x 15 mm bezel); no supplier STEP was found. Open: a community model, or one built from the
+  datasheet.
