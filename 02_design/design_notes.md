@@ -618,7 +618,8 @@ kc's answers to the open G2 points:
   window, save the offset (REQ-013).
 - **Tic mounting:** the two M2 holes on the Tic have parts within about 2 mm (the terminal block
   at one, the header at the other), too close for a 5.5 mm heat-set insert boss. The 4.5 mm
-  printed bosses stay; the holes are tapped M2 and take M2 x 10 socket heads (HWB-0002). This
+  printed bosses stay; the holes are tapped M2 and take M2 x 6 socket heads (HWB-0001; changed
+  from M2 x 10 by kc, 2026-12-10, night). This
   departs from the heat-set insert rule for printed parts, by kc's decision (2026-12-10).
 - **Tic current limit:** set in software and adjustable at any time over USB; 0.7 A proposed,
   tuned at the first build.
@@ -662,3 +663,7 @@ kc's answers to the open G2 points:
   the drawing (4.75 mm, 0.187 in) and is unconfirmed; it affects only the wiring. The panel
   window is right. Base assembly v51: rocker rejointed to the window centre, long side vertical,
   terminals inside; only the snap clips overlap the wall (1.1 mm3).
+- **Tic screws:** M2 x 6 socket heads (HWB-0001) in place of M2 x 10 (kc). The tapped holes in the
+  floor (PST-0005 v23) are 1.7 mm x 6 mm deep: 4.4 mm of thread through the 1.6 mm board plus
+  1.6 mm spare. Both screws are now in the base assembly (v52); the only overlap is the thread in
+  the tap holes.

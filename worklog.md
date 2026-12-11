@@ -7,7 +7,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   sheet) replaces the oversized stand-in, v2, checked against the data sheet. Base assembly
   PST-A-0002 v50 (saved by kc after the Fusion MCP link hung mid-edit: reference updated, joint
   deleted) and v51 (rocker rejointed). Library ECX-0003 model = supplier; private models.csv row.
-- **Next:** ask kc: USB-C coupler/cap/cable, Tic boss depth; timeline item Group4 in the base
+- **Also:** USB-C coupler, cap and cable confirmed dropped (already out of the BOM and CAD since
+  2026-12-08). Tic screws changed to M2 x 6 (HWB-0001, kc); floor PST-0005 v23 holes 6 mm deep;
+  2 screws added to the base assembly (v52); BOM line F9 updated.
+- **Next:** timeline item Group4 in the base
   assembly reports health 5 (seen in v50, not investigated). Then the G2 package.
 - **Blocked / unsure:** none.
 - **For the next review:** DR-002 (G2).
