@@ -40,10 +40,14 @@
    "id": "W5",
    "title": "Limit switch to the motor controller",
    "parts": {
-    "ECJ-0003": 2,
-    "ECJ-0010": 1,
-    "ECJ-0011": 2
-   }
+    "ECW-0005": 2,
+    "ECJ-0003": 2
+   },
+   "notes": [
+    "Two female-female jumpers: keep one plug for the controller header, cut the other end and crimp the receptacles.",
+    "Jumper wire is thinner than the receptacle range: strip it long and fold it double before crimping.",
+    "Plug onto the controller: NO to RC, COM to GND; mark the pins, nothing keys the plugs."
+   ]
   },
   {
    "id": "W6",

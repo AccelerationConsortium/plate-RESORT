@@ -67,8 +67,8 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **Carts (2026-12-11):** all 24 pooled lines added to the supplier carts in Chrome, each tagged
   `<PN> PST B001` (build B001; the pooled list says `PST-A-0001 build B001`) where the site has a reference field: Mouser 11 lines (rocker switch moved from
   DigiKey to Mouser), DigiKey 3 (wall adapter, pHAT, thermal protector; not stocked or not sold to
-  Canada at Mouser), McMaster 8. Crimp housing and pins moved from Pololu to Mouser (Amphenol FCI Mini-PV, to spec);
-  Pololu cart emptied. DigiKey cart: 42 old lines from earlier orders moved to Save for Later, so it
+  Canada at Mouser), McMaster 8. Crimp housing and pins (ECJ-0010, ECJ-0011) dropped: W5 is two female-female jumper wires
+  (ECW-0005, lab stock) with the 2.8 mm receptacles crimped on the cut ends (kc). Pololu cart emptied. DigiKey cart: 42 old lines from earlier orders moved to Save for Later, so it
   holds only these 3. Nothing ordered; G2 not approved.
   BME280 (474-SEN-15440) is on backorder at Mouser.
 - **CAD:** base v3 has the 3 floor inserts (HWN-0009, 11 in all) jointed to the pad holes; base v4
