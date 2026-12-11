@@ -66,8 +66,8 @@ base,C1,ECJ-0003,in library,"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), 
 base,C2,ECJ-0009,in library (PR open),"Fork terminal, insulated, 22-18 AWG, #6 (M3) stud",6,Molex,19131-0042,"2026-12-11 (wiring walk-through): 6: two wires on each 12 V input screw (feed in, branch to the motor controller), 5 V out 2. To order; the unit has rings. DC-DC converter screw terminals (M3): 12 V in +/-, 5 V out +/-. Forks, kc 2026-12-10 (the unit has rings now). CHECK the tongue fits between the terminal barriers; ghost design in the base CAD (BOM only, v55)"
 base,C3,ECJ-0001,in library,"Ferrule, 0.5 mm2",3,Phoenix Contact,3201369,"2026-12-11 (wiring walk-through): 3: controller GND 1, Qwiic pHAT 5 V and GND screw terminals 2. Mouser 651-3201369; ghost design in the base CAD (BOM only, v55)"
 base,C4,ECJ-0002,in library,"Ferrule, 0.25 mm2",5,Phoenix Contact,3203024,"2026-12-11 (wiring walk-through): 5: motor 4, thermal protector lead into the controller VIN 1. Mouser 651-3203024; ghost design in the base CAD (BOM only, v55)"
-base,C5,ECJ-0010,in library (PR open),"Crimp connector housing, 0.1 in, 1 x 3",1,PCX,Pololu 1902,"ghost design in the base CAD (BOM only, v55)"
-base,C5,ECJ-0011,in library (PR open),"Crimp pin, female, 0.1 in, 22-28 AWG",2,PCX,Pololu 1930,"for ECJ-0010; Pololu showed it as backorder on 2026-12-10; ghost design in the base CAD (BOM only, v55)"
+base,C5,ECJ-0010,in library (PR open),"Crimp connector housing, 0.1 in, 1 x 3",1,Amphenol FCI,65039-034LF,"to spec: any DuPont-style housing (Pololu 1902 also fits); ghost design in the base CAD (BOM only, v55)"
+base,C5,ECJ-0011,in library (PR open),"Crimp pin, female, 0.1 in, 22-26 AWG",2,Amphenol FCI,48236-000LF,"for ECJ-0010; to spec: any DuPont-style female pin (Pololu 1930 also fits); ghost design in the base CAD (BOM only, v55)"
 base,C6,ECW new,new,"Heat-shrink, assorted",as needed,,,ghost design
 base,C7,ECW new,new,"Hookup wire, 20 / 22 / 24 AWG",as needed,,,ghost design; one PN per gauge if they are bought apart
 base,F1,,move,"M6 x 15 screw + T-nut, base to frame",4,,,"frame is out of scope: installation hardware, not a base BOM line"
