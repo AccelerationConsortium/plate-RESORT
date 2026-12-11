@@ -65,7 +65,7 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   `parts/photoreactor-fans` were merged into `main`: 138 parts, no duplicate number, no gap,
   `check.py` 0 errors. Only the tools PR (#43) stays open.
 - **Carts (2026-12-11):** all 24 pooled lines added to the supplier carts in Chrome, each tagged
-  `<PN> PST proto` where the site has a reference field: Mouser 11 lines (rocker switch moved from
+  `<PN> PST B001` (build B001; the pooled list says `PST-A-0001 build B001`) where the site has a reference field: Mouser 11 lines (rocker switch moved from
   DigiKey to Mouser), DigiKey 3 (wall adapter, pHAT, thermal protector; not stocked or not sold to
   Canada at Mouser), McMaster 8. Crimp housing and pins moved from Pololu to Mouser (Amphenol FCI Mini-PV, to spec);
   Pololu cart emptied. DigiKey cart: 42 old lines from earlier orders moved to Save for Later, so it
