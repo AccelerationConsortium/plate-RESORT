@@ -19,12 +19,19 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   supplier PN) and the base points at their new versions. BOM fasteners reconciled with the CAD
   and the 2026-12-09 standoff decision: HWB-0017 12, HWB-0007 8, HWN-0008 14, HWS-0002 3,
   HWS-0004 dropped, HWS-0005 3, HWB-0018 3, HWB-0029 4 added. Playbook PR #42 (names, descriptions).
+- **Browser names and grouping (kc, later 2026-12-11):** 12 off-the-shelf designs that showed a
+  supplier name (10-03609, 9889T207 ..., tic-t825-..., 8961K96 ..., and others) were replaced by Save As copies named by PN;
+  the old uploads are marked OBSOLETE (to OTS library/Obsolete). Custom parts keep their working
+  names (base_deck, turntable_hub, ...) so their version history is not split (kc); rename at
+  their next revision. The tray stack shows `5 trays` because it is a configuration row; the API
+  cannot rename it. Base v66, tower v23, top v21: browser is Custom parts / OTS parts
+  (Electronics, Mechanical, Fasteners, BOM only); all joints healthy. HWX-0002 Part Number set.
+  Grounding the floor conflicted with J_floor_to_shell and was undone: what fixes the base is
+  still to be checked. Playbook PR #42 updated (STEP product name via step_reduce --name,
+  Mechanical group, crash note).
 - **Still open:**
-  1. Tower descriptions (11 designs) and the tray stack's file name `5 trays` (Fusion crashed
-     before they ran); then the tower and top assemblies point at the new versions.
-  2. 21 designs show a working name in the browser (`base_deck`, `10-03609`,
-     `assembly_plate_resort_v3`, ...). The API cannot rename a root component; only a new
-     design fixes it (kc to decide).
+  1. Check the 12 OBSOLETE uploads reached OTS library/Obsolete (Fusion crashed during the move).
+  2. Custom-part working names stay until each part's next revision (kc).
   3. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
      M4 inserts under the standoffs are not in the CAD (HWN-0009 shows 8; the BOM keeps 8 until
      checked). HWB-0029 thread length against the frame is unchecked.
