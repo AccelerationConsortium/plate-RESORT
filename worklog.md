@@ -41,6 +41,13 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   lab stock of WAGO 221 assortments, 15 cm USB micro-B cables, Loctite 401, Kapton tape and cable
   ties; the quick-connects kc bought (McMaster 4916K81) are 0.110 in, not the rocker's 0.187 in.
   Nothing added to the pooled order: kc wants a review document first.
+- **CAD:** 6 ghost designs made in `OTS library` (ECW-0004, ECJ-0012, ECJ-0013, HWX-0009,
+  HWT-0001, HWA-0002; new subfolder `HWT`) and inserted in the base's `BOM only` group, with 2 more
+  ECJ-0009, 1 more ECJ-0002 and 1 more ECJ-0001; base saved as v2, all joints healthy. Not done:
+  the top assembly still references base v1, and the 3 floor inserts (HWN-0009) are not modelled.
+- **Order review:** a Claude Doc, "Plate resort: order review, December pooled order"
+  (https://claude.ai/artifact/F3deNDQQXs7mXmENMbjg1a), lists what to buy, what comes from stock and
+  two mismatches on the pooled list (HWB-0032 80 against 96, HWB-0028 80 against 24) for kc.
 - **Still open:**
   1. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
      M4 inserts under the standoffs are not in the CAD (HWN-0009 shows 8; the BOM keeps 8 until
