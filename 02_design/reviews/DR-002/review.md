@@ -63,11 +63,15 @@ Base PST-A-0002 v5. The tower PST-A-0003 and the top assembly PST-A-0001 are v1.
 | Anything new or unproven? | The base was built and brought up 2026-12-02; new since: standoff stacks, lip ring, rail adapters, BME280 position. Hub sag by FEA (REQ-002); tray droop by FEA in PETG, trays now PLA (T8 measures it) |
 | Buildable from the package alone? | Yes for the parts, wiring and order; pictures come before G3 (D1) |
 | Guide: purpose, limits, warnings, service access? | Outline: every risk with a label or instruction control is in section 3 |
-| Independent review findings dispositioned? | Below |
+| Independent review findings dispositioned? | 10 open, awaiting kc (below) |
 | Adopted design: every inventory line ends somewhere? | Yes (`inventory.csv`); the unit itself was not checked line by line |
 
 ## Independent review
-To be filled from the review-agent's report.
+A fresh subagent with no memory of the design work reviewed the package on 2026-12-12 against the
+G2 questions: 10 findings, G2-F1 to G2-F10 in `02_design/reviews/findings.csv`, each with a
+recommendation; kc's decisions are entered there. It found the BOM, steps and wiring quantities in
+agreement, and wire gauges and polarity correct. Only G2-F8 (thermal protector DC rating) affects
+the order.
 
 ## Approval (SOP-001 §7)
 Not yet given.
