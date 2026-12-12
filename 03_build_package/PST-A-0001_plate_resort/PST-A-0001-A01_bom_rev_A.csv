@@ -1,0 +1,10 @@
+ref,internal_pn,rev,description,category,qty,unit,manufacturer,manufacturer_pn,supplier,supplier_pn,link,unit_price,pack_qty,currency,price_date,notes
+A1,PST-A-0002,A,"Plate Resort base: turntable drive, electronics and power",Custom (assembly),1,EA,,,,,,,,,,"Built from its own build document, 03_build_package/PST-A-0002_base/"
+A2,PST-A-0003,A,"Plate Resort tower: 600 mm, 4 columns, 8 tray stacks",Custom (assembly),1,EA,,,,,,,,,,"Built from its own build document, 03_build_package/PST-A-0003_tower/"
+A3,PST-0009,A,Hub lip ring half,Custom (part),2,EA,,,,,,,,,,"Fusion PST-0009 v4 (go/no-go reference window); tower hold-down, two halves screwed to the deck over the hub rim after the tower is dropped on"
+B1,HWM-0004,,"Thrust bearing washer, 55 x 78 x 1 mm, steel",Off the shelf,2,EA,,,McMaster-Carr,5909K82,https://www.mcmaster.com/5909K82/,5.89,1,USD,2026-12-05,modelled as a local component
+B2,HWM-0003,,"Thrust bearing, needle roller, 55 x 78 x 3 mm",Off the shelf,1,EA,,,McMaster-Carr,5909K22,https://www.mcmaster.com/5909K22/,19.26,1,USD,2026-12-05,modelled as a local component
+B3,HWM-0006,,"Ball bearing, 6809-2Z, 45 x 58 x 7 mm, shielded, steel",Off the shelf,1,EA,,,McMaster-Carr,6656K225,https://www.mcmaster.com/6656K225/,33.47,1,USD,2026-12-09,"was HWM-0005 6807-2Z; 45 mm bore clears the gearbox M4 heads (kc chose option A, 2026-12-09); model in OTS library/HWM"
+B4,HWM-0002,,"Shaft coupling disc, slotted disc type, for 1 in OD hub, acetal",Off the shelf,1,EA,,,McMaster-Carr,59985K63,https://www.mcmaster.com/59985K63/,15.16,1,USD,2026-12-05,modelled as a local component
+H1,HWB-0029,,"Screw, M6 x 15 mm, flat head hex drive, 18-8 stainless",Off the shelf,4,EA,,,McMaster-Carr,92125A111,https://www.mcmaster.com/92125A111/,0.215,50,USD,2026-11-30,"floor to the frame at the 4 frame holes (±90, ±104). In the base CAD. Thread length below the floor still to check against the frame"
+H2,HWB-0006,,"Screw, M3 x 6 mm, flat head hex drive, 18-8 stainless",Off the shelf,6,EA,,,McMaster-Carr,92125A126,https://www.mcmaster.com/92125A126/,0.0746,100,USD,2026-11-30,hub lip ring halves into the deck inserts

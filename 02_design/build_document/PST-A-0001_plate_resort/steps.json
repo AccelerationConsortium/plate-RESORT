@@ -1,0 +1,66 @@
+{
+ "assembly": "PST-A-0001",
+ "rev": "A",
+ "title": "Plate Resort: base and tower, fitted on the frame",
+ "status": "Draft for G2 approval",
+ "note": "Text only: the step renders from the CAD are added before G3. Quantities are per unit. Callouts are the ref column of bom.csv.",
+ "before": {
+  "tools": [
+   "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1"
+  ],
+  "consumables": [],
+  "safety": []
+ },
+ "wires": [],
+ "steps": [
+  {
+   "asm": "top",
+   "title": "Base and tower",
+   "parts": {
+    "PST-A-0002": 1,
+    "PST-A-0003": 1
+   },
+   "tools": "",
+   "notes": [
+    "Built from their own instructions, PST-A-0002 and PST-A-0003."
+   ]
+  },
+  {
+   "asm": "top",
+   "title": "Base on the frame",
+   "parts": {
+    "HWB-0029": 4
+   },
+   "tools": "hex",
+   "notes": [
+    "Frame nuts are installation hardware, not on this BOM."
+   ]
+  },
+  {
+   "asm": "top",
+   "title": "Bearings and coupling disc",
+   "parts": {
+    "HWM-0004": 2,
+    "HWM-0003": 1,
+    "HWM-0006": 1,
+    "HWM-0002": 1
+   },
+   "notes": [
+    "Washer, needle bearing, washer on the carrier seat."
+   ]
+  },
+  {
+   "asm": "top",
+   "title": "Tower on the base, lip ring",
+   "parts": {
+    "PST-0009": 2,
+    "HWB-0006": 6
+   },
+   "tools": "hex",
+   "notes": [
+    "Turn the hub until the coupling drops in.",
+    "Set the home offset (REQ-013)."
+   ]
+  }
+ ]
+}

@@ -1,11 +1,14 @@
-"""Build the controlled document PST-A-0001 rev <X> and its appendices into 03_build_package/.
+"""Build one controlled build document per assembly, with its appendices, into 03_build_package/.
 
-    python build_document.py            -> PDFs, CSVs and the make-files zip in ../../03_build_package/
-    python build_document.py --no-pdf   -> HTML previews only (beside this file; not records)
+    python build_document.py            -> PDFs, CSVs and the make-files zip in ../../03_build_package/<folder>/
+    python build_document.py --no-pdf   -> HTML previews only (in each source folder; not records)
 
-Sources, all here: steps.json (steps, wires, before you start), bom.csv (the BOM with callouts),
-wiring.csv (wire ends and terminals), inspection_checks.csv (A03), make_files/ (CAD exports and
-their README). The script stops if the steps do not use every BOM line at its quantity.
+One source folder per in-house assembly, named <PN>_<short-name> (SOP-004 section 9): steps.json
+(steps, wires, before you start), bom.csv (the assembly's direct parts, with callouts; a
+sub-assembly is one line), wiring.csv if it has wires, inspection_checks.csv (A03), make_files/
+(CAD exports and their README). The script stops if the steps do not use every BOM line at its
+quantity. It also writes the top assembly's purchasing BOM (A01 flat): every part of one unit,
+multiplied through the sub-assemblies.
 Text only for now: the step renders from the CAD are added before G3.
 """
 import csv
@@ -18,14 +21,22 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).parent
-OUT = HERE.parent.parent / "03_build_package"
-data = json.loads((HERE / "steps.json").read_text(encoding="utf-8"))
-bom = list(csv.DictReader(open(HERE / "bom.csv", encoding="utf-8")))
-by_pn = {r["internal_pn"]: r for r in bom}
-wiring = list(csv.DictReader(open(HERE / "wiring.csv", encoding="utf-8")))
-checks = list(csv.DictReader(open(HERE / "inspection_checks.csv", encoding="utf-8")))
-PN, REV, TITLE = data["assembly"], data["rev"], data["title"]
+ROOT = Path(__file__).parent
+PACKAGE = ROOT.parent.parent / "03_build_package"
+FOLDERS = sorted(p for p in ROOT.iterdir() if p.is_dir() and (p / "bom.csv").exists())
+TOP = "PST-A-0001"
+
+
+def load(folder):
+    """Point the module at one assembly's sources (the generator below reads these globals)."""
+    global HERE, OUT, data, bom, by_pn, wiring, checks, PN, REV, TITLE
+    HERE, OUT = folder, PACKAGE / folder.name
+    data = json.loads((HERE / "steps.json").read_text(encoding="utf-8"))
+    bom = list(csv.DictReader(open(HERE / "bom.csv", encoding="utf-8")))
+    by_pn = {r["internal_pn"]: r for r in bom}
+    wiring = list(csv.DictReader(open(HERE / "wiring.csv", encoding="utf-8"))) if (HERE / "wiring.csv").exists() else []
+    checks = list(csv.DictReader(open(HERE / "inspection_checks.csv", encoding="utf-8")))
+    PN, REV, TITLE = data["assembly"], data["rev"], data["title"]
 COLOUR = {"A": "#e07b00", "B": "#1f77b4", "C": "#2a9d8f", "H": "#8e44ad"}
 CLASS = {"A": "Custom parts", "B": "Bought parts", "C": "Wire-making parts and consumables", "H": "Hardware"}
 e = lambda x: html.escape(str(x))
@@ -89,10 +100,13 @@ def instructions():
     b.append("<h2>Parts</h2>")
     for c in "ABCH":
         rows = [r for r in bom if r["ref"][0] == c]
+        if not rows:
+            continue
         b.append(f"<h3>{CLASS[c]}</h3><table><tr><th>Ref</th><th>PN</th><th>Description</th><th>Qty</th></tr>" + "".join(
             f"<tr><td>{badge(r['internal_pn'])}</td><td>{e(r['internal_pn'])}</td><td>{e(r['description'])}</td><td>{e(r['qty'])}</td></tr>"
             for r in rows) + "</table>")
-    b.append("<h2>Wires</h2><p>Build these first. Each W is then fitted in the step that names it.</p>")
+    if data["wires"] or wiring:
+        b.append("<h2>Wires</h2><p>Build these first. Each W is then fitted in the step that names it.</p>")
     for w in data["wires"]:
         ends = [x for x in wiring if x["wire"] == w["id"]]
         parts = " + ".join(f"{badge(p)} &times;{q}" for p, q in w.get("parts", {}).items())
@@ -101,14 +115,11 @@ def instructions():
                      f"<tr><td>{e(x['from'])}</td><td>{e(x['to'])}</td><td>{e(x['cable'])}</td><td>{e(x['parts'])}</td><td>{e(x['notes'])}</td></tr>"
                      for x in ends) + "</table>" + "".join(f"<div class='note'>{e(n)}</div>" for n in w.get("notes", [])) + "</div>")
     ready = [x for x in wiring if x["wire"] not in {w["id"] for w in data["wires"]}]
-    b.append("<h3>Ready-made cables</h3><table><tr><th>Wire</th><th>From</th><th>To</th><th>Cable</th></tr>" + "".join(
+    if ready:
+        b.append("<h3>Ready-made cables</h3><table><tr><th>Wire</th><th>From</th><th>To</th><th>Cable</th></tr>" + "".join(
         f"<tr><td>{e(x['wire'])}</td><td>{e(x['from'])}</td><td>{e(x['to'])}</td><td>{e(x['cable'])}</td></tr>" for x in ready) + "</table>")
     b.append("<h2>Steps</h2>")
-    asm_names = {"base": "Base PST-A-0002", "tower": "Tower PST-A-0003", "top": "Final assembly PST-A-0001"}
-    last = None
     for i, s in enumerate(data["steps"], 1):
-        if s.get("asm") != last:
-            last = s.get("asm"); b.append(f"<h3>{e(asm_names.get(last, last))}</h3>")
         times = s.get("times", 1)
         parts = " + ".join(f"{badge(p)} &times;{q}" for p, q in s.get("parts", {}).items())
         shared = " + ".join(f"{badge(p)}" for p in s.get("shared", {}))
@@ -169,11 +180,47 @@ def pdf(html_path, pdf_name):
     return out.name
 
 
+def flat_bom():
+    """Purchasing BOM of the top assembly: every part of one unit, quantities multiplied through."""
+    boms = {}
+    for f in FOLDERS:
+        rows = list(csv.DictReader(open(f / "bom.csv", encoding="utf-8")))
+        boms[json.loads((f / "steps.json").read_text(encoding="utf-8"))["assembly"]] = rows
+    total, used, line = Counter(), {}, {}
+    def walk(asm, mult):
+        for r in boms[asm]:
+            q = int(r["qty"]) * mult
+            if r["internal_pn"] in boms:
+                walk(r["internal_pn"], q)
+                continue
+            total[r["internal_pn"]] += q
+            used.setdefault(r["internal_pn"], []).append(f"{asm} x{q}")
+            line.setdefault(r["internal_pn"], r)
+    walk(TOP, 1)
+    cols = ["internal_pn", "rev", "description", "category", "class", "qty", "unit", "used_in", "manufacturer", "manufacturer_pn",
+            "supplier", "supplier_pn", "link", "unit_price", "pack_qty", "currency", "price_date", "notes"]
+    out = [dict(line[p], qty=total[p], used_in="; ".join(used[p])) for p in sorted(total, key=lambda p: (not p.startswith("PST"), p))]
+    name = f"{TOP}-A01_bom_flat_rev_{json.loads((ROOT / (TOP + '_plate_resort') / 'steps.json').read_text(encoding='utf-8'))['rev']}.csv"
+    with open(PACKAGE / f"{TOP}_plate_resort" / name, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore", lineterminator="\n")
+        w.writeheader(); w.writerows(out)
+    print(name, f"({len(out)} lines, {sum(total.values())} items)")
+
+
 def main():
-    bad = check()
+    bad = [f"{f.name}: {x}" for f in FOLDERS if not load(f) for x in check()]
     if bad:
         sys.exit("Steps and BOM differ:\n  " + "\n  ".join(bad))
-    OUT.mkdir(exist_ok=True)
+    for f in FOLDERS:
+        load(f)
+        print(f"== {f.name}")
+        build_one()
+    if "--no-pdf" not in sys.argv:
+        flat_bom()
+
+
+def build_one():
+    OUT.mkdir(parents=True, exist_ok=True)
     for name, app, doc in (("assembly_instructions", "", instructions()), ("test", "A03", a03())):
         h = HERE / fname(app, name, "html")
         h.write_text(doc, encoding="utf-8")

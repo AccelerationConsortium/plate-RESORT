@@ -1,16 +1,6 @@
 pn,check_id,characteristic,method,criterion,sample,notes
-PST-A-0002,P1,Heat-set inserts,Visual and a screw run in by hand,Flush or up to 0.3 mm below the face; square; the screw starts by hand,every insert,Steps 1 to 5
-PST-A-0002,P2,Encoder magnet,Visual; AS5600 magnet-detect in bringup.py,Centred on the shaft end; no adhesive in the bearing; magnet detected and in range,every unit,Step 6 and test T-encoder
-PST-A-0002,P3,Thermal protector,Visual; meter across its leads,Flat on the motor case under tape and tie; closed (continuity) at room temperature,every unit,Step 8 (REQ-014)
-PST-A-0002,P4,Motor coil pairs,Meter between the motor leads,Black-green and red-blue are the pairs (a few ohms); open between pairs,every unit,Wire W6
-PST-A-0002,P5,12 V polarity,Meter at the converter and controller inputs before switching on,+12 V on +Vin and VIN; no short between 12 V and ground,every unit,Step 18
-PST-A-0002,P6,5 V supply,Meter at the pHAT terminals,5.05 to 5.15 V (trim the converter to 5.1 V),every unit,Step 18 (RISK-005)
-PST-A-0002,P7,Wiring before closing,Visual; tug each wire,Every crimp and ferrule holds; no bare copper outside a terminal; limit switch plugs on GND and RC as marked and secured; no wire under the deck path or near the coupling,every unit,Step 18 (RISK-005)
-PST-A-0002,P8,Controller settings,Tic settings file compared in bringup.py (settings),Current limit at or below the motor rating and as in the saved settings file,every unit,RISK-010
 PST-A-0001,F1,Tower seating,Lift the tower by hand,Tower does not lift off: lip ring halves fitted with all 6 screws,every unit,Step 31 (RISK-007)
 PST-A-0001,F2,Home offset,Home; look through the reference window,Home mark centred in the window; offset saved,every unit,Step 31 (REQ-013)
-PST-A-0001,F3,Panel,Visual,Rocker switch; barrel jack; RJ45; E-stop socket with the shorting plug or an E-stop fitted,every unit,
-PST-A-0001,F4,Labels,Visual,Serial number on the base; pinch warning near the tower,every unit,RISK-004 (wording in the operating guide)
 PST-A-0001,T1,REQ-001 repeat position,bringup.py index and load tests; robot or dial indicator at the bottom and top tray,Within 1 mm at every column over 20 moves under load,first unit,Test procedure to be written from bringup.py before G3
 PST-A-0001,T2,REQ-002 hub sag,Analysis (02_design/analysis/base_225_fea),0.5 mm or less at 25 kg,design,Done: about 0.46 mm at 25 kg
 PST-A-0001,T3,REQ-003 creep,Hub height before and after one week under the design load,0.2 mm or less,first unit,Runs into G3; the week can start once the unit is built

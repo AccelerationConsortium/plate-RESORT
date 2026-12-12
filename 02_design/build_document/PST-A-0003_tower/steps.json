@@ -1,0 +1,110 @@
+{
+ "assembly": "PST-A-0003",
+ "rev": "A",
+ "title": "Plate Resort tower: 600 mm, 4 columns, 8 tray stacks",
+ "status": "Draft for G2 approval",
+ "note": "Text only: the step renders from the CAD are added before G3. Quantities are per unit. Callouts are the ref column of bom.csv.",
+ "before": {
+  "tools": [
+   "Heat-set insert iron with M2.5, M3, M4 and M6 tips (about 245 C for PETG)",
+   "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1"
+  ],
+  "consumables": [],
+  "safety": [
+   "The insert iron and the soldering iron are hot: let parts cool before handling."
+  ]
+ },
+ "wires": [],
+ "steps": [
+  {
+   "asm": "tower",
+   "title": "Inserts: hub",
+   "parts": {
+    "PST-0001": 1,
+    "HWN-0011": 8
+   },
+   "tools": "insert iron"
+  },
+  {
+   "asm": "tower",
+   "title": "Inserts: rail adapters",
+   "times": 3,
+   "parts": {
+    "PST-0008": 1,
+    "HWN-0011": 4
+   },
+   "tools": "insert iron"
+  },
+  {
+   "asm": "tower",
+   "title": "Coupling nuts on the DIN rails",
+   "times": 4,
+   "parts": {
+    "HWX-0002": 1,
+    "HWN-0013": 20,
+    "HWB-0032": 20
+   },
+   "shared": {
+    "HWA-0001": 1
+   },
+   "tools": "hex",
+   "notes": [
+    "Threadlocker on each button head.",
+    "Head on the back of the rail."
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "T-nuts and adapters on the extrusion",
+   "parts": {
+    "HWX-0007": 1,
+    "HWN-0015": 20,
+    "HWB-0031": 12
+   },
+   "tools": "hex",
+   "notes": [
+    "Slide all 20 nuts in from the ends first: 12 for the adapters, 8 for the brackets."
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "Extrusion on the hub with brackets",
+   "parts": {
+    "HWX-0008": 4,
+    "HWB-0032": 16
+   },
+   "tools": "hex"
+  },
+  {
+   "asm": "tower",
+   "title": "DIN rails on the adapters",
+   "parts": {
+    "HWS-0003": 12,
+    "HWB-0033": 12
+   },
+   "tools": "hex",
+   "notes": [
+    "One spacer between adapter and rail at each screw."
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "Tray stacks on the rails",
+   "parts": {
+    "PST-0007": 8,
+    "HWB-0028": 24
+   },
+   "tools": "hex",
+   "notes": [
+    "Top, middle and bottom hole of each stack. No threadlocker. Do not over-tighten in PLA."
+   ]
+  },
+  {
+   "asm": "tower",
+   "title": "End cap",
+   "parts": {
+    "HWX-0004": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+Title,Build traveller (one per unit)
+Document no.,PST-A-0001-A04
+Rev,A
+Assembly no.,PST-A-0001
+Assembly name,"Plate Resort: base and tower, fitted on the frame"
+Serial number,
+Build,
+Git commit built from,
+CAD version built from,
+Builder,
+Date started,
+
+item,description,result (pass/fail/na),initials,date,comment,NC
+S1,Step 1: Base and tower,,,,,
+S2,Step 2: Base on the frame,,,,,
+S3,Step 3: Bearings and coupling disc,,,,,
+S4,"Step 4: Tower on the base, lip ring",,,,,
+F1,Tower seating: Tower does not lift off: lip ring halves fitted with all 6 screws,,,,,
+F2,Home offset: Home mark centred in the window; offset saved,,,,,
+T1,REQ-001 repeat position: Within 1 mm at every column over 20 moves under load,,,,,
+T2,REQ-002 hub sag: 0.5 mm or less at 25 kg,,,,,
+T3,REQ-003 creep: 0.2 mm or less,,,,,
+T4,REQ-004 homing: Every column within 1 mm 5 of 5,,,,,
+T5,REQ-005 bolt-down: 4 screws seat; the base does not rock,,,,,
+T6,REQ-006 temperature: Below 55 C; no throttle,,,,,
+T7,REQ-007 tower seated: Stays seated at 20 N,,,,,
+T8,REQ-008 tray droop: Front edge 1 mm or less below unloaded,,,,,
+T9,REQ-009 slot pitch: Every slot within 1 mm of nominal,,,,,
+T10,REQ-010 wired network: Pi reachable,,,,,
+T11,REQ-012 E-stop: Stops within 0.5 s; controller stays on and keeps its position,,,,,
+T12,REQ-013 reference window: Window passes each column only within 1 mm,,,,,
+T13,REQ-014 stall and supply: No smoke; no printed part softened; LPS and protector marks present,,,,,
+
+Notes and photos,
+"Unit accepted for test (initials, date)",
