@@ -59,9 +59,14 @@ def check():
     return bad
 
 
-def badge(pn):
+SHORT = {r["pn"]: r["short"] for r in csv.DictReader(open(Path(__file__).parent / "short_names.csv", encoding="utf-8"))}
+
+
+def badge(pn, named=True):
+    """Ref badge, followed by the part's short name so a step reads without the parts list."""
     ref = by_pn[pn]["ref"]
-    return f'<span class="bdg" style="background:{COLOUR[ref[0]]}">{ref}</span>'
+    b = f'<span class="bdg" style="background:{COLOUR[ref[0]]}">{ref}</span>'
+    return f"{b} {e(SHORT[pn])}" if named and pn in SHORT else b
 
 
 def fname(app, name, ext):
@@ -88,11 +93,10 @@ def thumb(pn):
     if not m:
         return "<span class='note'>no picture</span>"
     if m["kind"] == "assembly":
-        return f"<img src='{e(m['file'])}' style='max-width:38mm;max-height:24mm'><div class='sc'>sub-assembly</div>"
+        return f"<img src='{e(m['file'])}' style='max-width:38mm;max-height:24mm'>"
     k = next((k for k in SCALES if m["w_mm"] / k <= 40 and m["h_mm"] / k <= 24), SCALES[-1])
-    tag = f"1:{k}" + (", sketch" if m["kind"] == "schematic" else "")
     return (f"<img src='{e(m['file'])}' style='width:{m['w_mm'] / k:.1f}mm;height:{m['h_mm'] / k:.1f}mm'>"
-            f"<div class='sc'>{tag}</div>")
+            )
 
 
 def figure(v):
@@ -181,13 +185,13 @@ def instructions():
         if not rows:
             continue
         b.append(f"<h3>{CLASS[c]}</h3><table><tr><th>Ref</th><th>Picture</th><th>PN</th><th>Description</th><th>Qty</th></tr>" + "".join(
-            f"<tr><td>{badge(r['internal_pn'])}</td><td class='th'>{thumb(r['internal_pn'])}</td><td>{e(r['internal_pn'])}</td>"
+            f"<tr><td>{badge(r['internal_pn'], False)}</td><td class='th'>{thumb(r['internal_pn'])}</td><td>{e(r['internal_pn'])}</td>"
             f"<td>{e(r['description'])}</td><td>{e(r['qty'])}</td></tr>" for r in rows) + "</table>")
     if data["wires"] or wiring:
         b.append("<h2>Wires</h2><p>Build these first. Each W is then fitted in the step that names it.</p>")
     for w in data["wires"]:
         ends = [x for x in wiring if x["wire"] == w["id"]]
-        parts = " + ".join(f"{badge(p)} &times;{q}" for p, q in w.get("parts", {}).items())
+        parts = ", ".join(f"{q} &times; {badge(p)}" for p, q in w.get("parts", {}).items())
         b.append(f"<div class='step'><span class='n'>{e(w['id'])}</span><b>{e(w['title'])}</b><br>Parts: {parts or 'none'}" + wire_svg(ends) +
                  "<table><tr><th>From</th><th>To</th><th>Cable</th><th>Terminals</th><th>Note</th></tr>" + "".join(
                      f"<tr><td>{e(x['from'])}</td><td>{e(x['to'])}</td><td>{e(x['cable'])}</td><td>{e(x['parts'])}</td><td>{e(x['notes'])}</td></tr>"
@@ -199,8 +203,8 @@ def instructions():
     b.append("<h2>Steps</h2>")
     for i, s in enumerate(data["steps"], 1):
         times = s.get("times", 1)
-        parts = " + ".join(f"{badge(p)} &times;{q}" for p, q in s.get("parts", {}).items())
-        shared = " + ".join(f"{badge(p)}" for p in s.get("shared", {}))
+        parts = ", ".join(f"{q} &times; {badge(p)}" for p, q in s.get("parts", {}).items())
+        shared = ", ".join(f"{badge(p)}" for p in s.get("shared", {}))
         b.append(f"<div class='step'><span class='n'>{i}</span><b>{e(s['title'])}</b>"
                  + (f" <b>&times;{times}</b>" if times > 1 else "")
                  + f"<br>Parts{' (for one)' if times > 1 else ''}: {parts or 'none'}"

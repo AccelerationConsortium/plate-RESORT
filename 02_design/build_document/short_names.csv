@@ -1,0 +1,79 @@
+pn,short
+PST-A-0002,base
+PST-A-0003,tower
+PST-0001,turntable hub
+PST-0002,turntable carrier
+PST-0003,base deck
+PST-0004,base shell
+PST-0005,base floor
+PST-0006,encoder mount
+PST-0007,tray stack
+PST-0008,rail adapter
+PST-0009,lip ring half
+PST-0010,limit switch mount
+HWM-0001,coupling hub
+HWM-0002,coupling disc
+HWM-0003,needle thrust bearing
+HWM-0004,thrust washer
+HWM-0006,6809 ball bearing
+HWB-0001,M2x6 SHCS
+HWB-0002,M2x10 SHCS
+HWB-0003,M2.5x6 pan head
+HWB-0037,M2.5x8 pan head
+HWB-0006,M3x6 FH
+HWB-0007,M3x10 FH
+HWB-0009,M3x20 FH
+HWB-0011,M3x6 button head
+HWB-0017,M4x10 FH
+HWB-0018,M4x15 FH
+HWB-0028,M6x10 FH
+HWB-0029,M6x15 FH
+HWB-0031,M6x25 FH
+HWB-0032,M6x10 button head
+HWB-0033,M6x15 button head
+HWN-0001,M2 nut
+HWN-0007,M2.5 insert
+HWN-0008,M3 insert
+HWN-0009,M4 insert
+HWN-0011,M6 insert
+HWN-0013,M6 coupling nut
+HWN-0015,M6 T-nut
+HWS-0002,M4x40 M-F standoff
+HWS-0005,M4x35 M-F standoff
+HWS-0003,M6 nylon spacer 6 mm
+HWX-0002,DIN rail 600 mm
+HWX-0004,rail end cap
+HWX-0005,diametric magnet
+HWX-0007,25 mm T-slot rail
+HWX-0008,corner bracket
+HWX-0009,cable tie
+HWA-0001,Loctite 243
+HWA-0002,Loctite 401
+HWT-0001,Kapton tape
+ECA-0001,stepper motor
+ECM-0001,BME280 board
+ECM-0005,AS5600 board
+ECM-0006,Raspberry Pi 5
+ECM-0007,Qwiic pHAT
+ECM-0008,Tic motor controller
+ECP-0002,5 V converter
+ECP-0004,12 V wall adapter
+ECF-0001,Pi active cooler
+ECS-0001,thermal protector
+ECX-0001,microSD card
+ECX-0002,limit switch
+ECX-0003,rocker switch
+ECJ-0001,0.5 mm2 ferrule
+ECJ-0002,0.25 mm2 ferrule
+ECJ-0003,2.8 mm receptacle
+ECJ-0004,barrel jack
+ECJ-0005,RJ45 coupler
+ECJ-0006,E-stop socket
+ECJ-0007,M12 shorting plug
+ECJ-0009,M3 fork terminal
+ECJ-0013,WAGO lever splice
+ECJ-0017,4.8 mm receptacle
+ECW-0001,Qwiic cable 100 mm
+ECW-0003,Cat6 cable 15 cm
+ECW-0004,USB micro-B cable 15 cm
+ECW-0005,F-F jumper wire
