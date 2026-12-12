@@ -3,7 +3,7 @@
  "rev": "A",
  "title": "Plate Resort: base and tower, fitted on the frame",
  "status": "Draft for G2 approval",
- "note": "Pictures are from the CAD; a callout bubble names the BOM line (ref) of a part fitted in that step. Quantities are per unit.",
+ "note": "Pictures are from the CAD. A callout bubble names the BOM line (ref) of a part fitted in that step; where a part is used several times, its leader goes to one and a dot marks each. Exploded views show parts pulled apart only to make the fit clear. Quantities are per unit.",
  "before": {
   "tools": [
    "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1"
@@ -27,23 +27,29 @@
    "notes": [
     "Built from their own instructions, PST-A-0002 and PST-A-0003."
    ],
-   "img": "pictures/step01.png",
-   "w": 323,
-   "h": 642,
-   "callouts": {
-    "PST-A-0002": [
-     [
-      156.0,
-      525.6
-     ]
-    ],
-    "PST-A-0003": [
-     [
-      230.4,
-      326.4
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step01a.png",
+     "w": 323,
+     "h": 642,
+     "size": "main",
+     "caption": "",
+     "callouts": {
+      "PST-A-0002": [
+       [
+        156.0,
+        525.6
+       ]
+      ],
+      "PST-A-0003": [
+       [
+        230.4,
+        326.4
+       ]
+      ]
+     }
+    }
+   ]
   },
   {
    "asm": "top",
@@ -55,29 +61,35 @@
    "notes": [
     "Frame nuts are installation hardware, not on this BOM."
    ],
-   "img": "pictures/step02.png",
-   "w": 873,
-   "h": 602,
-   "callouts": {
-    "HWB-0029": [
-     [
-      790.2,
-      389.8
-     ],
-     [
-      461.4,
-      551.4
-     ],
-     [
-      81.4,
-      364.2
-     ],
-     [
-      410.2,
-      202.6
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step02a.png",
+     "w": 817,
+     "h": 609,
+     "size": "main",
+     "caption": "",
+     "callouts": {
+      "HWB-0029": [
+       [
+        737.4,
+        415.8
+       ],
+       [
+        431.8,
+        567.0
+       ],
+       [
+        78.2,
+        392.6
+       ],
+       [
+        383.8,
+        242.2
+       ]
+      ]
+     }
+    }
+   ]
   },
   {
    "asm": "top",
@@ -91,39 +103,53 @@
    "notes": [
     "Washer, needle bearing, washer on the carrier seat."
    ],
-   "img": "pictures/step03.png",
-   "w": 415,
-   "h": 681,
-   "callouts": {
-    "HWM-0006": [
-     [
-      290.8,
-      465.2
-     ]
-    ],
-    "HWM-0004": [
-     [
-      319.6,
-      355.6
-     ],
-     [
-      319.6,
-      199.6
-     ]
-    ],
-    "HWM-0003": [
-     [
-      319.6,
-      277.2
-     ]
-    ],
-    "HWM-0002": [
-     [
-      243.6,
-      66.0
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step03a.png",
+     "w": 415,
+     "h": 681,
+     "size": "main",
+     "caption": "Exploded, in fitting order from the bottom",
+     "callouts": {
+      "HWM-0006": [
+       [
+        290.8,
+        465.2
+       ]
+      ],
+      "HWM-0004": [
+       [
+        319.6,
+        355.6
+       ],
+       [
+        319.6,
+        199.6
+       ]
+      ],
+      "HWM-0003": [
+       [
+        319.6,
+        277.2
+       ]
+      ],
+      "HWM-0002": [
+       [
+        243.6,
+        66.0
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step03b.png",
+     "w": 755,
+     "h": 569,
+     "size": "small",
+     "caption": "Fitted",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "top",
@@ -137,53 +163,67 @@
     "Turn the hub until the coupling drops in.",
     "Set the home offset (REQ-013)."
    ],
-   "img": "pictures/step04.png",
-   "w": 323,
-   "h": 642,
-   "callouts": {
-    "PST-A-0003": [
-     [
-      160.8,
-      472.8
-     ]
-    ],
-    "PST-0009": [
-     [
-      186.4,
-      464.0
-     ],
-     [
-      135.2,
-      488.8
-     ]
-    ],
-    "HWB-0006": [
-     [
-      144.0,
-      460.0
-     ],
-     [
-      224.8,
-      499.2
-     ],
-     [
-      207.2,
-      468.0
-     ],
-     [
-      177.6,
-      522.4
-     ],
-     [
-      96.8,
-      482.4
-     ],
-     [
-      114.4,
-      514.4
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step04a.png",
+     "w": 977,
+     "h": 773,
+     "size": "main",
+     "caption": "Tower lifted, lip ring halves pulled apart",
+     "callouts": {
+      "PST-A-0003": [
+       [
+        487.8,
+        221.6
+       ]
+      ],
+      "PST-0009": [
+       [
+        650.2,
+        364.8
+       ],
+       [
+        325.4,
+        524.8
+       ]
+      ],
+      "HWB-0006": [
+       [
+        506.2,
+        280.8
+       ],
+       [
+        781.4,
+        416.0
+       ],
+       [
+        723.0,
+        309.6
+       ],
+       [
+        469.4,
+        569.6
+       ],
+       [
+        194.2,
+        434.4
+       ],
+       [
+        252.6,
+        540.8
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step04b.png",
+     "w": 323,
+     "h": 642,
+     "size": "small",
+     "caption": "Fitted",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "top",
@@ -194,17 +234,31 @@
     "Home the tower, then mark the lip ring window that column 1 faces (paint pen dot beside the window). The other window stays unmarked.",
     "Pinch warning on the base below the tower: \"Pinch point: keep hands clear while the tower turns\"."
    ],
-   "img": "pictures/step05.png",
-   "w": 323,
-   "h": 642,
-   "callouts": {
-    "PST-0009": [
-     [
-      186.4,
-      464.0
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step05a.png",
+     "w": 1139,
+     "h": 773,
+     "size": "main",
+     "caption": "Close-up at the lip ring",
+     "callouts": {
+      "PST-0009": [
+       [
+        695.2,
+        236.8
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step05b.png",
+     "w": 323,
+     "h": 642,
+     "size": "small",
+     "caption": "",
+     "callouts": {}
+    }
+   ]
   }
  ],
  "cover": "pictures/cover.png"

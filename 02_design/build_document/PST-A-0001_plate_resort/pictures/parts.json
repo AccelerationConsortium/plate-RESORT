@@ -1,0 +1,52 @@
+{
+ "PST-A-0002": {
+  "file": "pictures/parts/PST-A-0002.png",
+  "kind": "assembly"
+ },
+ "PST-A-0003": {
+  "file": "pictures/parts/PST-A-0003.png",
+  "kind": "assembly"
+ },
+ "PST-0009": {
+  "file": "pictures/parts/PST-0009.png",
+  "w_mm": 157.7,
+  "h_mm": 111.2,
+  "kind": "cad"
+ },
+ "HWM-0004": {
+  "file": "pictures/parts/HWM-0004.png",
+  "w_mm": 79.9,
+  "h_mm": 41.1,
+  "kind": "cad"
+ },
+ "HWM-0003": {
+  "file": "pictures/parts/HWM-0003.png",
+  "w_mm": 79.9,
+  "h_mm": 42.4,
+  "kind": "cad"
+ },
+ "HWM-0006": {
+  "file": "pictures/parts/HWM-0006.png",
+  "w_mm": 59.2,
+  "h_mm": 35.6,
+  "kind": "cad"
+ },
+ "HWM-0002": {
+  "file": "pictures/parts/HWM-0002.png",
+  "w_mm": 26.0,
+  "h_mm": 19.8,
+  "kind": "cad"
+ },
+ "HWB-0029": {
+  "file": "pictures/parts/HWB-0029.png",
+  "w_mm": 12.5,
+  "h_mm": 17.6,
+  "kind": "cad"
+ },
+ "HWB-0006": {
+  "file": "pictures/parts/HWB-0006.png",
+  "w_mm": 6.2,
+  "h_mm": 7.5,
+  "kind": "cad"
+ }
+}

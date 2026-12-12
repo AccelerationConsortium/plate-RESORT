@@ -24,3 +24,16 @@ for the picture only. `hidej.py` hides every joint and joint origin before a sav
 
 Ghost parts have no geometry, so their callouts point at the part they belong to (for example
 the thermal protector at the motor case).
+
+## Version 2 (2026-12-12): several views per step
+
+- `capture2.py`: `views(name, ids)` captures each view in `spec2_<name>.json`: shown parts, callout parts,
+  view direction and up vector (top-down views use up = +y), optional close-up `target` and `extent` (mm
+  of model across the picture height), and `moves` (mm, per part) for exploded views. Moves are undone after
+  each view; close the design without saving anyway. `thumbs()` also records each part picture's scale.
+- `spec2_*.py` write the view lists; `spec2_topinbase.json` is the bearing stack, captured in the base.
+- `schematics.py`: to-scale sketches (approximate sizes) for parts with no CAD model.
+- `post2.py`: crops the views into `pictures/stepNNx.png`, writes `views` into steps.json and the part
+  pictures with their size in mm into `pictures/parts.json`.
+- `build_document.py` shows part pictures at a stated scale (1:1, 1:2, 1:4 ...), one leader per part with a
+  dot on each instance, small views beside the main one, and a diagram for each built wire.

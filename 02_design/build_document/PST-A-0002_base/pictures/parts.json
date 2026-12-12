@@ -1,0 +1,320 @@
+{
+ "PST-0002": {
+  "file": "pictures/parts/PST-0002.png",
+  "w_mm": 92.2,
+  "h_mm": 68.6,
+  "kind": "cad"
+ },
+ "PST-0004": {
+  "file": "pictures/parts/PST-0004.png",
+  "w_mm": 232.7,
+  "h_mm": 187.8,
+  "kind": "cad"
+ },
+ "PST-0003": {
+  "file": "pictures/parts/PST-0003.png",
+  "w_mm": 232.3,
+  "h_mm": 122.1,
+  "kind": "cad"
+ },
+ "PST-0005": {
+  "file": "pictures/parts/PST-0005.png",
+  "w_mm": 321.0,
+  "h_mm": 166.2,
+  "kind": "cad"
+ },
+ "PST-0006": {
+  "file": "pictures/parts/PST-0006.png",
+  "w_mm": 60.2,
+  "h_mm": 34.5,
+  "kind": "cad"
+ },
+ "PST-0010": {
+  "file": "pictures/parts/PST-0010.png",
+  "w_mm": 43.9,
+  "h_mm": 36.5,
+  "kind": "cad"
+ },
+ "ECJ-0007": {
+  "file": "pictures/parts/ECJ-0007.svg",
+  "w_mm": 51.0,
+  "h_mm": 21.0,
+  "kind": "schematic"
+ },
+ "ECA-0001": {
+  "file": "pictures/parts/ECA-0001.png",
+  "w_mm": 59.2,
+  "h_mm": 105.7,
+  "kind": "cad"
+ },
+ "HWX-0005": {
+  "file": "pictures/parts/HWX-0005.png",
+  "w_mm": 6.6,
+  "h_mm": 8.9,
+  "kind": "cad"
+ },
+ "ECM-0005": {
+  "file": "pictures/parts/ECM-0005.png",
+  "w_mm": 28.9,
+  "h_mm": 16.7,
+  "kind": "cad"
+ },
+ "ECS-0001": {
+  "file": "pictures/parts/ECS-0001.svg",
+  "w_mm": 52.0,
+  "h_mm": 10.0,
+  "kind": "schematic"
+ },
+ "HWM-0001": {
+  "file": "pictures/parts/HWM-0001.png",
+  "w_mm": 26.1,
+  "h_mm": 26.0,
+  "kind": "cad"
+ },
+ "ECX-0002": {
+  "file": "pictures/parts/ECX-0002.png",
+  "w_mm": 19.1,
+  "h_mm": 24.4,
+  "kind": "cad"
+ },
+ "ECP-0002": {
+  "file": "pictures/parts/ECP-0002.png",
+  "w_mm": 101.6,
+  "h_mm": 70.9,
+  "kind": "cad"
+ },
+ "ECM-0008": {
+  "file": "pictures/parts/ECM-0008.png",
+  "w_mm": 39.1,
+  "h_mm": 23.8,
+  "kind": "cad"
+ },
+ "ECM-0006": {
+  "file": "pictures/parts/ECM-0006.png",
+  "w_mm": 100.3,
+  "h_mm": 64.7,
+  "kind": "cad"
+ },
+ "ECX-0001": {
+  "file": "pictures/parts/ECX-0001.svg",
+  "w_mm": 16.0,
+  "h_mm": 12.0,
+  "kind": "schematic"
+ },
+ "ECF-0001": {
+  "file": "pictures/parts/ECF-0001.svg",
+  "w_mm": 57.0,
+  "h_mm": 41.0,
+  "kind": "schematic"
+ },
+ "ECM-0007": {
+  "file": "pictures/parts/ECM-0007.svg",
+  "w_mm": 66.0,
+  "h_mm": 31.5,
+  "kind": "schematic"
+ },
+ "ECM-0001": {
+  "file": "pictures/parts/ECM-0001.png",
+  "w_mm": 36.5,
+  "h_mm": 19.6,
+  "kind": "cad"
+ },
+ "ECX-0003": {
+  "file": "pictures/parts/ECX-0003.png",
+  "w_mm": 22.3,
+  "h_mm": 26.8,
+  "kind": "cad"
+ },
+ "ECJ-0004": {
+  "file": "pictures/parts/ECJ-0004.png",
+  "w_mm": 22.5,
+  "h_mm": 18.2,
+  "kind": "cad"
+ },
+ "ECJ-0005": {
+  "file": "pictures/parts/ECJ-0005.png",
+  "w_mm": 41.7,
+  "h_mm": 33.9,
+  "kind": "cad"
+ },
+ "ECJ-0006": {
+  "file": "pictures/parts/ECJ-0006.png",
+  "w_mm": 27.2,
+  "h_mm": 20.3,
+  "kind": "cad"
+ },
+ "ECW-0001": {
+  "file": "pictures/parts/ECW-0001.svg",
+  "w_mm": 101.0,
+  "h_mm": 5.0,
+  "kind": "schematic"
+ },
+ "ECW-0003": {
+  "file": "pictures/parts/ECW-0003.svg",
+  "w_mm": 151.0,
+  "h_mm": 9.0,
+  "kind": "schematic"
+ },
+ "ECW-0004": {
+  "file": "pictures/parts/ECW-0004.svg",
+  "w_mm": 151.0,
+  "h_mm": 8.0,
+  "kind": "schematic"
+ },
+ "ECP-0004": {
+  "file": "pictures/parts/ECP-0004.svg",
+  "w_mm": 76.0,
+  "h_mm": 46.0,
+  "kind": "schematic"
+ },
+ "ECJ-0017": {
+  "file": "pictures/parts/ECJ-0017.svg",
+  "w_mm": 23.0,
+  "h_mm": 8.0,
+  "kind": "schematic"
+ },
+ "ECJ-0013": {
+  "file": "pictures/parts/ECJ-0013.svg",
+  "w_mm": 28.0,
+  "h_mm": 14.0,
+  "kind": "schematic"
+ },
+ "ECJ-0009": {
+  "file": "pictures/parts/ECJ-0009.svg",
+  "w_mm": 22.0,
+  "h_mm": 7.0,
+  "kind": "schematic"
+ },
+ "ECJ-0002": {
+  "file": "pictures/parts/ECJ-0002.svg",
+  "w_mm": 13.0,
+  "h_mm": 3.4,
+  "kind": "schematic"
+ },
+ "ECJ-0001": {
+  "file": "pictures/parts/ECJ-0001.svg",
+  "w_mm": 15.0,
+  "h_mm": 4.0,
+  "kind": "schematic"
+ },
+ "ECW-0005": {
+  "file": "pictures/parts/ECW-0005.svg",
+  "w_mm": 151.0,
+  "h_mm": 3.6,
+  "kind": "schematic"
+ },
+ "ECJ-0003": {
+  "file": "pictures/parts/ECJ-0003.svg",
+  "w_mm": 19.0,
+  "h_mm": 5.5,
+  "kind": "schematic"
+ },
+ "HWA-0002": {
+  "file": "pictures/parts/HWA-0002.svg",
+  "w_mm": 31.0,
+  "h_mm": 86.0,
+  "kind": "schematic"
+ },
+ "HWX-0009": {
+  "file": "pictures/parts/HWX-0009.svg",
+  "w_mm": 101.0,
+  "h_mm": 4.0,
+  "kind": "schematic"
+ },
+ "HWT-0001": {
+  "file": "pictures/parts/HWT-0001.svg",
+  "w_mm": 88.0,
+  "h_mm": 88.0,
+  "kind": "schematic"
+ },
+ "HWN-0009": {
+  "file": "pictures/parts/HWN-0009.png",
+  "w_mm": 6.5,
+  "h_mm": 7.3,
+  "kind": "cad"
+ },
+ "HWN-0008": {
+  "file": "pictures/parts/HWN-0008.png",
+  "w_mm": 5.7,
+  "h_mm": 6.0,
+  "kind": "cad"
+ },
+ "HWN-0007": {
+  "file": "pictures/parts/HWN-0007.png",
+  "w_mm": 4.5,
+  "h_mm": 5.1,
+  "kind": "cad"
+ },
+ "HWB-0009": {
+  "file": "pictures/parts/HWB-0009.png",
+  "w_mm": 6.5,
+  "h_mm": 20.0,
+  "kind": "cad"
+ },
+ "HWB-0037": {
+  "file": "pictures/parts/HWB-0037.svg",
+  "w_mm": 11.0,
+  "h_mm": 6.0,
+  "kind": "schematic"
+ },
+ "HWB-0017": {
+  "file": "pictures/parts/HWB-0017.png",
+  "w_mm": 8.3,
+  "h_mm": 11.7,
+  "kind": "cad"
+ },
+ "HWB-0002": {
+  "file": "pictures/parts/HWB-0002.png",
+  "w_mm": 10.4,
+  "h_mm": 6.9,
+  "kind": "cad"
+ },
+ "HWN-0001": {
+  "file": "pictures/parts/HWN-0001.png",
+  "w_mm": 4.1,
+  "h_mm": 4.6,
+  "kind": "cad"
+ },
+ "HWB-0007": {
+  "file": "pictures/parts/HWB-0007.png",
+  "w_mm": 6.3,
+  "h_mm": 11.0,
+  "kind": "cad"
+ },
+ "HWB-0001": {
+  "file": "pictures/parts/HWB-0001.png",
+  "w_mm": 4.1,
+  "h_mm": 8.4,
+  "kind": "cad"
+ },
+ "HWB-0003": {
+  "file": "pictures/parts/HWB-0003.png",
+  "w_mm": 5.2,
+  "h_mm": 8.3,
+  "kind": "cad"
+ },
+ "HWB-0011": {
+  "file": "pictures/parts/HWB-0011.png",
+  "w_mm": 5.9,
+  "h_mm": 8.2,
+  "kind": "cad"
+ },
+ "HWS-0005": {
+  "file": "pictures/parts/HWS-0005.png",
+  "w_mm": 9.9,
+  "h_mm": 42.4,
+  "kind": "cad"
+ },
+ "HWS-0002": {
+  "file": "pictures/parts/HWS-0002.png",
+  "w_mm": 10.1,
+  "h_mm": 46.9,
+  "kind": "cad"
+ },
+ "HWB-0018": {
+  "file": "pictures/parts/HWB-0018.png",
+  "w_mm": 8.5,
+  "h_mm": 16.2,
+  "kind": "cad"
+ }
+}

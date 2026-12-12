@@ -3,7 +3,7 @@
  "rev": "A",
  "title": "Plate Resort tower: 600 mm, 4 columns, 8 tray stacks",
  "status": "Draft for G2 approval",
- "note": "Pictures are from the CAD; a callout bubble names the BOM line (ref) of a part fitted in that step. Quantities are per unit.",
+ "note": "Pictures are from the CAD. A callout bubble names the BOM line (ref) of a part fitted in that step; where a part is used several times, its leader goes to one and a dot marks each. Exploded views show parts pulled apart only to make the fit clear. Quantities are per unit.",
  "before": {
   "tools": [
    "Heat-set insert iron with M2.5, M3, M4 and M6 tips (about 245 C for PETG)",
@@ -26,51 +26,59 @@
     "HWN-0011": 8
    },
    "tools": "insert iron",
-   "img": "pictures/step01.png",
-   "w": 799,
-   "h": 478,
-   "callouts": {
-    "PST-0001": [
-     [
-      398.8,
-      268.4
-     ]
-    ],
-    "HWN-0011": [
-     [
-      270.0,
-      222.8
-     ],
-     [
-      398.8,
-      286.0
-     ],
-     [
-      527.6,
-      222.8
-     ],
-     [
-      398.8,
-      159.6
-     ],
-     [
-      141.2,
-      222.8
-     ],
-     [
-      398.8,
-      350.0
-     ],
-     [
-      656.4,
-      222.8
-     ],
-     [
-      398.8,
-      96.4
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step01a.png",
+     "w": 771,
+     "h": 771,
+     "size": "main",
+     "caption": "Top face",
+     "callouts": {
+      "HWN-0011": [
+       [
+        297.6,
+        472.6
+       ],
+       [
+        472.0,
+        472.6
+       ],
+       [
+        472.0,
+        298.2
+       ],
+       [
+        297.6,
+        298.2
+       ],
+       [
+        209.6,
+        560.6
+       ],
+       [
+        560.0,
+        560.6
+       ],
+       [
+        560.0,
+        210.2
+       ],
+       [
+        209.6,
+        210.2
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step01b.png",
+     "w": 799,
+     "h": 478,
+     "size": "small",
+     "caption": "",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "tower",
@@ -81,35 +89,43 @@
     "HWN-0011": 4
    },
    "tools": "insert iron",
-   "img": "pictures/step02.png",
-   "w": 581,
-   "h": 401,
-   "callouts": {
-    "PST-0008": [
-     [
-      289.8,
-      200.4
-     ]
-    ],
-    "HWN-0011": [
-     [
-      118.6,
-      284.4
-     ],
-     [
-      118.6,
-      116.4
-     ],
-     [
-      461.0,
-      116.4
-     ],
-     [
-      461.0,
-      284.4
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step02a.png",
+     "w": 581,
+     "h": 401,
+     "size": "main",
+     "caption": "",
+     "callouts": {
+      "HWN-0011": [
+       [
+        118.6,
+        284.4
+       ],
+       [
+        118.6,
+        116.4
+       ],
+       [
+        461.0,
+        116.4
+       ],
+       [
+        461.0,
+        284.4
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step02b.png",
+     "w": 553,
+     "h": 553,
+     "size": "small",
+     "caption": "From above",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "tower",
@@ -128,61 +144,43 @@
     "Threadlocker on each button head.",
     "Head on the back of the rail."
    ],
-   "img": "pictures/step03.png",
-   "w": 90,
-   "h": 768,
-   "callouts": {
-    "HWX-0002": [
-     [
-      43.2,
-      382.8
-     ]
-    ],
-    "HWN-0013": [
-     [
-      45.6,
-      704.4
-     ],
-     [
-      45.6,
-      674.8
-     ],
-     [
-      45.6,
-      466.0
-     ],
-     [
-      45.6,
-      436.4
-     ],
-     [
-      45.6,
-      406.8
-     ]
-    ],
-    "HWB-0032": [
-     [
-      42.4,
-      702.0
-     ],
-     [
-      42.4,
-      672.4
-     ],
-     [
-      42.4,
-      464.4
-     ],
-     [
-      42.4,
-      434.8
-     ],
-     [
-      42.4,
-      405.2
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step03a.png",
+     "w": 367,
+     "h": 773,
+     "size": "main",
+     "caption": "Close-up of the lowest pair, pulled apart",
+     "callouts": {
+      "HWN-0013": [
+       [
+        262.8,
+        551.2
+       ]
+      ],
+      "HWB-0032": [
+       [
+        84.4,
+        431.2
+       ]
+      ],
+      "HWX-0002": [
+       [
+        161.2,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step03b.png",
+     "w": 90,
+     "h": 768,
+     "size": "small",
+     "caption": "All pairs on one rail",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "tower",
@@ -196,67 +194,65 @@
    "notes": [
     "Slide all 20 nuts in from the ends first: 12 for the adapters, 8 for the brackets."
    ],
-   "img": "pictures/step04.png",
-   "w": 165,
-   "h": 665,
-   "callouts": {
-    "HWX-0007": [
-     [
-      81.8,
-      332.4
-     ]
-    ],
-    "HWN-0015": [
-     [
-      92.2,
-      621.2
-     ],
-     [
-      92.2,
-      596.4
-     ],
-     [
-      81.8,
-      616.4
-     ],
-     [
-      81.8,
-      591.6
-     ]
-    ],
-    "PST-0008": [
-     [
-      81.8,
-      516.4
-     ],
-     [
-      81.8,
-      121.2
-     ],
-     [
-      81.8,
-      318.8
-     ]
-    ],
-    "HWB-0031": [
-     [
-      61.0,
-      516.4
-     ],
-     [
-      81.8,
-      526.8
-     ],
-     [
-      102.6,
-      516.4
-     ],
-     [
-      81.8,
-      506.8
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step04a.png",
+     "w": 799,
+     "h": 773,
+     "size": "main",
+     "caption": "Lowest adapter, screws pulled out",
+     "callouts": {
+      "PST-0008": [
+       [
+        398.8,
+        387.2
+       ]
+      ],
+      "HWB-0031": [
+       [
+        103.6,
+        387.2
+       ],
+       [
+        398.8,
+        532.0
+       ],
+       [
+        694.0,
+        387.2
+       ],
+       [
+        398.8,
+        241.6
+       ]
+      ],
+      "HWX-0007": [
+       [
+        398.8,
+        0
+       ]
+      ],
+      "HWN-0015": [
+       [
+        455.6,
+        773
+       ],
+       [
+        455.6,
+        773
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step04b.png",
+     "w": 165,
+     "h": 665,
+     "size": "small",
+     "caption": "",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "tower",
@@ -266,95 +262,109 @@
     "HWB-0032": 16
    },
    "tools": "hex",
-   "img": "pictures/step05.png",
-   "w": 207,
-   "h": 686,
-   "callouts": {
-    "HWX-0008": [
-     [
-      143.6,
-      585.4
-     ],
-     [
-      102.8,
-      565.4
-     ],
-     [
-      62.0,
-      585.4
-     ],
-     [
-      102.8,
-      606.2
-     ]
-    ],
-    "HWB-0032": [
-     [
-      130.0,
-      608.6
-     ],
-     [
-      157.2,
-      608.6
-     ],
-     [
-      117.2,
-      597.4
-     ],
-     [
-      117.2,
-      574.2
-     ],
-     [
-      102.8,
-      595.8
-     ],
-     [
-      102.8,
-      582.2
-     ],
-     [
-      102.8,
-      590.2
-     ],
-     [
-      102.8,
-      567.0
-     ],
-     [
-      75.6,
-      608.6
-     ],
-     [
-      48.4,
-      608.6
-     ],
-     [
-      88.4,
-      597.4
-     ],
-     [
-      88.4,
-      574.2
-     ],
-     [
-      102.8,
-      622.2
-     ],
-     [
-      102.8,
-      635.8
-     ],
-     [
-      102.8,
-      604.6
-     ],
-     [
-      102.8,
-      580.6
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step05a.png",
+     "w": 793,
+     "h": 773,
+     "size": "main",
+     "caption": "Close-up at the hub",
+     "callouts": {
+      "HWX-0008": [
+       [
+        587.0,
+        406.4
+       ],
+       [
+        395.8,
+        312.0
+       ],
+       [
+        204.6,
+        406.4
+       ],
+       [
+        395.8,
+        500.8
+       ]
+      ],
+      "HWB-0032": [
+       [
+        523.0,
+        514.4
+       ],
+       [
+        651.0,
+        514.4
+       ],
+       [
+        463.0,
+        461.6
+       ],
+       [
+        463.0,
+        351.2
+       ],
+       [
+        395.8,
+        452.0
+       ],
+       [
+        395.8,
+        388.8
+       ],
+       [
+        395.8,
+        428.8
+       ],
+       [
+        395.8,
+        317.6
+       ],
+       [
+        268.6,
+        514.4
+       ],
+       [
+        140.6,
+        514.4
+       ],
+       [
+        328.6,
+        461.6
+       ],
+       [
+        328.6,
+        351.2
+       ],
+       [
+        395.8,
+        577.6
+       ],
+       [
+        395.8,
+        640.0
+       ],
+       [
+        395.8,
+        495.2
+       ],
+       [
+        395.8,
+        384.0
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step05b.png",
+     "w": 207,
+     "h": 686,
+     "size": "small",
+     "caption": "",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "tower",
@@ -367,65 +377,43 @@
    "notes": [
     "One spacer between adapter and rail at each screw."
    ],
-   "img": "pictures/step06.png",
-   "w": 207,
-   "h": 699,
-   "callouts": {
-    "HWX-0002": [
-     [
-      149.2,
-      316.2
-     ],
-     [
-      56.4,
-      361.0
-     ],
-     [
-      56.4,
-      316.2
-     ],
-     [
-      149.2,
-      361.0
-     ]
-    ],
-    "HWS-0003": [
-     [
-      62.0,
-      530.6
-     ],
-     [
-      62.0,
-      489.8
-     ],
-     [
-      143.6,
-      489.8
-     ],
-     [
-      143.6,
-      530.6
-     ]
-    ],
-    "HWB-0033": [
-     [
-      63.6,
-      529.8
-     ],
-     [
-      63.6,
-      490.6
-     ],
-     [
-      142.0,
-      490.6
-     ],
-     [
-      142.0,
-      529.8
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step06a.png",
+     "w": 944,
+     "h": 773,
+     "size": "main",
+     "caption": "Rail on the lowest adapter, spacer and screw pulled out",
+     "callouts": {
+      "HWS-0003": [
+       [
+        604.0,
+        410.4
+       ]
+      ],
+      "HWB-0033": [
+       [
+        675.2,
+        457.6
+       ]
+      ],
+      "HWX-0002": [
+       [
+        569.6,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step06b.png",
+     "w": 207,
+     "h": 699,
+     "size": "small",
+     "caption": "",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "tower",
@@ -438,71 +426,37 @@
    "notes": [
     "Top, middle and bottom hole of each stack. No threadlocker. Do not over-tighten in PLA."
    ],
-   "img": "pictures/step07.png",
-   "w": 357,
-   "h": 585,
-   "callouts": {
-    "PST-0007": [
-     [
-      256.2,
-      363.6
-     ],
-     [
-      256.2,
-      169.2
-     ],
-     [
-      99.4,
-      441.2
-     ],
-     [
-      99.4,
-      246.0
-     ],
-     [
-      99.4,
-      363.6
-     ],
-     [
-      99.4,
-      169.2
-     ],
-     [
-      256.2,
-      441.2
-     ],
-     [
-      256.2,
-      246.0
-     ]
-    ],
-    "HWB-0028": [
-     [
-      225.0,
-      469.2
-     ],
-     [
-      225.0,
-      294.0
-     ],
-     [
-      225.0,
-      274.8
-     ],
-     [
-      225.0,
-      99.6
-     ],
-     [
-      130.6,
-      515.6
-     ],
-     [
-      130.6,
-      340.4
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step07a.png",
+     "w": 1139,
+     "h": 773,
+     "size": "main",
+     "caption": "Close-up: one tray screw pulled out",
+     "callouts": {
+      "PST-0007": [
+       [
+        705.6,
+        0
+       ]
+      ],
+      "HWB-0028": [
+       [
+        610.4,
+        403.2
+       ]
+      ]
+     }
+    },
+    {
+     "img": "pictures/step07b.png",
+     "w": 357,
+     "h": 585,
+     "size": "small",
+     "caption": "",
+     "callouts": {}
+    }
+   ]
   },
   {
    "asm": "tower",
@@ -510,17 +464,23 @@
    "parts": {
     "HWX-0004": 1
    },
-   "img": "pictures/step08.png",
-   "w": 357,
-   "h": 585,
-   "callouts": {
-    "HWX-0004": [
-     [
-      177.8,
-      42.8
-     ]
-    ]
-   }
+   "views": [
+    {
+     "img": "pictures/step08a.png",
+     "w": 1139,
+     "h": 731,
+     "size": "main",
+     "caption": "Close-up at the top",
+     "callouts": {
+      "HWX-0004": [
+       [
+        568.8,
+        118.0
+       ]
+      ]
+     }
+    }
+   ]
   },
   {
    "asm": "tower",
@@ -531,10 +491,16 @@
     "Columns 1 to 4 clockwise seen from above: a label with the column number on the top end of each column's rails.",
     "Each tray: a label on its front lip, column then position from the bottom, e.g. 1-01 to 1-10."
    ],
-   "img": "pictures/step09.png",
-   "w": 357,
-   "h": 585,
-   "callouts": {}
+   "views": [
+    {
+     "img": "pictures/step09a.png",
+     "w": 357,
+     "h": 585,
+     "size": "main",
+     "caption": "",
+     "callouts": {}
+    }
+   ]
   }
  ],
  "cover": "pictures/cover.png"

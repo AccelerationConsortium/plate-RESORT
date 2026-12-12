@@ -38,6 +38,9 @@ def load(folder):
     wiring = list(csv.DictReader(open(HERE / "wiring.csv", encoding="utf-8"))) if (HERE / "wiring.csv").exists() else []
     checks = list(csv.DictReader(open(HERE / "inspection_checks.csv", encoding="utf-8")))
     PN, REV, TITLE = data["assembly"], data["rev"], data["title"]
+    global parts_pics
+    pj = HERE / "pictures" / "parts.json"
+    parts_pics = json.loads(pj.read_text(encoding="utf-8")) if pj.exists() else {}
 COLOUR = {"A": "#e07b00", "B": "#1f77b4", "C": "#2a9d8f", "H": "#8e44ad"}
 CLASS = {"A": "Custom parts", "B": "Bought parts", "C": "Wire-making parts and consumables", "H": "Hardware"}
 e = lambda x: html.escape(str(x))
@@ -73,29 +76,39 @@ td,th{border:1px solid #bbb;padding:3px 5px;vertical-align:top;text-align:left}t
 .step{page-break-inside:avoid;border:1px solid #999;border-radius:4px;padding:6px 10px;margin:8px 0}
 .n{font-size:18pt;font-weight:700;margin-right:8px}.note{color:#444;font-size:9.5pt}
 .tb td{border:none;padding:1px 8px 1px 0}.gap{color:#a00}
-.th{width:30mm;text-align:center}.th img{max-width:28mm;max-height:20mm;object-fit:contain}\ntr{page-break-inside:avoid}.fig{display:block;width:100%;max-height:105mm;margin:6px 0}.cover{display:block;max-width:100%;max-height:150mm;width:auto;height:auto;object-fit:contain;margin:10px auto}"""
+.th{width:42mm;text-align:center;vertical-align:middle}.sc{font-size:7pt;color:#777}.wire{width:100%;margin:4px 0}.figs{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end}.v{margin:0}.v svg{display:block;width:100%;max-height:100mm}.v.main{flex:1 1 60%}.v.small{flex:0 0 30%}.v.small svg{max-height:45mm}figcaption{font-size:8.5pt;color:#555;text-align:center}\ntr{page-break-inside:avoid}.fig{display:block;width:100%;max-height:105mm;margin:6px 0}.cover{display:block;max-width:100%;max-height:150mm;width:auto;height:auto;object-fit:contain;margin:10px auto}"""
+
+
+SCALES = (1, 2, 4, 5, 10, 20)
 
 
 def thumb(pn):
-    p = HERE / "pictures" / "parts" / f"{pn}.png"
-    return f"<img src='pictures/parts/{e(pn)}.png' alt='{e(pn)}'>" if p.exists() else "<span class='note'>no model</span>"
+    """Part picture at a stated scale (largest of SCALES that fits the column), so screws compare by size."""
+    m = parts_pics.get(pn)
+    if not m:
+        return "<span class='note'>no picture</span>"
+    if m["kind"] == "assembly":
+        return f"<img src='{e(m['file'])}' style='max-width:38mm;max-height:24mm'><div class='sc'>sub-assembly</div>"
+    k = next((k for k in SCALES if m["w_mm"] / k <= 40 and m["h_mm"] / k <= 24), SCALES[-1])
+    tag = f"1:{k}" + (", sketch" if m["kind"] == "schematic" else "")
+    return (f"<img src='{e(m['file'])}' style='width:{m['w_mm'] / k:.1f}mm;height:{m['h_mm'] / k:.1f}mm'>"
+            f"<div class='sc'>{tag}</div>")
 
 
-def figure(s):
-    """Step picture with callout bubbles in side margins, leaders to each point of the part."""
-    if not s.get("img"):
-        return ""
-    w, h, pad, r = s["w"], s["h"], 130, 26
+def figure(v):
+    """One view: picture with callout bubbles in side margins. A part used several times gets one leader
+    (to its point nearest the margin) and a dot on every point."""
+    w, h, pad, r = v["w"], v["h"], 130, 26
     sides = {"L": [], "R": []}
-    for pn, pts in s.get("callouts", {}).items():
+    for pn, pts in v.get("callouts", {}).items():
         if pn not in by_pn or not pts:
             continue
-        mx = sum(p[0] for p in pts) / len(pts)
-        my = sum(p[1] for p in pts) / len(pts)
-        sides["L" if mx < w / 2 else "R"].append([my, pn, pts])
-    g = [f'<image href="{e(s["img"])}" x="0" y="0" width="{w}" height="{h}"/>']
+        side = "L" if sum(p[0] for p in pts) / len(pts) < w / 2 else "R"
+        tgt = min(pts, key=lambda p: p[0] if side == "L" else -p[0])
+        sides[side].append([tgt[1], pn, pts, tgt])
+    g = [f'<image href="{e(v["img"])}" x="0" y="0" width="{w}" height="{h}"/>']
     for side, items in sides.items():
-        items.sort()
+        items.sort(key=lambda it: it[0])
         gap = 2 * r + 12
         for i, it in enumerate(items):
             it[0] = max(it[0], r + 4, items[i - 1][0] + gap if i else 0)
@@ -104,17 +117,37 @@ def figure(s):
             for it in items:
                 it[0] -= over
         bx = -pad / 2 if side == "L" else w + pad / 2
-        for by, pn, pts in items:
+        for by, pn, pts, tgt in items:
             ref = by_pn[pn]["ref"]
             col = COLOUR[ref[0]]
-            for x, y in pts:
-                ex = bx + (r if side == "L" else -r)
-                g.append(f'<line x1="{ex:.0f}" y1="{by:.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="{col}" stroke-width="3"/>'
-                         f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6" fill="{col}"/>')
+            ex = bx + (r if side == "L" else -r)
+            g.append(f'<line x1="{ex:.0f}" y1="{by:.0f}" x2="{tgt[0]:.0f}" y2="{tgt[1]:.0f}" stroke="{col}" stroke-width="3"/>')
+            g += [f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="{col}" stroke="#fff" stroke-width="2"/>' for x, y in pts]
             g.append(f'<circle cx="{bx:.0f}" cy="{by:.0f}" r="{r}" fill="{col}"/>'
                      f'<text x="{bx:.0f}" y="{by + 8:.0f}" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">{e(ref)}</text>')
-    return (f'<svg class="fig" viewBox="{-pad} 0 {w + 2 * pad} {h}" preserveAspectRatio="xMidYMid meet" '
-            f'xmlns="http://www.w3.org/2000/svg">{"".join(g)}</svg>')
+    svg = (f'<svg viewBox="{-pad} 0 {w + 2 * pad} {h}" preserveAspectRatio="xMidYMid meet" '
+           f'xmlns="http://www.w3.org/2000/svg">{"".join(g)}</svg>')
+    return f"<figure class='v {e(v['size'])}'>{svg}<figcaption>{e(v.get('caption', ''))}</figcaption></figure>"
+
+
+def figures(s):
+    vs = s.get("views", [])
+    return f"<div class='figs'>{''.join(figure(v) for v in vs)}</div>" if vs else ""
+
+
+def wire_svg(rows):
+    """Schematic of one built wire: one line per run, end parts named at each end. Not to scale."""
+    hgt = 16 * len(rows) + 4
+    g = []
+    for i, x in enumerate(rows):
+        y = 12 + 16 * i
+        g.append(f'<line x1="82" y1="{y}" x2="148" y2="{y}" stroke="#333" stroke-width="1.2"/>'
+                 f'<circle cx="82" cy="{y}" r="1.6" fill="#2a9d8f"/><circle cx="148" cy="{y}" r="1.6" fill="#2a9d8f"/>'
+                 f'<text x="80" y="{y + 1.2}" text-anchor="end" font-size="3">{e(x["from"])}</text>'
+                 f'<text x="150" y="{y + 1.2}" font-size="3">{e(x["to"])}</text>'
+                 f'<text x="115" y="{y - 2}" text-anchor="middle" font-size="2.8" fill="#555">{e(x["cable"][:60])}</text>'
+                 f'<text x="115" y="{y + 5}" text-anchor="middle" font-size="2.6" fill="#2a9d8f">{e(x["parts"][:70])}</text>')
+    return f'<svg class="wire" viewBox="0 0 232 {hgt}" xmlns="http://www.w3.org/2000/svg">{"".join(g)}</svg>'
 
 
 def page(title, body):
@@ -155,7 +188,7 @@ def instructions():
     for w in data["wires"]:
         ends = [x for x in wiring if x["wire"] == w["id"]]
         parts = " + ".join(f"{badge(p)} &times;{q}" for p, q in w.get("parts", {}).items())
-        b.append(f"<div class='step'><span class='n'>{e(w['id'])}</span><b>{e(w['title'])}</b><br>Parts: {parts or 'none'}"
+        b.append(f"<div class='step'><span class='n'>{e(w['id'])}</span><b>{e(w['title'])}</b><br>Parts: {parts or 'none'}" + wire_svg(ends) +
                  "<table><tr><th>From</th><th>To</th><th>Cable</th><th>Terminals</th><th>Note</th></tr>" + "".join(
                      f"<tr><td>{e(x['from'])}</td><td>{e(x['to'])}</td><td>{e(x['cable'])}</td><td>{e(x['parts'])}</td><td>{e(x['notes'])}</td></tr>"
                      for x in ends) + "</table>" + "".join(f"<div class='note'>{e(n)}</div>" for n in w.get("notes", [])) + "</div>")
@@ -174,7 +207,7 @@ def instructions():
                  + (f"<br>Also: {shared}" if shared else "")
                  + (f"<br>Wires: {', '.join(s['wires'])}" if s.get("wires") else "")
                  + (f"<br>Tools: {e(s['tools'])}" if s.get("tools") else "")
-                 + figure(s)
+                 + figures(s)
                  + "".join(f"<div class='note'>{e(n)}</div>" for n in s.get("notes", [])) + "</div>")
     return page(f"{PN} assembly instruction", "".join(b))
 

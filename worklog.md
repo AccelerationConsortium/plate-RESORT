@@ -116,6 +116,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - **CAD:** base v3 has the 3 floor inserts (HWN-0009, 11 in all) jointed to the pad holes; base v4
   has the ECJ-0017 ghost. Not done: the top assembly still references base v1; the tower still
   shows HWN-0014 nut models.
+- Instruction pictures, version 2 (kc's markup): several views per step (58 in all): top-down views for
+  insert steps with a small 3D view, exploded views (magnet, encoder, motor and coupling, limit switch,
+  panel, deck, tower nuts, adapters, rail spacers, tray screw, lip ring), close-ups. One leader per part with
+  a dot on each instance. Part pictures at a stated scale; to-scale sketches for the 22 parts with no model;
+  a diagram per built wire. Captured from base v6, tower v2, top v2, each closed without saving.
 - **Still open:**
   1. CAD: AS5600 screws are HWB-0003 placeholders for HWB-0037 (no model yet); the floor's 3
      M4 inserts under the standoffs are not in the CAD (HWN-0009 shows 8; the BOM keeps 8 until
