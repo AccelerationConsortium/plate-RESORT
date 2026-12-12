@@ -14,9 +14,17 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   assembly open with unsaved changes, so the heavy top assembly was left closed). Part Number and
   description set where missing and saved (PST-0001, 0003, 0004, 0008, 0009, 0010 now v2); STL and
   `.f3d` exported from each. Top assembly still references base v1; its STEP is not exported.
-- **Next:** kc reviews DR-002; on approval, place the 20 cart lines; update the top assembly and
-  export its STEP; milestones `<PN> rev A` on the exported versions.
-- **Time:** agent about 2 h on design (G2 package); human hands-on about 10 min.
+- **Later (kc):** build package split into three build documents, base, tower and top, each in
+  its own folder, with a purchasing BOM (A01 flat) generated for the top; quantities match the
+  earlier single BOM. Rulebook PR #88 makes this the rule (not merged). Independent review raised
+  G2-F1 to G2-F10 (open). Paused here: Fusion busy with other work.
+- **Next:** picture-led instructions for the three documents, starting from the old drafts in
+  `hardware/plate-resort/base/assembly/drafts/` (check their corrections first); dispositions
+  for G2-F1 to F10 (column markers on the rails and labels on trays, no tray configurations;
+  thermal protector: raise the limit for parts on the motor to 70 C or a 60 C protector, and
+  confirm its DC rating); BME280 to the DigiKey cart; then kc's G2 approval and the order; top
+  assembly references and STEP; milestones.
+- **Time:** agent about 3 h on design (G2 package), 0.5 h on qms (rulebook PR #88); human hands-on about 25 to 35 min.
 
 ## 2026-12-11: design-agent (agent), with kc
 - **Changed:** inlet fuse and holder dropped (kc): BOM, REQ-014, RISK-010, notes. BME280 board
