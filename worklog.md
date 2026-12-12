@@ -2,6 +2,22 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-12: design-agent (agent), with kc
+- **Changed:** G2 package drafted. `bom.csv` filled from the BOM proposal with callouts (A custom,
+  B bought, C wire-making, H hardware; 76 lines, steps match). `build_document.py` writes the
+  instruction (text only), A01, A02, A03 and A04 into `03_build_package/`. A03 has P1 to P8,
+  F1 to F4 and T1 to T13. Operating and service guide outline. As-found inventory (DR-001 A-001)
+  built from the proposal's old refs: 69 lines. RISK-005 control reworded for the jumper plugs
+  and a software homing limit (kc: a loose plug only means the switch reads open). DR-002 drafted
+  with a review copy in Claude Docs; independent review by a fresh subagent.
+- **Fusion:** the 10 custom parts opened one at a time (the photoreactor session had its
+  assembly open with unsaved changes, so the heavy top assembly was left closed). Part Number and
+  description set where missing and saved (PST-0001, 0003, 0004, 0008, 0009, 0010 now v2); STL and
+  `.f3d` exported from each. Top assembly still references base v1; its STEP is not exported.
+- **Next:** kc reviews DR-002; on approval, place the 20 cart lines; update the top assembly and
+  export its STEP; milestones `<PN> rev A` on the exported versions.
+- **Time:** agent about 2 h on design (G2 package); human hands-on about 10 min.
+
 ## 2026-12-11: design-agent (agent), with kc
 - **Changed:** inlet fuse and holder dropped (kc): BOM, REQ-014, RISK-010, notes. BME280 board
   mounted in the base CAD (v55) with 2 inserts and 2 M3 x 6 button heads (BOM: HWN-0008 to 15,
