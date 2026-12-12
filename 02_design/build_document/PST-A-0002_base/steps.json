@@ -175,7 +175,8 @@
    },
    "tools": "Phillips, hex",
    "notes": [
-    "Mount replaces one diagonal pair of the motor's rear screws."
+    "Mount replaces one diagonal pair of the motor's rear screws.",
+    "AS5600 board chip side toward the magnet."
    ]
   },
   {
