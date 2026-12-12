@@ -1,0 +1,70 @@
+item,description,qty,kind,on_unit,in_cad,identified_as,supplier,available,pn,ends_as,notes
+1,"Screw, M6 x 15 mm, button head",8,ots,not checked,-,McMaster-Carr 92095A128,-,yes,HWB-0033,"BOM line: HWB-0033, counted on the tower line (rail to adapter)",old ref F12
+2,Turntable hub,1,custom,not checked,-,-,-,yes,PST-0001,make file,old ref P1
+3,Turntable carrier,1,custom,not checked,-,-,-,yes,PST-0002,make file,old ref P2
+4,Base deck,1,custom,not checked,-,-,-,yes,PST-0003,make file,old ref P3
+5,Base shell,1,custom,not checked,-,-,-,yes,PST-0004,make file,old ref P4
+6,Base floor,1,custom,not checked,-,-,-,yes,PST-0005,make file,old ref P5
+7,AS5600 encoder mount,1,custom,not checked,-,-,-,yes,PST-0006,make file,old ref P6
+8,Hub lip ring half,2,custom,not checked,-,-,-,yes,PST-0009,make file,old ref P7
+9,"Stepper motor, NEMA 17, 1.0 A, 100:1 planetary gearbox",1,ots,not checked,-,STEPPERONLINE 17HS08-1004S-HG100,-,yes,ECA-0001,BOM line,old ref B1
+10,"Oldham coupling hub, 8 mm clamp",1,ots,not checked,-,McMaster-Carr 9889T207,-,yes,HWM-0001,BOM line,old ref B2
+11,"Oldham coupling disc, acetal",1,ots,not checked,-,McMaster-Carr 59985K63,-,yes,HWM-0002,BOM line,old ref B3
+12,"Needle thrust bearing, 55 x 78 x 3 mm",1,ots,not checked,-,McMaster-Carr 5909K22,-,yes,HWM-0003,BOM line,old ref B4
+13,"Thrust washer, 55 x 78 x 1 mm",2,ots,not checked,-,McMaster-Carr 5909K82,-,yes,HWM-0004,BOM line,old ref B5
+14,"Ball bearing, 6809-2Z, 45 x 58 x 7 mm",1,ots,not checked,-,McMaster-Carr 6656K225,-,yes,HWM-0006,BOM line,old ref B6
+15,"Stepper motor controller, Tic T825, connectors not soldered",1,ots,not checked,-,Pololu 3131,-,yes,ECM-0008,BOM line,old ref B7
+16,"Single-board computer, Raspberry Pi 5, 8 GB",1,ots,not checked,-,Raspberry Pi SC1112,-,yes,ECM-0006,BOM line,old ref B8
+17,"DC-DC converter, 12 V in, 5 V 3 A out",1,ots,not checked,-,Mean Well SD-15A-05,-,yes,ECP-0002,BOM line,old ref B9
+18,"Sensor board, AS5600 magnetic angle",1,ots,not checked,-,Adafruit 6357,-,yes,ECM-0005,BOM line,old ref B10
+19,"Magnet, 1/4 in OD x 1/4 in thick, diametrically magnetized",1,ots,not checked,-,McMaster-Carr 5862K213,-,yes,HWX-0005,BOM line,old ref B11
+20,"Microswitch, SS-5T, pin plunger, quick-connect tabs",1,ots,not checked,-,Aratas (Omron) SS-5T,-,yes,ECX-0002,BOM line,old ref B12
+21,"DC barrel jack, panel mount, 5.5 x 2.1 mm",1,ots,not checked,-,Tensility 10-03609,-,yes,ECJ-0004,BOM line,old ref B13
+22,"Rocker switch, SPST, 10 A 125 V, snap-in",1,ots,not checked,-,Adam Tech SW-R2-1A-F-1-0,-,yes,ECX-0003,BOM line,old ref B14
+23,RJ45 panel coupler,1,ots,not checked,-,Amphenol LTW RCP-5SPFFH-SCU7001,-,yes,ECJ-0005,BOM line,old ref B15
+24,USB-C F-F panel coupler,1,ots,not checked,-,-,-,yes,ECJ new,"not needed: CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it coul",old ref B16
+25,"Wall adapter, 12 V 3 A, LPS, 5.5 x 2.1 mm centre positive",1,ots,not checked,-,MEAN WELL GST36U12-P1J,-,yes,ECP-0004,BOM line,old ref B18
+26,"Adapter board, Qwiic pHAT v2.0 for Raspberry Pi",1,ots,not checked,-,SparkFun DEV-15945,-,yes,ECM-0007,BOM line,old ref B19
+27,"Active cooler, Raspberry Pi 5",1,ots,not checked,-,Raspberry Pi SC1148,-,yes,ECF-0001,BOM line,old ref B20
+28,"Dust cap, USB-C",1,ots,not checked,-,-,-,yes,ECJ new,"not needed: CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A port, so it coul",old ref B21
+29,"Cable, Qwiic, 200 mm",1,ots,not checked,-,-,-,yes,ECW new,not needed: kc 2026-12-10: the 100 mm cable (ECW-0001) is long enough; the line below covers it,old ref W5
+30,"Patch cable, Cat6, 15 cm",1,ots,not checked,-,Tripp Lite N201-06N-BK,-,yes,ECW-0003,BOM line,old ref W8
+31,"Cable, USB-C to USB-A, 15 to 20 cm",1,ots,not checked,-,-,-,yes,ECW new,not needed: ghost design; CONFIRM part; kc 2026-12-08: no USB-C service port (it went to a Pi USB-A po,old ref W9
+32,"Heat-set insert, M6",8,ots,not checked,-,McMaster-Carr 94180A371,-,yes,HWN-0011,BOM line,old ref H1
+33,"Heat-set insert, M4",11,ots,not checked,-,E-Z LOK TH-M40-SV,-,yes,HWN-0009,BOM line,old ref H2
+34,"Heat-set insert, M3",14,ots,not checked,-,E-Z LOK TH-M30-SV,-,yes,HWN-0008,BOM line,old ref H3
+35,"Heat-set insert, M2.5",8,ots,not checked,-,McMaster-Carr 94180A321,-,yes,HWN-0007,BOM line,old ref H4
+36,"Screw, M4 x 10 mm, flat head",12,ots,not checked,-,-,-,yes,HWB-0017,BOM line,old ref F2
+37,"Standoff, M4 x 40 mm, female-female, 8 mm hex, aluminum",0,ots,not checked,-,McMaster-Carr 95947A549,-,yes,HWS-0004,"not needed: Dropped by the 3-stack layout (kc 2026-12-09, design notes): HWS-0005 is the lower standof",old ref F3a
+38,"Standoff, M4 x 40 mm, male-female, 8 mm hex, aluminum",3,ots,not checked,-,McMaster-Carr 98952A448,-,yes,HWS-0002,BOM line,old ref F3b
+39,"Screw, M3 x 20 mm, flat head",2,ots,not checked,-,-,-,yes,HWB-0009,BOM line,old ref F4
+40,"Screw, M3 x 10 mm, flat head",8,ots,not checked,-,-,-,yes,HWB-0007,BOM line,old ref F5
+41,"Screw, M2.5 x 6 mm, pan head",4,ots,not checked,-,-,-,yes,HWB-0003,BOM line,old ref F7
+42,"Screw, M2.5 x 8 mm, pan head",4,ots,not checked,-,McMaster-Carr 92000A105,-,yes,HWB-0037,BOM line,old ref F8
+43,"Screw, M3 x 6 mm, flat head",6,ots,not checked,-,McMaster-Carr 92125A126,-,yes,HWB-0006,BOM line,old ref F13
+44,"Screw, M2 x 6 mm, socket head cap",2,ots,not checked,-,McMaster-Carr 91292A831,-,yes,HWB-0001,BOM line,old ref F9
+45,"Screw, M2 x 10 mm, socket head cap",2,ots,not checked,-,McMaster-Carr 91292A833,-,yes,HWB-0002,BOM line,old ref F10
+46,"Hex nut, M2",2,ots,not checked,-,McMaster-Carr 91828A111,-,yes,HWN-0001,BOM line,old ref F11
+47,"Quick-connect receptacle, 2.8 x 0.5 mm (0.110 in), fully insulated",2,ots,not checked,-,KS Terminals FDFNY1-110(5)A,-,yes,ECJ-0003,BOM line,old ref C1
+48,"Fork terminal, insulated, 22-18 AWG, #6 (M3) stud",6,ots,not checked,-,Molex 19131-0042,-,yes,ECJ-0009,BOM line,old ref C2
+49,"Ferrule, 0.5 mm2",3,ots,not checked,-,Phoenix Contact 3201369,-,yes,ECJ-0001,BOM line,old ref C3
+50,"Ferrule, 0.25 mm2",5,ots,not checked,-,Phoenix Contact 3203024,-,yes,ECJ-0002,BOM line,old ref C4
+51,"Jumper wire, 0.1 in, female-female, 6 in",2,ots,not checked,-,SparkFun PRT-12796,-,yes,ECW-0005,BOM line,old ref C5
+52,"Heat-shrink, assorted",as needed,ots,not checked,-,-,-,yes,-,consumable: listed under Before you start in the build document,old ref C6
+53,"Hookup wire, 20 / 22 / 24 AWG",as needed,ots,not checked,-,-,-,yes,-,consumable: listed under Before you start in the build document,old ref C7
+54,"M6 x 15 screw + T-nut, base to frame",4,unknown,not checked,-,-,-,yes,-,"not needed: frame is out of scope: installation hardware, not a base BOM line",old ref F1
+55,"Well plate tray stack, 5 trays, 50 mm pitch",8,custom,not checked,-,-,-,yes,PST-0007,make file,old ref B1
+56,Rail adapter,3,custom,not checked,-,-,-,yes,PST-0008,make file,old ref B5
+57,"Extrusion, 25 mm square, 2 ft, black anodized",1,ots,not checked,-,McMaster-Carr 4633N13,-,yes,HWX-0007,BOM line,old ref A8
+58,"DIN 3 rail, 600 mm",4,ots,not checked,-,McMaster-Carr 8961K96,-,yes,HWX-0002,BOM line,old ref A7
+59,"Corner bracket, extended, 25 mm rail, black, 2 holes per leg",4,ots,not checked,-,McMaster-Carr 4844N122,-,yes,HWX-0008,BOM line,old ref A6
+60,"Coupling nut, M6, 18 mm",80,ots,not checked,-,McMaster-Carr 93590A106,-,yes,HWN-0013,BOM line,old ref A9
+61,"Screw, M6 x 10 mm, flat head",24,ots,not checked,-,McMaster-Carr 92125A234,-,yes,HWB-0028,BOM line,old ref A12
+62,"Screw, M6 x 10 mm, button head",80,ots,not checked,-,McMaster-Carr 92095A224,-,yes,HWB-0032,BOM line,old ref A13
+63,"Screw, M6 x 15 mm, button head",12,ots,not checked,-,McMaster-Carr 92095A128,-,yes,HWB-0033,BOM line,old ref A11
+64,"Spacer, M6, 1/4 in, nylon",12,ots,not checked,-,McMaster-Carr 94639A569,-,yes,HWS-0003,BOM line,old ref A10
+65,"Heat-set insert, M6",12,ots,not checked,-,McMaster-Carr 94180A371,-,yes,HWN-0011,BOM line,old ref A17
+66,"Threadlocker, Loctite 243",1,ots,not checked,-,McMaster-Carr 91458A115,-,yes,HWA-0001,BOM line,old ref A16
+67,Regrip plate,2,unknown,not checked,-,-,-,yes,-,"not needed: Rev A regrip tray: not the hub lip ring (that is on every build, DR-001 D5). Not in the de",old ref B6
+68,"Top bearing, M6-M8 adapter, M8 screw, igus bearings",,unknown,not checked,-,-,-,yes,-,"not needed: Not in this release. Needed next, for the frame in another lab: FI-005",old ref B7 A14 A15 A18
+69,M4 screws and standoffs,,unknown,not checked,-,-,-,yes,-,not needed: Rev A Dynamixel base hardware; not in the v3 base or the tower,old ref A1-A5

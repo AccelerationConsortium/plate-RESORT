@@ -1,5 +1,28 @@
 {
- "note": "Draft source for the PST-A-0001 assembly instruction. Text only: no renders yet, callouts assigned by check_steps.py in order of first use. Quantities are per unit.",
+ "assembly": "PST-A-0001",
+ "rev": "A",
+ "title": "Plate Resort, base and 600 mm tower",
+ "status": "Draft for G2 approval",
+ "note": "Text only: the step renders from the CAD are added before G3. Quantities are per unit. Callouts are the ref column of bom.csv.",
+ "before": {
+  "tools": [
+   "Heat-set insert iron with M2.5, M3, M4 and M6 tips (about 245 C for PETG)",
+   "M2 tap and tap handle",
+   "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1",
+   "Crimp tool for insulated terminals and ferrules (22-18 AWG); wire stripper; flush cutters",
+   "Soldering iron, for the motor controller's terminal blocks and header pins",
+   "Multimeter",
+   "Computer with Raspberry Pi Imager and a microSD card reader"
+  ],
+  "consumables": [
+   "Hookup wire, 20, 22 and 24 AWG",
+   "Heat-shrink, assorted"
+  ],
+  "safety": [
+   "The insert iron and the soldering iron are hot: let parts cool before handling.",
+   "Switch off at the rocker before touching the wiring; keep a hand on it during the first motion tests."
+  ]
+ },
  "wires": [
   {
    "id": "W1",
