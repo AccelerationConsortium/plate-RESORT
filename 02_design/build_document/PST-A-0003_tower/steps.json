@@ -3,7 +3,7 @@
  "rev": "A",
  "title": "Plate Resort tower: 600 mm, 4 columns, 8 tray stacks",
  "status": "Draft for G2 approval",
- "note": "Text only: the step renders from the CAD are added before G3. Quantities are per unit. Callouts are the ref column of bom.csv.",
+ "note": "Pictures are from the CAD; a callout bubble names the BOM line (ref) of a part fitted in that step. Quantities are per unit.",
  "before": {
   "tools": [
    "Heat-set insert iron with M2.5, M3, M4 and M6 tips (about 245 C for PETG)",
@@ -25,7 +25,52 @@
     "PST-0001": 1,
     "HWN-0011": 8
    },
-   "tools": "insert iron"
+   "tools": "insert iron",
+   "img": "pictures/step01.png",
+   "w": 799,
+   "h": 478,
+   "callouts": {
+    "PST-0001": [
+     [
+      398.8,
+      268.4
+     ]
+    ],
+    "HWN-0011": [
+     [
+      270.0,
+      222.8
+     ],
+     [
+      398.8,
+      286.0
+     ],
+     [
+      527.6,
+      222.8
+     ],
+     [
+      398.8,
+      159.6
+     ],
+     [
+      141.2,
+      222.8
+     ],
+     [
+      398.8,
+      350.0
+     ],
+     [
+      656.4,
+      222.8
+     ],
+     [
+      398.8,
+      96.4
+     ]
+    ]
+   }
   },
   {
    "asm": "tower",
@@ -35,7 +80,36 @@
     "PST-0008": 1,
     "HWN-0011": 4
    },
-   "tools": "insert iron"
+   "tools": "insert iron",
+   "img": "pictures/step02.png",
+   "w": 581,
+   "h": 401,
+   "callouts": {
+    "PST-0008": [
+     [
+      289.8,
+      200.4
+     ]
+    ],
+    "HWN-0011": [
+     [
+      118.6,
+      284.4
+     ],
+     [
+      118.6,
+      116.4
+     ],
+     [
+      461.0,
+      116.4
+     ],
+     [
+      461.0,
+      284.4
+     ]
+    ]
+   }
   },
   {
    "asm": "tower",
@@ -53,7 +127,62 @@
    "notes": [
     "Threadlocker on each button head.",
     "Head on the back of the rail."
-   ]
+   ],
+   "img": "pictures/step03.png",
+   "w": 115,
+   "h": 770,
+   "callouts": {
+    "HWX-0002": [
+     [
+      68.2,
+      384.8
+     ]
+    ],
+    "HWN-0013": [
+     [
+      70.6,
+      706.4
+     ],
+     [
+      70.6,
+      676.8
+     ],
+     [
+      70.6,
+      468.0
+     ],
+     [
+      70.6,
+      438.4
+     ],
+     [
+      70.6,
+      408.8
+     ]
+    ],
+    "HWB-0032": [
+     [
+      67.4,
+      704.0
+     ],
+     [
+      67.4,
+      674.4
+     ],
+     [
+      67.4,
+      466.4
+     ],
+     [
+      67.4,
+      436.8
+     ],
+     [
+      67.4,
+      407.2
+     ]
+    ]
+   }
   },
   {
    "asm": "tower",
@@ -66,7 +195,68 @@
    "tools": "hex",
    "notes": [
     "Slide all 20 nuts in from the ends first: 12 for the adapters, 8 for the brackets."
-   ]
+   ],
+   "img": "pictures/step04.png",
+   "w": 165,
+   "h": 669,
+   "callouts": {
+    "HWX-0007": [
+     [
+      81.8,
+      336.4
+     ]
+    ],
+    "HWN-0015": [
+     [
+      92.2,
+      625.2
+     ],
+     [
+      92.2,
+      600.4
+     ],
+     [
+      81.8,
+      620.4
+     ],
+     [
+      81.8,
+      595.6
+     ]
+    ],
+    "PST-0008": [
+     [
+      81.8,
+      520.4
+     ],
+     [
+      81.8,
+      125.2
+     ],
+     [
+      81.8,
+      322.8
+     ]
+    ],
+    "HWB-0031": [
+     [
+      61.0,
+      520.4
+     ],
+     [
+      81.8,
+      530.8
+     ],
+     [
+      102.6,
+      520.4
+     ],
+     [
+      81.8,
+      510.8
+     ]
+    ]
+   }
   },
   {
    "asm": "tower",
@@ -75,7 +265,96 @@
     "HWX-0008": 4,
     "HWB-0032": 16
    },
-   "tools": "hex"
+   "tools": "hex",
+   "img": "pictures/step05.png",
+   "w": 207,
+   "h": 690,
+   "callouts": {
+    "HWX-0008": [
+     [
+      143.6,
+      589.4
+     ],
+     [
+      102.8,
+      569.4
+     ],
+     [
+      62.0,
+      589.4
+     ],
+     [
+      102.8,
+      610.2
+     ]
+    ],
+    "HWB-0032": [
+     [
+      130.0,
+      612.6
+     ],
+     [
+      157.2,
+      612.6
+     ],
+     [
+      117.2,
+      601.4
+     ],
+     [
+      117.2,
+      578.2
+     ],
+     [
+      102.8,
+      599.8
+     ],
+     [
+      102.8,
+      586.2
+     ],
+     [
+      102.8,
+      594.2
+     ],
+     [
+      102.8,
+      571.0
+     ],
+     [
+      75.6,
+      612.6
+     ],
+     [
+      48.4,
+      612.6
+     ],
+     [
+      88.4,
+      601.4
+     ],
+     [
+      88.4,
+      578.2
+     ],
+     [
+      102.8,
+      626.2
+     ],
+     [
+      102.8,
+      639.8
+     ],
+     [
+      102.8,
+      608.6
+     ],
+     [
+      102.8,
+      584.6
+     ]
+    ]
+   }
   },
   {
    "asm": "tower",
@@ -87,7 +366,66 @@
    "tools": "hex",
    "notes": [
     "One spacer between adapter and rail at each screw."
-   ]
+   ],
+   "img": "pictures/step06.png",
+   "w": 207,
+   "h": 699,
+   "callouts": {
+    "HWX-0002": [
+     [
+      149.2,
+      316.2
+     ],
+     [
+      56.4,
+      361.0
+     ],
+     [
+      56.4,
+      316.2
+     ],
+     [
+      149.2,
+      361.0
+     ]
+    ],
+    "HWS-0003": [
+     [
+      62.0,
+      530.6
+     ],
+     [
+      62.0,
+      489.8
+     ],
+     [
+      143.6,
+      489.8
+     ],
+     [
+      143.6,
+      530.6
+     ]
+    ],
+    "HWB-0033": [
+     [
+      63.6,
+      529.8
+     ],
+     [
+      63.6,
+      490.6
+     ],
+     [
+      142.0,
+      490.6
+     ],
+     [
+      142.0,
+      529.8
+     ]
+    ]
+   }
   },
   {
    "asm": "tower",
@@ -99,13 +437,89 @@
    "tools": "hex",
    "notes": [
     "Top, middle and bottom hole of each stack. No threadlocker. Do not over-tighten in PLA."
-   ]
+   ],
+   "img": "pictures/step07.png",
+   "w": 357,
+   "h": 585,
+   "callouts": {
+    "PST-0007": [
+     [
+      256.2,
+      363.6
+     ],
+     [
+      256.2,
+      169.2
+     ],
+     [
+      99.4,
+      441.2
+     ],
+     [
+      99.4,
+      246.0
+     ],
+     [
+      99.4,
+      363.6
+     ],
+     [
+      99.4,
+      169.2
+     ],
+     [
+      256.2,
+      441.2
+     ],
+     [
+      256.2,
+      246.0
+     ]
+    ],
+    "HWB-0028": [
+     [
+      225.0,
+      469.2
+     ],
+     [
+      225.0,
+      294.0
+     ],
+     [
+      225.0,
+      274.8
+     ],
+     [
+      225.0,
+      99.6
+     ],
+     [
+      130.6,
+      515.6
+     ],
+     [
+      130.6,
+      340.4
+     ]
+    ]
+   }
   },
   {
    "asm": "tower",
    "title": "End cap",
    "parts": {
     "HWX-0004": 1
+   },
+   "img": "pictures/step08.png",
+   "w": 357,
+   "h": 585,
+   "callouts": {
+    "HWX-0004": [
+     [
+      177.8,
+      42.8
+     ]
+    ]
    }
   },
   {
@@ -116,7 +530,12 @@
    "notes": [
     "Columns 1 to 4 clockwise seen from above: a label with the column number on the top end of each column's rails.",
     "Each tray: a label on its front lip, column then position from the bottom, e.g. 1-01 to 1-10."
-   ]
+   ],
+   "img": "pictures/step09.png",
+   "w": 357,
+   "h": 585,
+   "callouts": {}
   }
- ]
+ ],
+ "cover": "pictures/cover.png"
 }

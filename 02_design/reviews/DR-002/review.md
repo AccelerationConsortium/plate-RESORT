@@ -31,7 +31,7 @@ their quantities.
 | PST-A-0003 Tower | `PST-A-0003_tower/` | 8 steps | 16 | 3 parts | P1, P2 |
 | PST-A-0001 Plate Resort | `PST-A-0001_plate_resort/` | 4 steps: base and tower, frame, bearings, tower on the base | 9 (2 are the sub-assemblies) | 1 part | F1, F2, T1 to T13 |
 
-Each folder has the instruction (text only), A01 assembly BOM, A02 make files, A03 checks and
+Each folder has the instruction (CAD picture per step, with callouts), A01 assembly BOM, A02 make files, A03 checks and
 A04 traveller. The top folder also has the purchasing BOM, `PST-A-0001-A01_bom_flat_rev_A.csv`:
 76 lines for one unit, with where each is used; it matches the earlier single BOM line for line.
 Also: the operating and service guide outline (`04_user_documents/`) and the as-found inventory
@@ -56,7 +56,7 @@ Base PST-A-0002 v5. The tower PST-A-0003 and the top assembly PST-A-0001 are v1.
 ## Decisions (pre-filled)
 | # | Decision | Recommendation | Reason |
 |---|---|---|---|
-| D1 | Instruction without CAD renders | Approve for build as text; renders added before G3 | kc builds the first unit; renders change no part or quantity |
+| D1 | Instruction pictures | Added before approval at kc's request (2026-12-12): one CAD picture per step with callouts | Parts gallery and the CAD access and routing checks still to do, before G3 |
 | D2 | Top assembly STEP and reference update | Done before the milestones are marked, when Fusion is free | The top assembly is heavy and Fusion is shared with another session today |
 | D3 | Order | Place the 20 lines in the carts as they stand: Mouser 10, DigiKey 3, McMaster 8 | BOM check passes; the rest is lab stock |
 | D4 | Print materials | PETG for the base parts, hub, adapters and lip ring; PLA for the trays | Design notes (kc, 2026-12-10); settings recorded at G3 with the parts that pass |
@@ -69,7 +69,7 @@ Base PST-A-0002 v5. The tower PST-A-0003 and the top assembly PST-A-0001 are v1.
 | Every risk control in the design? | Yes, in the BOM, steps, A03 or guide; RISK-005's homing limit is a software item (above) |
 | Every part has a supplier and stock? | Yes; BME280 on backorder at Mouser; the motor ECA-0001 is discontinued and comes from lab stock (RISK-009) |
 | Anything new or unproven? | The base was built and brought up 2026-12-02; new since: standoff stacks, lip ring, rail adapters, BME280 position. Hub sag by FEA (REQ-002); tray droop by FEA in PETG, trays now PLA (T8 measures it) |
-| Buildable from the package alone? | Yes for the parts, wiring and order; pictures come before G3 (D1) |
+| Buildable from the package alone? | Yes: parts, wiring, order and a picture per step (D1) |
 | Guide: purpose, limits, warnings, service access? | Outline: every risk with a label or instruction control is in section 3 |
 | Independent review findings dispositioned? | 10 open, awaiting kc (below) |
 | Adopted design: every inventory line ends somewhere? | Yes (`inventory.csv`); the unit itself was not checked line by line |

@@ -9,7 +9,8 @@ sub-assembly is one line), wiring.csv if it has wires, inspection_checks.csv (A0
 (CAD exports and their README). The script stops if the steps do not use every BOM line at its
 quantity. It also writes the top assembly's purchasing BOM (A01 flat): every part of one unit,
 multiplied through the sub-assemblies.
-Text only for now: the step renders from the CAD are added before G3.
+Pictures: pictures/stepNN.png per step and pictures/cover.png, captured from the CAD by the scripts in
+capture/; each step's callouts (part number -> points on its picture) are in steps.json.
 """
 import csv
 import html
@@ -71,7 +72,44 @@ td,th{border:1px solid #bbb;padding:3px 5px;vertical-align:top;text-align:left}t
 .bdg{color:#fff;border-radius:3px;padding:1px 5px;font-weight:600;font-size:9.5pt}
 .step{page-break-inside:avoid;border:1px solid #999;border-radius:4px;padding:6px 10px;margin:8px 0}
 .n{font-size:18pt;font-weight:700;margin-right:8px}.note{color:#444;font-size:9.5pt}
-.tb td{border:none;padding:1px 8px 1px 0}.gap{color:#a00}"""
+.tb td{border:none;padding:1px 8px 1px 0}.gap{color:#a00}
+.fig{display:block;width:100%;max-height:105mm;margin:6px 0}.cover{display:block;width:100%;max-height:150mm;margin:10px 0}"""
+
+
+def figure(s):
+    """Step picture with callout bubbles in side margins, leaders to each point of the part."""
+    if not s.get("img"):
+        return ""
+    w, h, pad, r = s["w"], s["h"], 130, 26
+    sides = {"L": [], "R": []}
+    for pn, pts in s.get("callouts", {}).items():
+        if pn not in by_pn or not pts:
+            continue
+        mx = sum(p[0] for p in pts) / len(pts)
+        my = sum(p[1] for p in pts) / len(pts)
+        sides["L" if mx < w / 2 else "R"].append([my, pn, pts])
+    g = [f'<image href="{e(s["img"])}" x="0" y="0" width="{w}" height="{h}"/>']
+    for side, items in sides.items():
+        items.sort()
+        gap = 2 * r + 12
+        for i, it in enumerate(items):
+            it[0] = max(it[0], r + 4, items[i - 1][0] + gap if i else 0)
+        over = items[-1][0] - (h - r - 4) if items else 0
+        if over > 0:
+            for it in items:
+                it[0] -= over
+        bx = -pad / 2 if side == "L" else w + pad / 2
+        for by, pn, pts in items:
+            ref = by_pn[pn]["ref"]
+            col = COLOUR[ref[0]]
+            for x, y in pts:
+                ex = bx + (r if side == "L" else -r)
+                g.append(f'<line x1="{ex:.0f}" y1="{by:.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="{col}" stroke-width="3"/>'
+                         f'<circle cx="{x:.0f}" cy="{y:.0f}" r="6" fill="{col}"/>')
+            g.append(f'<circle cx="{bx:.0f}" cy="{by:.0f}" r="{r}" fill="{col}"/>'
+                     f'<text x="{bx:.0f}" y="{by + 8:.0f}" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">{e(ref)}</text>')
+    return (f'<svg class="fig" viewBox="{-pad} 0 {w + 2 * pad} {h}" preserveAspectRatio="xMidYMid meet" '
+            f'xmlns="http://www.w3.org/2000/svg">{"".join(g)}</svg>')
 
 
 def page(title, body):
@@ -86,6 +124,8 @@ def title_block(doc_no, name):
 
 def instructions():
     b = [title_block(f"{PN}", "Assembly instruction")]
+    if data.get("cover"):
+        b.append(f"<img class='cover' src='{e(data['cover'])}' alt='{e(TITLE)}'>")
     b.append(f"<p class='note'>{e(data['note'])}</p>")
     b.append("<h2>Appendices</h2><table><tr><th>Appendix</th><th>File</th></tr>" + "".join(
         f"<tr><td>{a}</td><td>{f}</td></tr>" for a, f in [
@@ -129,6 +169,7 @@ def instructions():
                  + (f"<br>Also: {shared}" if shared else "")
                  + (f"<br>Wires: {', '.join(s['wires'])}" if s.get("wires") else "")
                  + (f"<br>Tools: {e(s['tools'])}" if s.get("tools") else "")
+                 + figure(s)
                  + "".join(f"<div class='note'>{e(n)}</div>" for n in s.get("notes", [])) + "</div>")
     return page(f"{PN} assembly instruction", "".join(b))
 

@@ -3,7 +3,7 @@
  "rev": "A",
  "title": "Plate Resort base: turntable drive, electronics and power",
  "status": "Draft for G2 approval",
- "note": "Text only: the step renders from the CAD are added before G3. Quantities are per unit. Callouts are the ref column of bom.csv.",
+ "note": "Pictures are from the CAD; a callout bubble names the BOM line (ref) of a part fitted in that step. Quantities are per unit.",
  "before": {
   "tools": [
    "Heat-set insert iron with M2.5, M3, M4 and M6 tips (about 245 C for PETG)",
@@ -96,7 +96,36 @@
     "PST-0002": 1,
     "HWN-0009": 4
    },
-   "tools": "insert iron"
+   "tools": "insert iron",
+   "img": "pictures/step01.png",
+   "w": 777,
+   "h": 586,
+   "callouts": {
+    "PST-0002": [
+     [
+      387.8,
+      290.4
+     ]
+    ],
+    "HWN-0009": [
+     [
+      104.6,
+      364.8
+     ],
+     [
+      671.0,
+      364.8
+     ],
+     [
+      387.8,
+      504.8
+     ],
+     [
+      387.8,
+      225.6
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -109,7 +138,54 @@
    "tools": "insert iron",
    "notes": [
     "M4 from below, M3 in the top bosses."
-   ]
+   ],
+   "img": "pictures/step02.png",
+   "w": 758,
+   "h": 618,
+   "callouts": {
+    "PST-0004": [
+     [
+      358.8,
+      318.4
+     ]
+    ],
+    "HWN-0009": [
+     [
+      47.6,
+      399.2
+     ],
+     [
+      708.4,
+      425.6
+     ],
+     [
+      351.6,
+      249.6
+     ],
+     [
+      405.2,
+      574.4
+     ]
+    ],
+    "HWN-0008": [
+     [
+      351.6,
+      41.6
+     ],
+     [
+      47.6,
+      191.2
+     ],
+     [
+      708.4,
+      217.6
+     ],
+     [
+      405.2,
+      366.4
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -121,7 +197,52 @@
    "tools": "insert iron",
    "notes": [
     "2 for the limit switch mount, 6 for the lip ring."
-   ]
+   ],
+   "img": "pictures/step03.png",
+   "w": 831,
+   "h": 452,
+   "callouts": {
+    "PST-0003": [
+     [
+      392.8,
+      236.4
+     ]
+    ],
+    "HWN-0008": [
+     [
+      492.0,
+      135.6
+     ],
+     [
+      590.4,
+      184.4
+     ],
+     [
+      692.8,
+      259.6
+     ],
+     [
+      618.4,
+      122.0
+     ],
+     [
+      340.0,
+      85.2
+     ],
+     [
+      136.0,
+      186.0
+     ],
+     [
+      210.4,
+      322.8
+     ],
+     [
+      488.8,
+      359.6
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -136,7 +257,60 @@
    "notes": [
     "Tap the 2 controller bosses M2, 6 mm deep.",
     "3 M4 inserts in the raised pads take the standoff studs."
-   ]
+   ],
+   "img": "pictures/step04.png",
+   "w": 1085,
+   "h": 576,
+   "callouts": {
+    "PST-0005": [
+     [
+      541.8,
+      276.4
+     ]
+    ],
+    "HWN-0007": [
+     [
+      635.4,
+      289.2
+     ],
+     [
+      502.6,
+      354.8
+     ],
+     [
+      615.4,
+      410.0
+     ],
+     [
+      748.2,
+      344.4
+     ]
+    ],
+    "HWN-0008": [
+     [
+      633.8,
+      205.2
+     ],
+     [
+      633.8,
+      250.8
+     ]
+    ],
+    "HWN-0009": [
+     [
+      693.0,
+      197.2
+     ],
+     [
+      482.6,
+      373.2
+     ],
+     [
+      335.4,
+      301.2
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -148,7 +322,36 @@
    "tools": "insert iron",
    "notes": [
     "Press in from the back."
-   ]
+   ],
+   "img": "pictures/step05.png",
+   "w": 1111,
+   "h": 650,
+   "callouts": {
+    "PST-0006": [
+     [
+      554.8,
+      339.4
+     ]
+    ],
+    "HWN-0007": [
+     [
+      346.0,
+      289.0
+     ],
+     [
+      763.6,
+      336.2
+     ],
+     [
+      506.8,
+      209.8
+     ],
+     [
+      602.8,
+      415.4
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -163,6 +366,23 @@
    ],
    "shared": {
     "HWA-0002": 1
+   },
+   "img": "pictures/step06.png",
+   "w": 364,
+   "h": 620,
+   "callouts": {
+    "ECA-0001": [
+     [
+      150.8,
+      264.8
+     ]
+    ],
+    "HWX-0005": [
+     [
+      186.8,
+      534.4
+     ]
+    ]
    }
   },
   {
@@ -177,7 +397,52 @@
    "notes": [
     "Mount replaces one diagonal pair of the motor's rear screws.",
     "AS5600 board chip side toward the magnet."
-   ]
+   ],
+   "img": "pictures/step07.png",
+   "w": 368,
+   "h": 635,
+   "callouts": {
+    "PST-0006": [
+     [
+      183.2,
+      524.8
+     ]
+    ],
+    "HWB-0009": [
+     [
+      183.2,
+      420.0
+     ],
+     [
+      183.2,
+      536.0
+     ]
+    ],
+    "ECM-0005": [
+     [
+      183.2,
+      537.6
+     ]
+    ],
+    "HWB-0037": [
+     [
+      120.0,
+      545.6
+     ],
+     [
+      245.6,
+      531.2
+     ],
+     [
+      168.8,
+      569.6
+     ],
+     [
+      197.6,
+      508.0
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -191,6 +456,17 @@
    ],
    "shared": {
     "HWT-0001": 1
+   },
+   "img": "pictures/step08.png",
+   "w": 368,
+   "h": 638,
+   "callouts": {
+    "ECS-0001": [
+     [
+      148.8,
+      290.6
+     ]
+    ]
    }
   },
   {
@@ -203,7 +479,36 @@
    "tools": "hex",
    "notes": [
     "Clamp the coupling hub on the 8 mm shaft."
-   ]
+   ],
+   "img": "pictures/step09.png",
+   "w": 445,
+   "h": 624,
+   "callouts": {
+    "HWB-0017": [
+     [
+      276.2,
+      191.0
+     ],
+     [
+      276.2,
+      244.6
+     ],
+     [
+      167.4,
+      191.0
+     ],
+     [
+      167.4,
+      244.6
+     ]
+    ],
+    "HWM-0001": [
+     [
+      221.8,
+      152.6
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -211,7 +516,36 @@
    "parts": {
     "HWB-0017": 4
    },
-   "tools": "hex"
+   "tools": "hex",
+   "img": "pictures/step10.png",
+   "w": 679,
+   "h": 448,
+   "callouts": {
+    "PST-0003": [
+     [
+      321.8,
+      178.6
+     ]
+    ],
+    "HWB-0017": [
+     [
+      241.0,
+      181.8
+     ],
+     [
+      437.0,
+      181.8
+     ],
+     [
+      339.4,
+      230.6
+     ],
+     [
+      339.4,
+      133.8
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -227,7 +561,54 @@
    "notes": [
     "Nuts slide in the mount's channel.",
     "Fit wire W5 to the switch tabs first."
-   ]
+   ],
+   "img": "pictures/step11.png",
+   "w": 679,
+   "h": 447,
+   "callouts": {
+    "PST-0010": [
+     [
+      441.8,
+      101.2
+     ]
+    ],
+    "ECX-0002": [
+     [
+      448.2,
+      87.6
+     ]
+    ],
+    "HWB-0002": [
+     [
+      455.4,
+      90.8
+     ],
+     [
+      437.0,
+      82.0
+     ]
+    ],
+    "HWN-0001": [
+     [
+      446.6,
+      95.6
+     ],
+     [
+      427.4,
+      86.0
+     ]
+    ],
+    "HWB-0007": [
+     [
+      401.8,
+      112.4
+     ],
+     [
+      481.0,
+      151.6
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -242,7 +623,44 @@
    "notes": [
     "Converter screws go up through the floor.",
     "Controller: terminal blocks and header pins soldered on first."
-   ]
+   ],
+   "img": "pictures/step12.png",
+   "w": 1085,
+   "h": 576,
+   "callouts": {
+    "ECP-0002": [
+     [
+      396.2,
+      173.6
+     ]
+    ],
+    "HWB-0007": [
+     [
+      441.0,
+      197.6
+     ],
+     [
+      314.6,
+      260.0
+     ]
+    ],
+    "ECM-0008": [
+     [
+      389.8,
+      319.2
+     ]
+    ],
+    "HWB-0001": [
+     [
+      434.6,
+      314.4
+     ],
+     [
+      336.2,
+      348.8
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -258,7 +676,36 @@
    "notes": [
     "Card flashed before fitting (software appendix).",
     "Check the pHAT clears the cooler."
-   ]
+   ],
+   "img": "pictures/step13.png",
+   "w": 1085,
+   "h": 576,
+   "callouts": {
+    "ECM-0006": [
+     [
+      653.8,
+      310.4
+     ]
+    ],
+    "HWB-0003": [
+     [
+      635.4,
+      287.2
+     ],
+     [
+      502.6,
+      352.8
+     ],
+     [
+      615.4,
+      408.0
+     ],
+     [
+      748.2,
+      342.4
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -270,7 +717,28 @@
    "tools": "hex",
    "notes": [
     "Sensor side up."
-   ]
+   ],
+   "img": "pictures/step14.png",
+   "w": 1085,
+   "h": 576,
+   "callouts": {
+    "ECM-0001": [
+     [
+      633.8,
+      216.0
+     ]
+    ],
+    "HWB-0011": [
+     [
+      633.8,
+      201.6
+     ],
+     [
+      633.8,
+      247.2
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -281,7 +749,40 @@
    },
    "notes": [
     "Lower standoff into the floor pad insert, upper standoff into it."
-   ]
+   ],
+   "img": "pictures/step15.png",
+   "w": 987,
+   "h": 573,
+   "callouts": {
+    "HWS-0005": [
+     [
+      629.6,
+      189.0
+     ],
+     [
+      438.4,
+      348.2
+     ],
+     [
+      305.6,
+      283.4
+     ]
+    ],
+    "HWS-0002": [
+     [
+      629.6,
+      93.0
+     ],
+     [
+      438.4,
+      252.2
+     ],
+     [
+      305.6,
+      187.4
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -299,7 +800,36 @@
    "wires": [
     "W1",
     "W2"
-   ]
+   ],
+   "img": "pictures/step16.png",
+   "w": 815,
+   "h": 592,
+   "callouts": {
+    "ECX-0003": [
+     [
+      689.4,
+      357.6
+     ]
+    ],
+    "ECJ-0004": [
+     [
+      611.8,
+      378.4
+     ]
+    ],
+    "ECJ-0005": [
+     [
+      468.6,
+      417.6
+     ]
+    ],
+    "ECJ-0006": [
+     [
+      552.6,
+      400.0
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -310,7 +840,36 @@
    "tools": "hex",
    "notes": [
     "Screws up through the floor."
-   ]
+   ],
+   "img": "pictures/step17.png",
+   "w": 987,
+   "h": 663,
+   "callouts": {
+    "PST-0004": [
+     [
+      474.4,
+      280.6
+     ]
+    ],
+    "HWB-0017": [
+     [
+      185.6,
+      407.0
+     ],
+     [
+      800.0,
+      382.2
+     ],
+     [
+      468.0,
+      546.2
+     ],
+     [
+      517.6,
+      243.8
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -328,7 +887,30 @@
    "notes": [
     "With the deck beside the shell on its cables: motor leads (W6) and the thermal protector into W3.",
     "Before power: check 12 V polarity at the converter and the controller (P5). Then power from the adapter, rocker on, and trim the 5 V output to 5.1 V at the pHAT (P6). Rocker off."
-   ]
+   ],
+   "img": "pictures/step18.png",
+   "w": 987,
+   "h": 663,
+   "callouts": {
+    "ECW-0003": [
+     [
+      760.8,
+      238.2
+     ]
+    ],
+    "ECW-0004": [
+     [
+      354.4,
+      428.6
+     ]
+    ],
+    "ECP-0004": [
+     [
+      650.4,
+      185.4
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -345,7 +927,60 @@
    ],
    "wires": [
     "W5"
-   ]
+   ],
+   "img": "pictures/step19.png",
+   "w": 895,
+   "h": 617,
+   "callouts": {
+    "PST-0003": [
+     [
+      430.0,
+      185.8
+     ]
+    ],
+    "HWB-0007": [
+     [
+      424.4,
+      45.8
+     ],
+     [
+      724.4,
+      193.8
+     ],
+     [
+      169.2,
+      171.4
+     ],
+     [
+      469.2,
+      318.6
+     ]
+    ],
+    "HWB-0018": [
+     [
+      570.8,
+      126.6
+     ],
+     [
+      398.0,
+      270.6
+     ],
+     [
+      278.0,
+      211.4
+     ]
+    ],
+    "ECW-0001": [
+     [
+      446.8,
+      365.0
+     ],
+     [
+      522.0,
+      317.8
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -357,7 +992,18 @@
    "notes": [
     "Shorting plug (W7) in the E-stop socket, or the E-stop.",
     "Load the saved Tic settings file and run bringup.py settings (P8)."
-   ]
+   ],
+   "img": "pictures/step20.png",
+   "w": 996,
+   "h": 613,
+   "callouts": {
+    "ECJ-0007": [
+     [
+      625.6,
+      372.4
+     ]
+    ]
+   }
   },
   {
    "asm": "base",
@@ -368,7 +1014,12 @@
     "Serial number (SOP-002 format, e.g. PST-A-0001-261215A) on the back of the shell, beside the panel.",
     "Beside the barrel jack: \"12 V only: use the supplied adapter\".",
     "Clean the surface with isopropyl alcohol first; press down for a few seconds."
-   ]
+   ],
+   "img": "pictures/step21.png",
+   "w": 996,
+   "h": 613,
+   "callouts": {}
   }
- ]
+ ],
+ "cover": "pictures/cover.png"
 }

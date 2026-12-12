@@ -24,6 +24,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   thermal protector: raise the limit for parts on the motor to 70 C or a 60 C protector, and
   confirm its DC rating); BME280 to the DigiKey cart; then kc's G2 approval and the order; top
   assembly references and STEP; milestones.
+- **Pictures (kc: before G2 approval):** every step of the three instructions has a CAD picture with
+  callout bubbles by BOM ref, and each document has a cover picture. Captured from base, tower and
+  top (latest versions) by scripts kept in `02_design/build_document/capture/`; designs closed
+  without saving (visibility only). Not done from the skill: parts gallery, separate wire
+  pictures, the CAD access and routing checks. Ghost parts point at the part they sit on.
+- **Next:** kc reviews the pictures and marks corrections; then the G2 approval.
 - **Next pooled order (kc, 2026-12-12):** test E-stop: a second M12 plug (ECJ-0007) and a cheap
   normally closed pushbutton on a short 2-core cable. Not on the December order; the shorting
   plug can test REQ-012 until then.

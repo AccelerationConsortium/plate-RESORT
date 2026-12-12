@@ -3,7 +3,7 @@
  "rev": "A",
  "title": "Plate Resort: base and tower, fitted on the frame",
  "status": "Draft for G2 approval",
- "note": "Text only: the step renders from the CAD are added before G3. Quantities are per unit. Callouts are the ref column of bom.csv.",
+ "note": "Pictures are from the CAD; a callout bubble names the BOM line (ref) of a part fitted in that step. Quantities are per unit.",
  "before": {
   "tools": [
    "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1"
@@ -26,7 +26,24 @@
    "tools": "",
    "notes": [
     "Built from their own instructions, PST-A-0002 and PST-A-0003."
-   ]
+   ],
+   "img": "pictures/step01.png",
+   "w": 323,
+   "h": 642,
+   "callouts": {
+    "PST-A-0002": [
+     [
+      156.0,
+      525.6
+     ]
+    ],
+    "PST-A-0003": [
+     [
+      230.4,
+      326.4
+     ]
+    ]
+   }
   },
   {
    "asm": "top",
@@ -37,7 +54,30 @@
    "tools": "hex",
    "notes": [
     "Frame nuts are installation hardware, not on this BOM."
-   ]
+   ],
+   "img": "pictures/step02.png",
+   "w": 873,
+   "h": 602,
+   "callouts": {
+    "HWB-0029": [
+     [
+      790.2,
+      389.8
+     ],
+     [
+      461.4,
+      551.4
+     ],
+     [
+      81.4,
+      364.2
+     ],
+     [
+      410.2,
+      202.6
+     ]
+    ]
+   }
   },
   {
    "asm": "top",
@@ -50,7 +90,40 @@
    },
    "notes": [
     "Washer, needle bearing, washer on the carrier seat."
-   ]
+   ],
+   "img": "pictures/step03.png",
+   "w": 865,
+   "h": 597,
+   "callouts": {
+    "HWM-0006": [
+     [
+      431.8,
+      129.4
+     ]
+    ],
+    "HWM-0004": [
+     [
+      431.8,
+      107.8
+     ],
+     [
+      431.8,
+      116.6
+     ]
+    ],
+    "HWM-0003": [
+     [
+      431.8,
+      112.6
+     ]
+    ],
+    "HWM-0002": [
+     [
+      431.8,
+      109.4
+     ]
+    ]
+   }
   },
   {
    "asm": "top",
@@ -63,7 +136,54 @@
    "notes": [
     "Turn the hub until the coupling drops in.",
     "Set the home offset (REQ-013)."
-   ]
+   ],
+   "img": "pictures/step04.png",
+   "w": 323,
+   "h": 642,
+   "callouts": {
+    "PST-A-0003": [
+     [
+      160.8,
+      472.8
+     ]
+    ],
+    "PST-0009": [
+     [
+      186.4,
+      464.0
+     ],
+     [
+      135.2,
+      488.8
+     ]
+    ],
+    "HWB-0006": [
+     [
+      144.0,
+      460.0
+     ],
+     [
+      224.8,
+      499.2
+     ],
+     [
+      207.2,
+      468.0
+     ],
+     [
+      177.6,
+      522.4
+     ],
+     [
+      96.8,
+      482.4
+     ],
+     [
+      114.4,
+      514.4
+     ]
+    ]
+   }
   },
   {
    "asm": "top",
@@ -73,7 +193,19 @@
    "notes": [
     "Home the tower, then mark the lip ring window that column 1 faces (paint pen dot beside the window). The other window stays unmarked.",
     "Pinch warning on the base below the tower: \"Pinch point: keep hands clear while the tower turns\"."
-   ]
+   ],
+   "img": "pictures/step05.png",
+   "w": 323,
+   "h": 642,
+   "callouts": {
+    "PST-0009": [
+     [
+      186.4,
+      464.0
+     ]
+    ]
+   }
   }
- ]
+ ],
+ "cover": "pictures/cover.png"
 }
