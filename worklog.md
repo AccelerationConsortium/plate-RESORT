@@ -29,6 +29,11 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   top (latest versions) by scripts kept in `02_design/build_document/capture/`; designs closed
   without saving (visibility only). Not done from the skill: parts gallery, separate wire
   pictures, the CAD access and routing checks. Ghost parts point at the part they sit on.
+- **Joints hidden (kc):** each joint in the tower (296), base (90) and top (9) was switched on one
+  by one, so glyphs showed even with the Joints folder off (one on the tower end cap). Hidden and
+  saved: tower v2, base v6, top v2. The top now references base v6 and tower v2 (was v1 and v1);
+  all joints healthy. Tower and top pictures recaptured. 18 joints refuse to hide individually
+  (Fusion error); their folder is off, and nothing shows.
 - **Next:** kc reviews the pictures and marks corrections; then the G2 approval.
 - **Next pooled order (kc, 2026-12-12):** test E-stop: a second M12 plug (ECJ-0007) and a cheap
   normally closed pushbutton on a short 2-core cable. Not on the December order; the shorting
