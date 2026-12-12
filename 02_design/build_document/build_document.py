@@ -73,7 +73,12 @@ td,th{border:1px solid #bbb;padding:3px 5px;vertical-align:top;text-align:left}t
 .step{page-break-inside:avoid;border:1px solid #999;border-radius:4px;padding:6px 10px;margin:8px 0}
 .n{font-size:18pt;font-weight:700;margin-right:8px}.note{color:#444;font-size:9.5pt}
 .tb td{border:none;padding:1px 8px 1px 0}.gap{color:#a00}
-.fig{display:block;width:100%;max-height:105mm;margin:6px 0}.cover{display:block;width:100%;max-height:150mm;margin:10px 0}"""
+.th{width:30mm;text-align:center}.th img{max-width:28mm;max-height:20mm;object-fit:contain}\ntr{page-break-inside:avoid}.fig{display:block;width:100%;max-height:105mm;margin:6px 0}.cover{display:block;max-width:100%;max-height:150mm;width:auto;height:auto;object-fit:contain;margin:10px auto}"""
+
+
+def thumb(pn):
+    p = HERE / "pictures" / "parts" / f"{pn}.png"
+    return f"<img src='pictures/parts/{e(pn)}.png' alt='{e(pn)}'>" if p.exists() else "<span class='note'>no model</span>"
 
 
 def figure(s):
@@ -142,9 +147,9 @@ def instructions():
         rows = [r for r in bom if r["ref"][0] == c]
         if not rows:
             continue
-        b.append(f"<h3>{CLASS[c]}</h3><table><tr><th>Ref</th><th>PN</th><th>Description</th><th>Qty</th></tr>" + "".join(
-            f"<tr><td>{badge(r['internal_pn'])}</td><td>{e(r['internal_pn'])}</td><td>{e(r['description'])}</td><td>{e(r['qty'])}</td></tr>"
-            for r in rows) + "</table>")
+        b.append(f"<h3>{CLASS[c]}</h3><table><tr><th>Ref</th><th>Picture</th><th>PN</th><th>Description</th><th>Qty</th></tr>" + "".join(
+            f"<tr><td>{badge(r['internal_pn'])}</td><td class='th'>{thumb(r['internal_pn'])}</td><td>{e(r['internal_pn'])}</td>"
+            f"<td>{e(r['description'])}</td><td>{e(r['qty'])}</td></tr>" for r in rows) + "</table>")
     if data["wires"] or wiring:
         b.append("<h2>Wires</h2><p>Build these first. Each W is then fitted in the step that names it.</p>")
     for w in data["wires"]:

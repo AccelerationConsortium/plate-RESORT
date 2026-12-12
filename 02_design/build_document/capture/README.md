@@ -16,5 +16,11 @@ first; everything is written there until `post.py` copies it into the build-docu
    the crop (Fusion's view coordinates are display-scaled by 1.25 on this computer) and writes
    `img`, `w`, `h` and `callouts` into each step of `steps.json`.
 
+Also in `capture.py`: `thumbs(name, [[pn, path], ...])` saves one picture per part for the parts
+list (`post.py` crops them into `pictures/parts/`; a sub-assembly line uses that assembly's cover),
+and `explode(name, ids)` shifts parts along z before capturing (`spec_explode.json`: the bearing
+stack, captured in the base design). Close the design without saving afterwards: the shifts are
+for the picture only. `hidej.py` hides every joint and joint origin before a save.
+
 Ghost parts have no geometry, so their callouts point at the part they belong to (for example
 the thermal protector at the motor case).

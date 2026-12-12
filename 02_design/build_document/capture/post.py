@@ -35,3 +35,21 @@ for name, folder in MAP.items():
                     "Quantities are per unit.")
     open(sj, "w", encoding="utf-8", newline="\n").write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     print(folder, len(data["steps"]), "steps")
+# Part pictures for the parts list: one per BOM line that has a model; sub-assemblies use their cover.
+import csv, shutil
+for folder in MAP.values():
+    f = BD / folder
+    (f / "pictures" / "parts").mkdir(parents=True, exist_ok=True)
+    for r in csv.DictReader(open(f / "bom.csv", encoding="utf-8")):
+        pn = r["internal_pn"]
+        src = SP / f"th_{pn}.png"
+        if src.exists():
+            im = Image.open(src).convert("RGB")
+            box = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).point(lambda v: 255 if v > 12 else 0).getbbox()
+            im = im.crop((max(box[0] - 10, 0), max(box[1] - 10, 0), min(box[2] + 10, im.size[0]), min(box[3] + 10, im.size[1])))
+            im.thumbnail((360, 360))
+            im.save(f / "pictures" / "parts" / f"{pn}.png", optimize=True)
+        else:
+            sub = [k for k in MAP.values() if k.startswith(pn + "_")]
+            if sub:
+                shutil.copy(BD / sub[0] / "pictures" / "cover.png", f / "pictures" / "parts" / f"{pn}.png")

@@ -34,6 +34,10 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   saved: tower v2, base v6, top v2. The top now references base v6 and tower v2 (was v1 and v1);
   all joints healthy. Tower and top pictures recaptured. 18 joints refuse to hide individually
   (Fusion error); their folder is off, and nothing shows.
+- **Parts pictures and exploded view (kc):** each parts-list line has a CAD picture (sub-assemblies
+  use their cover; ghosts say "no model"; HWB-0037 and HWN-0015 have none, the CAD has stand-ins).
+  Top step 3 shows the bearing stack exploded (parts shifted only for the picture; base closed
+  without saving). Cover pictures keep their aspect ratio.
 - **Next:** kc reviews the pictures and marks corrections; then the G2 approval.
 - **Next pooled order (kc, 2026-12-12):** test E-stop: a second M12 plug (ECJ-0007) and a cheap
   normally closed pushbutton on a short 2-core cable. Not on the December order; the shorting

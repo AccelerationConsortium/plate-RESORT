@@ -47,7 +47,7 @@ def capture(name, ids):
                 if isinstance(p,list): q=adsk.core.Point3D.create(p[0]/10,p[1]/10,p[2]/10)
                 else:
                     bb=occ[p].boundingBox
-                    q=adsk.core.Point3D.create((bb.minPoint.x+bb.maxPoint.x)/2,(bb.minPoint.y+bb.maxPoint.y)/2,(bb.minPoint.z+bb.maxPoint.z)/2)
+                    q=adsk.core.Point3D.create(bb.maxPoint.x if st.get('rim') else (bb.minPoint.x+bb.maxPoint.x)/2,(bb.minPoint.y+bb.maxPoint.y)/2,(bb.minPoint.z+bb.maxPoint.z)/2)
                 v=vp.modelToViewSpace(q)
                 pl.append([v.x,v.y])
             pts[key]=pl
@@ -58,3 +58,29 @@ def restore():
     d=adsk.fusion.Design.cast(app.activeProduct)
     for o in leaves(d.rootComponent).values():
         if not o.isLightBulbOn: o.isLightBulbOn=True
+def thumbs(name, items, view=(1,-1,0.8)):
+    app=adsk.core.Application.get(); d=adsk.fusion.Design.cast(app.activeProduct)
+    occ=leaves(d.rootComponent); vp=app.activeViewport
+    for o in occ.values():
+        if o.isLightBulbOn: o.isLightBulbOn=False
+    for pn,p in items:
+        o=occ[p]; o.isLightBulbOn=True
+        bb=o.boundingBox
+        c=[(bb.minPoint.x+bb.maxPoint.x)/2,(bb.minPoint.y+bb.maxPoint.y)/2,(bb.minPoint.z+bb.maxPoint.z)/2]
+        cam=vp.camera
+        cam.cameraType=adsk.core.CameraTypes.OrthographicCameraType
+        cam.target=adsk.core.Point3D.create(*c)
+        cam.eye=adsk.core.Point3D.create(c[0]+view[0]*100,c[1]+view[1]*100,c[2]+view[2]*100)
+        cam.upVector=adsk.core.Vector3D.create(0,0,1); cam.isSmoothTransition=False
+        vp.camera=cam; vp.fit(); vp.refresh()
+        vp.saveAsImageFile(SP+'th_'+pn+'.png',vp.width,vp.height)
+        o.isLightBulbOn=False
+def explode(name, ids):
+    app=adsk.core.Application.get(); d=adsk.fusion.Design.cast(app.activeProduct)
+    occ=leaves(d.rootComponent)
+    for st in json.load(open(SP+'spec_'+name+'.json')):
+        for p,dz in st.get('moves',{}).items():
+            o=occ[p]; t=o.transform2
+            v=t.translation; v.z=v.z+dz/10; t.translation=v
+            o.transform2=t
+    capture(name, ids)
