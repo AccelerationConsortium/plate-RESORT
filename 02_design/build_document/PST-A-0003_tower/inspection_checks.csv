@@ -1,3 +1,4 @@
 pn,check_id,characteristic,method,criterion,sample,notes
 PST-A-0003,P1,Heat-set inserts in the hub and rail adapters,Visual and a screw run in by hand,Flush or up to 0.3 mm below the face; square; the screw starts by hand,every insert,Steps 1 and 2
 PST-A-0003,P2,Tray stacks on the rails,Visual and by hand,Every stack square to its rail; screws snug with no crack at the countersinks; trays level by eye,every unit,Step 7; PLA cracks if over-tightened
+PST-A-0003,P3,Column and tray numbers,Visual,Every rail top numbered 1 to 4 clockwise; every tray labelled with its column and position,every unit,Step 9

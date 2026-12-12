@@ -16,7 +16,8 @@
   ],
   "consumables": [
    "Hookup wire, 20, 22 and 24 AWG",
-   "Heat-shrink, assorted"
+   "Heat-shrink, assorted",
+   "Label printer with laminated tape, about 12 mm (lab stock)"
   ],
   "safety": [
    "The insert iron and the soldering iron are hot: let parts cool before handling.",
@@ -347,6 +348,17 @@
    },
    "wires": [
     "W7"
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Labels on the base",
+   "parts": {},
+   "tools": "label printer",
+   "notes": [
+    "Serial number (SOP-002 format, e.g. PST-A-0001-261215A) on the back of the shell, beside the panel.",
+    "Beside the barrel jack: \"12 V only: use the supplied adapter\".",
+    "Clean the surface with isopropyl alcohol first; press down for a few seconds."
    ]
   }
  ]

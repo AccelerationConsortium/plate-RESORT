@@ -8,4 +8,4 @@ PST-A-0002,P6,5 V supply,Meter at the pHAT terminals,5.05 to 5.15 V (trim the co
 PST-A-0002,P7,Wiring before closing,Visual; tug each wire,Every crimp and ferrule holds; no bare copper outside a terminal; limit switch plugs on GND and RC as marked and secured; no wire under the deck path or near the coupling,every unit,Step 18 (RISK-005)
 PST-A-0002,P8,Controller settings,Tic settings file compared in bringup.py (settings),Current limit at or below the motor rating and as in the saved settings file,every unit,RISK-010
 PST-A-0002,F3,Panel,Visual,Rocker switch; barrel jack; RJ45; E-stop socket with the shorting plug or an E-stop fitted,every unit,
-PST-A-0002,F4,Labels,Visual,Serial number on the base; pinch warning near the tower,every unit,RISK-004 (wording in the operating guide)
+PST-A-0002,F4,Labels,Visual,Serial number on the shell; 12 V adapter warning beside the jack; both flat and legible,every unit,Step 21 (RISK-010)

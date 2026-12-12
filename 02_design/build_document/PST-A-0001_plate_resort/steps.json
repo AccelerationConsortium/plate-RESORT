@@ -8,7 +8,10 @@
   "tools": [
    "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1"
   ],
-  "consumables": [],
+  "consumables": [
+   "Label printer with laminated tape, about 12 mm (lab stock)",
+   "Paint pen, white"
+  ],
   "safety": []
  },
  "wires": [],
@@ -60,6 +63,16 @@
    "notes": [
     "Turn the hub until the coupling drops in.",
     "Set the home offset (REQ-013)."
+   ]
+  },
+  {
+   "asm": "top",
+   "title": "Window mark and pinch warning",
+   "parts": {},
+   "tools": "label printer, paint pen",
+   "notes": [
+    "Home the tower, then mark the lip ring window that column 1 faces (paint pen dot beside the window). The other window stays unmarked.",
+    "Pinch warning on the base below the tower: \"Pinch point: keep hands clear while the tower turns\"."
    ]
   }
  ]

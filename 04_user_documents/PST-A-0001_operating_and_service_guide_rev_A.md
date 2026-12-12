@@ -24,7 +24,7 @@ It stores SBS-footprint labware (well plates, vial trays, tip racks) on a lab au
 |---|---|---|---|
 | Keep hands clear of the tower while it turns; use an E-stop or keep the shorting plug only where nothing can be caught | Pinch between the turning tower and anything fixed beside it | yes | RISK-004, REQ-012 |
 | Bolt the base down and fit both lip ring halves before loading the tower | The tower can tip or lift off | no | RISK-007, REQ-007 |
-| Use only the supplied 12 V limited-power adapter | A wiring fault is limited by the adapter, not a fuse | no | RISK-010, REQ-014 |
+| Use only the supplied 12 V limited-power adapter | A wiring fault is limited by the adapter, not a fuse | yes, beside the jack | RISK-010, REQ-014 |
 | Do not block the base vents | Heat inside the base | no | RISK-003, REQ-006 |
 | Home the unit after every power-up before the robot uses it | The position is not kept through a power cut | no | RISK-002, REQ-004 |
 

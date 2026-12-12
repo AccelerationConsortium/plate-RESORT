@@ -9,7 +9,9 @@
    "Heat-set insert iron with M2.5, M3, M4 and M6 tips (about 245 C for PETG)",
    "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1"
   ],
-  "consumables": [],
+  "consumables": [
+   "Label printer with laminated tape, about 12 mm (lab stock)"
+  ],
   "safety": [
    "The insert iron and the soldering iron are hot: let parts cool before handling."
   ]
@@ -105,6 +107,16 @@
    "parts": {
     "HWX-0004": 1
    }
+  },
+  {
+   "asm": "tower",
+   "title": "Column and tray numbers",
+   "parts": {},
+   "tools": "label printer",
+   "notes": [
+    "Columns 1 to 4 clockwise seen from above: a label with the column number on the top end of each column's rails.",
+    "Each tray: a label on its front lip, column then position from the bottom, e.g. 1-01 to 1-10."
+   ]
   }
  ]
 }
