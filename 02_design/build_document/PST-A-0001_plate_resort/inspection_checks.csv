@@ -6,12 +6,12 @@ PST-A-0001,T2,REQ-002 hub sag,Analysis (02_design/analysis/base_225_fea),0.5 mm 
 PST-A-0001,T3,REQ-003 creep,Hub height before and after one week under the design load,0.2 mm or less,first unit,Runs into G3; the week can start once the unit is built
 PST-A-0001,T4,REQ-004 homing,Power-cycle and home 5 times (bringup.py home),Every column within 1 mm 5 of 5,first unit,
 PST-A-0001,T5,REQ-005 bolt-down,Bolt to the frame (step 29),4 screws seat; the base does not rock,first unit,
-PST-A-0001,T6,REQ-006 temperature,One hour as in service; BME280 inside temperature; controller throttle flag,Below 55 C; no throttle,first unit,
+PST-A-0001,T6,REQ-006 temperature,One hour as in service; BME280 inside temperature; Pi throttle flag (vcgencmd get_throttled),Below 55 C; throttle flag 0x0,first unit,G2-F9
 PST-A-0001,T7,REQ-007 tower seated,Spring scale sideways at the tower top with the base bolted,Stays seated at 20 N,first unit,
 PST-A-0001,T8,REQ-008 tray droop,Analysis (tray FEA) and a loaded tray measured,Front edge 1 mm or less below unloaded,first unit,FEA top tray 0.55 mm solid; check the printed part
 PST-A-0001,T9,REQ-009 slot pitch,Height gauge or calipers seat to seat; dial indicator down the column,Every slot within 1 mm of nominal,first unit,
 PST-A-0001,T10,REQ-010 wired network,Connect by cable with wireless off,Pi reachable,first unit,
 PST-A-0001,T11,REQ-012 E-stop,Open the E-stop connection mid-move; time the stop,Stops within 0.5 s; controller stays on and keeps its position,first unit,
 PST-A-0001,T12,REQ-013 reference window,Home; check each column against the window,Window passes each column only within 1 mm,first unit,
-PST-A-0001,T13,REQ-014 stall and supply,4 h normal duty with the base closed; inspect the adapter's LPS mark and the protector's certification,No smoke; no printed part softened; LPS and protector marks present,first unit,
+PST-A-0001,T13,REQ-014 stall and supply,4 h normal duty with the base closed and the motor hold current at 0.7 A (the saved settings); inspect the adapter's LPS mark and the protector's certification,Air levels off at or below 40 C; no smoke; no printed part softened; protector does not open; LPS and protector marks present,first unit,G2-F9: the hand estimate is 40 to 52 C at 1 A; if it fails at 0.7 A record it and review the vents
 PST-A-0001,F3,Column 1 and pinch warning,Home; look at the marked window,Column 1 faces the marked window; pinch warning fitted,every unit,"Step 5 (G2-F1, RISK-004)"

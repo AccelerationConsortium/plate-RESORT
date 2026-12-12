@@ -2,14 +2,14 @@ wire,from,to,cable,parts,status,notes
 W1,ECJ-0004 barrel jack + lead,ECX-0003 rocker tab 1,jack's own red lead,1 x ECJ-0017 receptacle 0.187 in,ok,Unplugs at the rocker
 W1,ECJ-0004 barrel jack - lead,ECP-0002 -Vin,jack's own black lead; splice; 20 AWG black about 100 mm,1 x ECJ-0013 lever splice; 1 x ECJ-0009 fork,ok,The splice lets the shell come off without undoing the converter screws (kc)
 W2,ECX-0003 rocker tab 2,ECP-0002 +Vin,20 AWG red about 120 mm,1 x ECJ-0017 receptacle 0.187 in; 1 x ECJ-0009 fork,ok,
-W3,ECP-0002 +Vin,ECJ-0006 E-stop socket lead 1,socket's own lead,1 x ECJ-0009 fork,ok,Second fork on the +Vin screw
-W3,ECJ-0006 E-stop socket lead 2,ECS-0001 thermal protector lead 1,both parts' own leads,1 x ECJ-0013 lever splice,check,The protector lead is 24 AWG; the splice is listed for 18 AWG and up: fold the lead double. The 2 unused socket leads are cut back and covered with heat-shrink
+W3,ECP-0002 +Vin,ECJ-0006 E-stop socket pin 1 (brown lead),socket's own lead,1 x ECJ-0009 fork,ok,Second fork on the +Vin screw
+W3,ECJ-0006 E-stop socket pin 2 (white lead),ECS-0001 thermal protector lead 1,both parts' own leads,1 x ECJ-0013 lever splice,check,The protector lead is 24 AWG; the splice is listed for 18 AWG and up: fold the lead double. Lead colours are the M12 standard (1 brown, 2 white, 3 blue, 4 black): confirm on the part. Pins 3 and 4 (blue, black) are unused and cut back and covered with heat-shrink
 W3,ECS-0001 thermal protector lead 2,ECM-0008 Tic VIN,protector's own 24 AWG lead (150 mm),1 x ECJ-0002 ferrule 0.25 mm2,check,Lead length to check against the route from the motor to the controller
 W3,ECP-0002 -Vin,ECM-0008 Tic GND,20 AWG black about 150 mm,1 x ECJ-0009 fork; 1 x ECJ-0001 ferrule 0.5 mm2,ok,Second fork on the -Vin screw
 W4,ECP-0002 +V and -V (5 V out),ECM-0007 Qwiic pHAT 5V and GND screw terminals,22 AWG red + black twisted about 250 mm,2 x ECJ-0009 fork; 2 x ECJ-0001 ferrule 0.5 mm2,check,kc: ferrules if they fit the pHAT terminals; bare stranded wire otherwise
 W5,ECX-0002 limit switch COM and NO,ECM-0008 Tic GND and RC,"2 female-female jumper wires (ECW-0005), about 150 mm",2 x ECJ-0003 receptacle 2.8 mm crimped on the cut ends; jumper plugs at the controller,ok,"NO to RC, COM to GND; mark the header, the plugs are not keyed. Fold the thin jumper wire double before crimping. Header pins soldered on the controller"
 W6,ECA-0001 motor leads,ECM-0008 Tic A1 A2 B1 B2,motor's own lead trimmed,4 x ECJ-0002 ferrule 0.25 mm2,ok,Black A1; green A2; red B1; blue B2. Check the coil pairs with a meter first
-W7,ECJ-0007 shorting plug pin 1,ECJ-0007 shorting plug pin 2,hookup wire jumper inside the plug,,ok,Pins to match the two socket leads used in W3
+W7,ECJ-0007 shorting plug pin 1,ECJ-0007 shorting plug pin 2,hookup wire jumper inside the plug,,ok,Pins 1 and 2, as the socket leads in W3
 W8,ECM-0007 Qwiic pHAT,ECM-0005 AS5600 board,ECW-0001 Qwiic cable 100 mm,,ok,Ready-made
 W9,ECM-0005 AS5600 board,ECM-0001 BME280 board,ECW-0001 Qwiic cable 100 mm,,ok,Ready-made
 W10,ECM-0006 Pi Ethernet,ECJ-0005 RJ45 coupler,ECW-0003 patch cable 15 cm,,ok,Ready-made

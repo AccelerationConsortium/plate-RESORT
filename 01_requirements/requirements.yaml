@@ -47,11 +47,11 @@
   item: hardware
 - id: REQ-006
   statement: 'Runs for an hour as in service in a normal lab room without overheating: the controller
-    does not throttle and the inside stays below 55 C.'
+    does not throttle (the Pi''s throttle flag) and the inside stays below 55 C.'
   source: kc raised heat (2026-12-05); 55 C agent-proposed (PETG softens about 75 C)
   standard: null
   verification: test
-  verified_by: One hour as in service; inside temperature and the controller's throttle flag
+  verified_by: One hour as in service; inside temperature and the Pi's throttle flag (vcgencmd get_throttled)
   item: hardware
 - id: REQ-007
   statement: With the base bolted down, the tower stays seated when pushed sideways at its top with 20

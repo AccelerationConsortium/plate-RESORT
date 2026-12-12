@@ -36,3 +36,16 @@ software/
 ```
 
 The REST and SiLA servers are both thin layers over one `CarouselService`. Either one, or both, can run in the same process.
+
+## Safety behaviour the service must have (from the G2 review, DR-002)
+
+These come from the hardware's risk controls; they are tested with the software item before G3.
+
+- **Homing has a limit:** if the home switch is not found within one turn, stop and report an
+  error (a limit switch plug that comes off reads as open; RISK-005, G2-F2).
+- **No restart after a supply loss:** when the motor supply is lost (thermal protector or E-stop
+  open, the controller reports low VIN), the service stops, marks the position as lost and never
+  sends exit-safe-start on its own. Motion resumes only after an operator command and a new
+  homing run (REQ-014, G2-F2). The controller's `disable_safe_start` setting stays false.
+- The bench script `scripts/bench_stepper.py` sends exit-safe-start with every move; it is for
+  the bench only, not for a unit in service.

@@ -293,7 +293,11 @@
    },
    "notes": [
     "Rocker snaps in, long side vertical.",
-    "Fit W1 and W2 to the rocker before it snaps in if the tabs cannot be reached after."
+    "Fit W1 and W2 to the rocker tabs before it snaps in."
+   ],
+   "wires": [
+    "W1",
+    "W2"
    ]
   },
   {
@@ -309,23 +313,20 @@
   },
   {
    "asm": "base",
-   "title": "Wire the base",
+   "title": "Wire the floor",
    "parts": {
-    "ECW-0001": 2,
     "ECW-0003": 1,
-    "ECW-0004": 1
+    "ECW-0004": 1,
+    "ECP-0004": 1
    },
    "wires": [
-    "W1",
-    "W2",
     "W3",
     "W4",
-    "W5",
     "W6"
    ],
    "notes": [
-    "Check 12 V polarity at the converter and the controller before power.",
-    "Trim the 5 V output to 5.1 V at the pHAT."
+    "With the deck beside the shell on its cables: motor leads (W6) and the thermal protector into W3.",
+    "Before power: check 12 V polarity at the converter and the controller (P5). Then power from the adapter, rocker on, and trim the 5 V output to 5.1 V at the pHAT (P6). Rocker off."
    ]
   },
   {
@@ -333,21 +334,28 @@
    "title": "Deck on the shell",
    "parts": {
     "HWB-0007": 4,
-    "HWB-0018": 3
+    "HWB-0018": 3,
+    "ECW-0001": 2
    },
    "tools": "hex",
    "notes": [
-    "Feed the limit switch and encoder cables down first."
+    "Plug the limit switch (W5) onto the controller header and the encoder Qwiic cables (pHAT to AS5600 to BME280) before lowering the deck.",
+    "Lower the deck onto the standoffs, feeding the cables down; nothing pinched between deck and shell."
+   ],
+   "wires": [
+    "W5"
    ]
   },
   {
    "asm": "base",
-   "title": "Shorting plug and power",
-   "parts": {
-    "ECP-0004": 1
-   },
+   "title": "Shorting plug, power on and settings",
+   "parts": {},
    "wires": [
     "W7"
+   ],
+   "notes": [
+    "Shorting plug (W7) in the E-stop socket, or the E-stop.",
+    "Load the saved Tic settings file and run bringup.py settings (P8)."
    ]
   },
   {

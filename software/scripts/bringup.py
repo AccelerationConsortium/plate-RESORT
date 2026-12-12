@@ -556,7 +556,7 @@ class Bringup:
 
         if active():
             raise Fail('reverse limit already active with the switch released: '
-                       'check W7 (NO to RC) and rc_config pullup')
+                       'check W5 (NO to RC) and rc_config pullup')
         self.note('ok', 'released: reverse limit inactive')
         for want, prompt in ((True, 'Press and hold the SS-5 lever'), (False, 'Release the lever')):
             self.say(f'{prompt} (15 s)...')

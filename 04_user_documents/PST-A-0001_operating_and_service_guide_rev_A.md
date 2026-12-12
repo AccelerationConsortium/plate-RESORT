@@ -28,6 +28,14 @@ It stores SBS-footprint labware (well plates, vial trays, tip racks) on a lab au
 | Do not block the base vents | Heat inside the base | no | RISK-003, REQ-006 |
 | Home the unit after every power-up before the robot uses it | The position is not kept through a power cut | no | RISK-002, REQ-004 |
 
+### E-stop connection
+The M12 socket on the panel (A-coded, 4-pin) breaks the motor's 12 V supply. Connect a
+normally closed contact between pins 1 and 2; pins 3 and 4 are not used. The contact carries
+the motor current, up to about 1 A at 12 V DC. Without an E-stop, the shorting plug joins pins 1
+and 2. This stop cuts the motor only; it is not a safety-rated stop function, and the Pi and the
+network stay on. After the contact closes again, the motor does not move until it is told to and
+the unit is homed.
+
 ## 4. Setting up and starting
 Not decided in detail. Outline: bolt the base to the frame (4 x M6), fit the tower and the lip ring,
 connect Ethernet and the E-stop (or the shorting plug), connect the 12 V adapter, switch on at the
