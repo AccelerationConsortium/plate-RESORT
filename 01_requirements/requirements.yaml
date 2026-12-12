@@ -131,8 +131,8 @@
     does not resume by itself when it recloses. A wiring fault inside the unit cannot draw more than the
     limited current of a certified limited power source.
   source: 'kc: stall and overcurrent protection must be provided, for the field evaluation (2026-12-10).
-    Added at G2, after the G1 freeze; reviewed in the G2 review. 60 deg C limit on printed parts agent-proposed
-    (PETG softens near 80 deg C)'
+    Added at G2, after the G1 freeze; reviewed in the G2 review. Printed-part limit 70 deg C, the protector''s
+    opening temperature (kc, 2026-12-12; PETG softens near 80 deg C)'
   standard: CSA SPE-1000 field evaluation
   verification: test, inspection
   verified_by: 'Physical: run the normal duty cycle continuously for 4 h with the base closed (moves between
@@ -140,8 +140,8 @@
     the run), logging the internal air temperature from the
     unit''s own sensor once a minute. Pass: the air temperature levels off (less than 1 deg C rise over the
     last 30 min) at or below 40 deg C, no smoke or odour, and the thermal protector does not open. The 40 deg
-    C air limit is set conservatively low to stand for the motor case (protector opens at 70 deg C) and the
-    printed parts (60 deg C limit). Inspection: thermal protector fitted on the motor case in series with the
+    C air limit is set conservatively low to stand for the motor case and the printed parts on it (both limited to
+    70 deg C, where the protector opens). Inspection: thermal protector fitted on the motor case in series with the
     motor supply; supply marked as a certified limited power source (no inlet fuse: kc
     2026-12-10); controller current limit at or below the motor rating in the saved settings'
   item: hardware
