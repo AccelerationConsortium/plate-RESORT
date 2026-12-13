@@ -748,3 +748,22 @@ have. kc's decisions:
 - **Open:** the 24 AWG thermal protector lead is below the lever splice's listed range (18 AWG
   stranded and up); the rocker's tab thickness against ECJ-0017; the USB plug length at the
   controller; the splice count at the barrel jack (1 assumed, on the negative lead).
+
+## 15. Nut comb and tray alignment, 2026-12-13
+
+- **Problem (kc):** the coupling nuts go through 6.3 mm slots at 25 mm centres. A nut tightened partway along
+  its slot puts its tray hole off pitch and the tray stack will not fit. On the earlier unit every nut was pushed
+  to one end of its slot. Single trays were hard to line up and had to be checked after fitting.
+- **Change:** new build tool `PST-0011 Nut comb` (Fusion, `PST-A-0003 Tower` folder, v1): a 200 x 24 x 11 mm
+  printed strip with 8 hex pockets at 25 mm (`nut_pitch`), 10.3 mm across flats (`nut_af` 10 + 2 x
+  `pocket_clear` 0.15), 8 mm deep with a 0.8 mm lead-in. The nut protrudes 11.5 mm past the rail flanges, so the
+  rail rests on the nuts clear of the comb. The comb holds 8 nuts at pitch and stops them turning; the rail is
+  pushed toward its marked BOTTOM end so every screw bears on the bottom of its slot, then tightened. The comb is
+  moved along with its first pocket on the last tightened nut (8 + 7 + 5). It is a build tool: in the make files,
+  not on the BOM.
+- **Rails:** each rail's BOTTOM end stands on the hub top (rail z 40.5 = hub top in the CAD), so the four rails
+  start at the same height.
+- **Trays:** lower stack on nuts 1 to 10, upper on 11 to 20; screws in holes 1, 5 and 10; all three started
+  before any is tightened. Check P2 now measures tray 1 and tray 10 heights on all columns (proposed limit 1 mm,
+  to confirm with the robot) and slides a plate into every tray. New check P4: the comb drops over every run of
+  nuts.

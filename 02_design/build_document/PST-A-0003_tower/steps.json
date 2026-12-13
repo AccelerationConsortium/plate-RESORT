@@ -129,7 +129,7 @@
   },
   {
    "asm": "tower",
-   "title": "Coupling nuts on the DIN rails",
+   "title": "Coupling nuts on the DIN rails, held at 25 mm by the nut comb",
    "times": 4,
    "parts": {
     "HWX-0002": 1,
@@ -139,10 +139,15 @@
    "shared": {
     "HWA-0001": 1
    },
-   "tools": "hex",
+   "tools": "hex, nut comb PST-0011 (printed, see make files)",
    "notes": [
-    "Threadlocker on each button head.",
-    "Head on the back of the rail."
+    "The tray holes are 25 mm apart, so every nut must sit at the same end of its slot. The comb holds 8 nuts at 25 mm and stops them turning.",
+    "Comb on the bench, pockets up. Drop a coupling nut into each pocket.",
+    "Lay the rail over the nuts, channel side down, a nut under each slot. Mark one end of the rail BOTTOM.",
+    "From the back: a drop of Loctite 243 on each M6x10 button head, then start it in its nut by hand.",
+    "Push the rail toward its BOTTOM end until it stops: every screw now rests on the bottom end of its slot. Hold it there and tighten.",
+    "Lift the rail, put the comb under the next nuts with its first pocket on the last nut you tightened, and repeat (8 + 7 + 5 nuts).",
+    "Check: the comb drops freely over every run of 8 nuts along the rail."
    ],
    "views": [
     {
@@ -178,6 +183,14 @@
      "h": 768,
      "size": "small",
      "caption": "All pairs on one rail",
+     "callouts": {}
+    },
+    {
+     "img": "pictures/step03c.png",
+     "w": 1412,
+     "h": 796,
+     "size": "small",
+     "caption": "Nut comb PST-0011: 8 hex pockets at 25 mm",
      "callouts": {}
     }
    ]
@@ -375,7 +388,8 @@
    },
    "tools": "hex",
    "notes": [
-    "One spacer between adapter and rail at each screw."
+    "One spacer between adapter and rail at each screw.",
+    "The rail's BOTTOM end stands on the hub top. Push the rail down onto the hub while tightening, so all four rails start at the same height."
    ],
    "views": [
     {
@@ -424,7 +438,10 @@
    },
    "tools": "hex",
    "notes": [
-    "Top, middle and bottom hole of each stack. No threadlocker. Do not over-tighten in PLA."
+    "Lower stack on nuts 1 to 10 (counting up from the hub), upper stack on nuts 11 to 20.",
+    "Screws in holes 1, 5 and 10 of each stack. Start all three by hand before tightening any.",
+    "Push the stack down and against the rail, then tighten bottom, middle, top. No threadlocker. Do not over-tighten in PLA.",
+    "If a screw will not start, a nut is off pitch: recheck that rail with the comb, do not force it."
    ],
    "views": [
     {

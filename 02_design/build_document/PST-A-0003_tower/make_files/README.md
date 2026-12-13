@@ -8,6 +8,7 @@ version listed; that version is the one marked as a milestone after approval.
 | PST-0001 | Turntable hub | 1 | PETG | PST-0001_turntable_hub_rev_A.stl | PST-0001 Turntable hub v2 |
 | PST-0007 | Well plate tray stack, 5 trays | 8 | PLA (as the design notes) | PST-0007_well_plate_tray_stack_5_rev_A.stl | well_plate_tray_multiple v6, configuration "5 trays" |
 | PST-0008 | Rail adapter | 3 | PETG | PST-0008_rail_adapter_rev_A.stl | PST-0008 Rail adapter v2 |
+| PST-0011 | Nut comb (build tool, not in the unit; not on the BOM) | 1 per build | PLA or PETG | PST-0011_nut-comb_rev_A.stl | PST-0011 Nut comb v1 |
 
 Print settings: at least 4 walls and 50 % infill for the load-carrying parts (deck, carrier, hub, rail adapters, trays);
 default settings for the rest. Final settings and the sliced plates are recorded here at G3, from the parts that passed.
