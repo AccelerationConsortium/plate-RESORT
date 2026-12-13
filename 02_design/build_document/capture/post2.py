@@ -39,8 +39,10 @@ for name, folder in MAP.items():
         box, (w, h) = crop(SP / res[v["id"]]["img"], pics / out)
         call = {pn: [[round(min(max(x / SCALE - box[0], 0), w), 1), round(min(max(y / SCALE - box[1], 0), h), 1)] for x, y in pts]
                 for pn, pts in res[v["id"]]["pts"].items()}
+        tr = [[round(a / SCALE - box[0], 1), round(b / SCALE - box[1], 1), round(c / SCALE - box[0], 1), round(d / SCALE - box[1], 1)]
+              for a, b, c, d in res[v["id"]].get("trails", [])]
         data["steps"][v["step"] - 1]["views"].append({"img": f"pictures/{out}", "w": w, "h": h, "size": v["size"],
-                                                       "caption": v.get("caption", ""), "callouts": call})
+                                                       "caption": v.get("caption", ""), "callouts": call, "trails": tr})
     data["note"] = ("Pictures are from the CAD. A callout bubble names the BOM line (ref) of a part fitted in that step; "
                     "where a part is used several times, its leader goes to one and a dot marks each. Exploded views show "
                     "parts pulled apart only to make the fit clear. Quantities are per unit.")

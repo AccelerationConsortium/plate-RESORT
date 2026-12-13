@@ -72,7 +72,18 @@ def views(name, ids):
                 v=vp.modelToViewSpace(adsk.core.Point3D.create(x,(bb.minPoint.y+bb.maxPoint.y)/2,(bb.minPoint.z+bb.maxPoint.z)/2))
                 pl.append([v.x,v.y])
             pts[key]=pl
-        res[st['id']]={'img':st['id']+'.png','pts':pts}
+        trails=[]
+        mv=st.get('moves',{})
+        for key,paths in st['new'].items():
+            for p in paths:
+                if p not in mv: continue
+                bb=find(root,occ,p).boundingBox
+                c3=[(bb.minPoint.x+bb.maxPoint.x)/2,(bb.minPoint.y+bb.maxPoint.y)/2,(bb.minPoint.z+bb.maxPoint.z)/2]
+                a=vp.modelToViewSpace(adsk.core.Point3D.create(*c3))
+                v=mv[p]
+                b=vp.modelToViewSpace(adsk.core.Point3D.create(c3[0]-v[0]/10,c3[1]-v[1]/10,c3[2]-v[2]/10))
+                trails.append([a.x,a.y,b.x,b.y])
+        res[st['id']]={'img':st['id']+'.png','pts':pts,'trails':trails}
         json.dump(res,open(resf,'w'),indent=0)
         for o,v in moved: shift(o,v,-1)
 def thumbs(items, view=(1,-1,0.8)):

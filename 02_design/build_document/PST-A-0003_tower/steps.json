@@ -3,7 +3,7 @@
  "rev": "A",
  "title": "Plate Resort tower: 600 mm, 4 columns, 8 tray stacks",
  "status": "Draft for G2 approval",
- "note": "Pictures are from the CAD. Bubbles name the part (ref); a dot marks each one used.",
+ "note": "Pictures are from the CAD. Bubbles name the part (ref); a dot marks each one used. Dashed lines show where a pulled-out part goes.",
  "before": {
   "tools": [
    "Heat-set insert iron with M2.5, M3, M4 and M6 tips, 245 C",
@@ -68,7 +68,8 @@
         210.2
        ]
       ]
-     }
+     },
+     "trails": []
     },
     {
      "img": "pictures/step01b.png",
@@ -76,7 +77,8 @@
      "h": 478,
      "size": "small",
      "caption": "",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     }
    ]
   },
@@ -115,7 +117,8 @@
         284.4
        ]
       ]
-     }
+     },
+     "trails": []
     },
     {
      "img": "pictures/step02b.png",
@@ -123,7 +126,8 @@
      "h": 553,
      "size": "small",
      "caption": "",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     }
    ]
   },
@@ -149,30 +153,44 @@
    "views": [
     {
      "img": "pictures/step03a.png",
-     "w": 367,
-     "h": 773,
+     "w": 506,
+     "h": 892,
      "size": "main",
      "caption": "",
      "callouts": {
       "HWN-0013": [
        [
-        262.8,
-        551.2
+        189.6,
+        546.4
        ]
       ],
       "HWB-0032": [
        [
-        84.4,
-        431.2
+        0,
+        408.0
        ]
       ],
       "HWX-0002": [
        [
-        161.2,
+        72.8,
         0
        ]
       ]
-     }
+     },
+     "trails": [
+      [
+       189.6,
+       546.4,
+       103.2,
+       488.0
+      ],
+      [
+       -16.0,
+       408.0,
+       71.2,
+       466.4
+      ]
+     ]
     },
     {
      "img": "pictures/step03b.png",
@@ -180,7 +198,8 @@
      "h": 768,
      "size": "small",
      "caption": "",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     },
     {
      "img": "pictures/step03c.png",
@@ -188,7 +207,8 @@
      "h": 796,
      "size": "small",
      "caption": "Nut comb (optional)",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     }
    ]
   },
@@ -207,52 +227,78 @@
    "views": [
     {
      "img": "pictures/step04a.png",
-     "w": 799,
-     "h": 773,
+     "w": 1126,
+     "h": 892,
      "size": "main",
      "caption": "",
      "callouts": {
       "PST-0008": [
        [
-        398.8,
-        387.2
+        410.8,
+        356.8
        ]
       ],
       "HWB-0031": [
        [
-        103.6,
-        387.2
+        72.4,
+        356.8
        ],
        [
-        398.8,
-        532.0
+        410.0,
+        523.2
        ],
        [
-        694.0,
-        387.2
+        748.4,
+        356.8
        ],
        [
-        398.8,
-        241.6
+        410.8,
+        190.4
        ]
       ],
       "HWX-0007": [
        [
-        398.8,
+        410.0,
         0
        ]
       ],
       "HWN-0015": [
        [
-        455.6,
-        773
+        475.6,
+        892
        ],
        [
-        455.6,
-        773
+        475.6,
+        880.0
        ]
       ]
-     }
+     },
+     "trails": [
+      [
+       72.4,
+       356.8,
+       274.8,
+       356.8
+      ],
+      [
+       410.0,
+       523.2,
+       410.0,
+       424.0
+      ],
+      [
+       748.4,
+       356.8,
+       546.0,
+       356.8
+      ],
+      [
+       410.8,
+       190.4,
+       410.8,
+       290.4
+      ]
+     ]
     },
     {
      "img": "pictures/step04b.png",
@@ -260,7 +306,8 @@
      "h": 665,
      "size": "small",
      "caption": "",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     }
    ]
   },
@@ -364,7 +411,8 @@
         384.0
        ]
       ]
-     }
+     },
+     "trails": []
     },
     {
      "img": "pictures/step05b.png",
@@ -372,7 +420,8 @@
      "h": 686,
      "size": "small",
      "caption": "",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     }
    ]
   },
@@ -390,30 +439,44 @@
    "views": [
     {
      "img": "pictures/step06a.png",
-     "w": 944,
-     "h": 773,
+     "w": 1292,
+     "h": 892,
      "size": "main",
      "caption": "",
      "callouts": {
       "HWS-0003": [
        [
-        604.0,
-        410.4
+        649.6,
+        384.8
        ]
       ],
       "HWB-0033": [
        [
-        675.2,
-        457.6
+        732.0,
+        438.4
        ]
       ],
       "HWX-0002": [
        [
-        569.6,
+        608.8,
         0
        ]
       ]
-     }
+     },
+     "trails": [
+      [
+       649.6,
+       384.8,
+       569.6,
+       332.0
+      ],
+      [
+       732.0,
+       438.4,
+       560.0,
+       325.6
+      ]
+     ]
     },
     {
      "img": "pictures/step06b.png",
@@ -421,7 +484,8 @@
      "h": 699,
      "size": "small",
      "caption": "",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     }
    ]
   },
@@ -441,24 +505,32 @@
    "views": [
     {
      "img": "pictures/step07a.png",
-     "w": 1139,
-     "h": 773,
+     "w": 1522,
+     "h": 892,
      "size": "main",
      "caption": "",
      "callouts": {
       "PST-0007": [
        [
-        705.6,
+        766.4,
         0
        ]
       ],
       "HWB-0028": [
        [
-        610.4,
-        403.2
+        656.0,
+        375.2
        ]
       ]
-     }
+     },
+     "trails": [
+      [
+       656.0,
+       375.2,
+       568.8,
+       340.8
+      ]
+     ]
     },
     {
      "img": "pictures/step07b.png",
@@ -466,7 +538,8 @@
      "h": 585,
      "size": "small",
      "caption": "",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     }
    ]
   },
@@ -479,18 +552,26 @@
    "views": [
     {
      "img": "pictures/step08a.png",
-     "w": 1139,
-     "h": 731,
+     "w": 1522,
+     "h": 892,
      "size": "main",
      "caption": "",
      "callouts": {
       "HWX-0004": [
        [
-        568.8,
-        118.0
+        608.0,
+        97.6
        ]
       ]
-     }
+     },
+     "trails": [
+      [
+       608.0,
+       97.6,
+       608.0,
+       363.2
+      ]
+     ]
     }
    ]
   },
@@ -510,7 +591,8 @@
      "h": 585,
      "size": "main",
      "caption": "",
-     "callouts": {}
+     "callouts": {},
+     "trails": []
     }
    ]
   }
