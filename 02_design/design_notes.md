@@ -759,6 +759,7 @@ have. kc's decisions:
   `pocket_clear` 0.15), 8 mm deep with a 0.8 mm lead-in. The nut protrudes 11.5 mm past the rail flanges, so the
   rail rests on the nuts clear of the comb. The comb holds 8 nuts at pitch and stops them turning; the rail is
   pushed toward its marked BOTTOM end so every screw bears on the bottom of its slot, then tightened. The comb is
+  optional (kc, 2026-12-13): the builder may use any method; check P4 measures the pitch with calipers. The comb is
   moved along with its first pocket on the last tightened nut (8 + 7 + 5). It is a build tool: in the make files,
   not on the BOM.
 - **Rails:** each rail's BOTTOM end stands on the hub top (rail z 40.5 = hub top in the CAD), so the four rails
