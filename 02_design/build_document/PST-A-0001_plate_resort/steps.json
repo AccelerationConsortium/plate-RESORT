@@ -3,13 +3,13 @@
  "rev": "A",
  "title": "Plate Resort: base and tower, fitted on the frame",
  "status": "Draft for G2 approval",
- "note": "Pictures are from the CAD. A callout bubble names the BOM line (ref) of a part fitted in that step; where a part is used several times, its leader goes to one and a dot marks each. Exploded views show parts pulled apart only to make the fit clear. Quantities are per unit.",
+ "note": "Pictures are from the CAD. Bubbles name the part (ref); a dot marks each one used.",
  "before": {
   "tools": [
    "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1"
   ],
   "consumables": [
-   "Label printer with laminated tape, about 12 mm (lab stock)",
+   "Label printer, 12 mm tape",
    "Paint pen, white"
   ],
   "safety": []
@@ -25,7 +25,7 @@
    },
    "tools": "",
    "notes": [
-    "Built from their own instructions, PST-A-0002 and PST-A-0003."
+    "See PST-A-0002 and PST-A-0003."
    ],
    "views": [
     {
@@ -58,9 +58,7 @@
     "HWB-0029": 4
    },
    "tools": "hex",
-   "notes": [
-    "Frame nuts are installation hardware, not on this BOM."
-   ],
+   "notes": [],
    "views": [
     {
      "img": "pictures/step02a.png",
@@ -100,16 +98,14 @@
     "HWM-0006": 1,
     "HWM-0002": 1
    },
-   "notes": [
-    "Washer, needle bearing, washer on the carrier seat."
-   ],
+   "notes": [],
    "views": [
     {
      "img": "pictures/step03a.png",
      "w": 415,
      "h": 681,
      "size": "main",
-     "caption": "Exploded, in fitting order from the bottom",
+     "caption": "",
      "callouts": {
       "HWM-0006": [
        [
@@ -161,7 +157,7 @@
    "tools": "hex",
    "notes": [
     "Turn the hub until the coupling drops in.",
-    "Set the home offset (REQ-013)."
+    "Set home offset."
    ],
    "views": [
     {
@@ -169,7 +165,7 @@
      "w": 977,
      "h": 773,
      "size": "main",
-     "caption": "Tower lifted, lip ring halves pulled apart",
+     "caption": "",
      "callouts": {
       "PST-A-0003": [
        [
@@ -231,8 +227,8 @@
    "parts": {},
    "tools": "label printer, paint pen",
    "notes": [
-    "Home the tower, then mark the lip ring window that column 1 faces (paint pen dot beside the window). The other window stays unmarked.",
-    "Pinch warning on the base below the tower: \"Pinch point: keep hands clear while the tower turns\"."
+    "Home, then dot the window column 1 faces.",
+    "Pinch warning below the tower."
    ],
    "views": [
     {
@@ -240,7 +236,7 @@
      "w": 1139,
      "h": 773,
      "size": "main",
-     "caption": "Close-up at the lip ring",
+     "caption": "",
      "callouts": {
       "PST-0009": [
        [

@@ -3,25 +3,25 @@
  "rev": "A",
  "title": "Plate Resort base: turntable drive, electronics and power",
  "status": "Draft for G2 approval",
- "note": "Pictures are from the CAD. A callout bubble names the BOM line (ref) of a part fitted in that step; where a part is used several times, its leader goes to one and a dot marks each. Exploded views show parts pulled apart only to make the fit clear. Quantities are per unit.",
+ "note": "Pictures are from the CAD. Bubbles name the part (ref); a dot marks each one used.",
  "before": {
   "tools": [
-   "Heat-set insert iron with M2.5, M3, M4 and M6 tips (about 245 C for PETG)",
+   "Heat-set insert iron with M2.5, M3, M4 and M6 tips, 245 C",
    "M2 tap and tap handle",
    "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1",
-   "Crimp tool for insulated terminals and ferrules (22-18 AWG); wire stripper; flush cutters",
-   "Soldering iron, for the motor controller's terminal blocks and header pins",
+   "Crimper, stripper, cutters",
+   "Soldering iron",
    "Multimeter",
-   "Computer with Raspberry Pi Imager and a microSD card reader"
+   "Computer with a microSD reader"
   ],
   "consumables": [
    "Hookup wire, 20, 22 and 24 AWG",
    "Heat-shrink, assorted",
-   "Label printer with laminated tape, about 12 mm (lab stock)"
+   "Label printer, 12 mm tape"
   ],
   "safety": [
-   "The insert iron and the soldering iron are hot: let parts cool before handling.",
-   "Switch off at the rocker before touching the wiring; keep a hand on it during the first motion tests."
+   "Irons are hot.",
+   "Rocker off before touching wiring."
   ]
  },
  "wires": [
@@ -68,9 +68,8 @@
     "ECJ-0003": 2
    },
    "notes": [
-    "Two female-female jumpers: keep one plug for the controller header, cut the other end and crimp the receptacles.",
-    "Jumper wire is thinner than the receptacle range: strip it long and fold it double before crimping.",
-    "Plug onto the controller: NO to RC, COM to GND; mark the pins, nothing keys the plugs."
+    "Cut one end, crimp receptacles. Fold wire double.",
+    "NO to RC, COM to GND."
    ]
   },
   {
@@ -103,7 +102,7 @@
      "w": 769,
      "h": 769,
      "size": "main",
-     "caption": "Underside",
+     "caption": "",
      "callouts": {
       "HWN-0009": [
        [
@@ -145,7 +144,7 @@
    },
    "tools": "insert iron",
    "notes": [
-    "M4 from below, M3 in the top bosses."
+    "M4 from below. M3 on top."
    ],
    "views": [
     {
@@ -153,7 +152,7 @@
      "w": 827,
      "h": 767,
      "size": "main",
-     "caption": "Top rim",
+     "caption": "",
      "callouts": {
       "HWN-0008": [
        [
@@ -180,7 +179,7 @@
      "w": 827,
      "h": 767,
      "size": "main",
-     "caption": "Bottom flange",
+     "caption": "",
      "callouts": {
       "HWN-0009": [
        [
@@ -221,7 +220,7 @@
    },
    "tools": "insert iron",
    "notes": [
-    "2 for the limit switch mount, 6 for the lip ring."
+    "2 for limit switch mount, 6 for lip ring."
    ],
    "views": [
     {
@@ -229,7 +228,7 @@
      "w": 829,
      "h": 769,
      "size": "main",
-     "caption": "Top face",
+     "caption": "",
      "callouts": {
       "HWN-0008": [
        [
@@ -288,8 +287,8 @@
    },
    "tools": "insert iron, M2 tap",
    "notes": [
-    "Tap the 2 controller bosses M2, 6 mm deep.",
-    "3 M4 inserts in the raised pads take the standoff studs."
+    "Tap 2 bosses M2, 6 deep.",
+    "3 M4 inserts in the raised pads."
    ],
    "views": [
     {
@@ -297,7 +296,7 @@
      "w": 771,
      "h": 771,
      "size": "main",
-     "caption": "Top face",
+     "caption": "",
      "callouts": {
       "HWN-0007": [
        [
@@ -362,7 +361,7 @@
    },
    "tools": "insert iron",
    "notes": [
-    "Press in from the back."
+    "From the back."
    ],
    "views": [
     {
@@ -370,7 +369,7 @@
      "w": 769,
      "h": 769,
      "size": "main",
-     "caption": "Top face",
+     "caption": "",
      "callouts": {
       "HWN-0007": [
        [
@@ -410,8 +409,7 @@
     "HWX-0005": 1
    },
    "notes": [
-    "Centre the magnet on the rear shaft end; one drop of adhesive.",
-    "Keep adhesive out of the bearing."
+    "1 drop of adhesive. Keep it off the bearing."
    ],
    "shared": {
     "HWA-0002": 1
@@ -422,7 +420,7 @@
      "w": 714,
      "h": 617,
      "size": "main",
-     "caption": "Rear shaft end, magnet shown pulled off",
+     "caption": "",
      "callouts": {
       "HWX-0005": [
        [
@@ -458,8 +456,7 @@
    },
    "tools": "Phillips, hex",
    "notes": [
-    "Mount replaces one diagonal pair of the motor's rear screws.",
-    "AS5600 board chip side toward the magnet."
+    "Chip faces the magnet."
    ],
    "views": [
     {
@@ -467,7 +464,7 @@
      "w": 403,
      "h": 758,
      "size": "main",
-     "caption": "Exploded: mount, M3 screws, board, M2.5 screws",
+     "caption": "",
      "callouts": {
       "PST-0006": [
        [
@@ -529,7 +526,7 @@
     "HWX-0009": 1
    },
    "notes": [
-    "Flat on the motor case, leads toward the controller."
+    "Flat on the case. Kapton over, tie around."
    ],
    "shared": {
     "HWT-0001": 1
@@ -561,7 +558,7 @@
    },
    "tools": "hex",
    "notes": [
-    "Clamp the coupling hub on the 8 mm shaft."
+    "Clamp hub on the 8 mm shaft."
    ],
    "views": [
     {
@@ -569,7 +566,7 @@
      "w": 327,
      "h": 619,
      "size": "main",
-     "caption": "Exploded",
+     "caption": "",
      "callouts": {
       "HWB-0017": [
        [
@@ -668,8 +665,7 @@
    },
    "tools": "hex",
    "notes": [
-    "Nuts slide in the mount's channel.",
-    "Fit wire W5 to the switch tabs first."
+    "W5 on the tabs first."
    ],
    "views": [
     {
@@ -677,7 +673,7 @@
      "w": 1139,
      "h": 773,
      "size": "main",
-     "caption": "Close-up, exploded",
+     "caption": "",
      "callouts": {
       "PST-0010": [
        [
@@ -728,7 +724,7 @@
      "w": 679,
      "h": 447,
      "size": "small",
-     "caption": "Where it goes",
+     "caption": "",
      "callouts": {}
     }
    ]
@@ -744,8 +740,7 @@
    },
    "tools": "hex",
    "notes": [
-    "Converter screws go up through the floor.",
-    "Controller: terminal blocks and header pins soldered on first."
+    "Solder Tic terminals and header first."
    ],
    "views": [
     {
@@ -803,8 +798,7 @@
    },
    "tools": "Phillips",
    "notes": [
-    "Card flashed before fitting (software appendix).",
-    "Check the pHAT clears the cooler."
+    "Flash the card first."
    ],
    "views": [
     {
@@ -888,16 +882,14 @@
     "HWS-0005": 3,
     "HWS-0002": 3
    },
-   "notes": [
-    "Lower standoff into the floor pad insert, upper standoff into it."
-   ],
+   "notes": [],
    "views": [
     {
      "img": "pictures/step15a.png",
      "w": 915,
      "h": 592,
      "size": "main",
-     "caption": "Upper standoffs shown lifted",
+     "caption": "",
      "callouts": {
       "HWS-0005": [
        [
@@ -941,8 +933,7 @@
     "ECJ-0006": 1
    },
    "notes": [
-    "Rocker snaps in, long side vertical.",
-    "Fit W1 and W2 to the rocker tabs before it snaps in."
+    "W1, W2 on the rocker before it snaps in."
    ],
    "wires": [
     "W1",
@@ -954,7 +945,7 @@
      "w": 1139,
      "h": 711,
      "size": "main",
-     "caption": "Panel, from outside; parts shown pulled out",
+     "caption": "",
      "callouts": {
       "ECX-0003": [
        [
@@ -999,9 +990,7 @@
     "HWB-0017": 4
    },
    "tools": "hex",
-   "notes": [
-    "Screws up through the floor."
-   ],
+   "notes": [],
    "views": [
     {
      "img": "pictures/step17a.png",
@@ -1052,8 +1041,8 @@
     "W6"
    ],
    "notes": [
-    "With the deck beside the shell on its cables: motor leads (W6) and the thermal protector into W3.",
-    "Before power: check 12 V polarity at the converter and the controller (P5). Then power from the adapter, rocker on, and trim the 5 V output to 5.1 V at the pHAT (P6). Rocker off."
+    "W6 motor leads, W3 protector.",
+    "Check 12 V polarity (P5). Set 5.1 V (P6)."
    ],
    "views": [
     {
@@ -1095,8 +1084,8 @@
    },
    "tools": "hex",
    "notes": [
-    "Plug the limit switch (W5) onto the controller header and the encoder Qwiic cables (pHAT to AS5600 to BME280) before lowering the deck.",
-    "Lower the deck onto the standoffs, feeding the cables down; nothing pinched between deck and shell."
+    "Plug W5 and Qwiic cables first.",
+    "Nothing pinched."
    ],
    "wires": [
     "W5"
@@ -1107,7 +1096,7 @@
      "w": 745,
      "h": 692,
      "size": "main",
-     "caption": "Deck shown lifted",
+     "caption": "",
      "callouts": {
       "PST-0003": [
        [
@@ -1177,8 +1166,7 @@
     "W7"
    ],
    "notes": [
-    "Shorting plug (W7) in the E-stop socket, or the E-stop.",
-    "Load the saved Tic settings file and run bringup.py settings (P8)."
+    "Plug in, load Tic settings (P8)."
    ],
    "views": [
     {
@@ -1186,7 +1174,7 @@
      "w": 1139,
      "h": 773,
      "size": "main",
-     "caption": "E-stop socket",
+     "caption": "",
      "callouts": {
       "ECJ-0007": [
        [
@@ -1212,9 +1200,8 @@
    "parts": {},
    "tools": "label printer",
    "notes": [
-    "Serial number (SOP-002 format, e.g. PST-A-0001-261215A) on the back of the shell, beside the panel.",
-    "Beside the barrel jack: \"12 V only: use the supplied adapter\".",
-    "Clean the surface with isopropyl alcohol first; press down for a few seconds."
+    "Serial on the back.",
+    "\"12 V only\" by the jack."
    ],
    "views": [
     {

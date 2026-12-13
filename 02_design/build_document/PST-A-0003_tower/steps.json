@@ -3,17 +3,17 @@
  "rev": "A",
  "title": "Plate Resort tower: 600 mm, 4 columns, 8 tray stacks",
  "status": "Draft for G2 approval",
- "note": "Pictures are from the CAD. A callout bubble names the BOM line (ref) of a part fitted in that step; where a part is used several times, its leader goes to one and a dot marks each. Exploded views show parts pulled apart only to make the fit clear. Quantities are per unit.",
+ "note": "Pictures are from the CAD. Bubbles name the part (ref); a dot marks each one used.",
  "before": {
   "tools": [
-   "Heat-set insert iron with M2.5, M3, M4 and M6 tips (about 245 C for PETG)",
+   "Heat-set insert iron with M2.5, M3, M4 and M6 tips, 245 C",
    "Hex keys 1.5, 2, 2.5 and 4 mm; Phillips #1"
   ],
   "consumables": [
-   "Label printer with laminated tape, about 12 mm (lab stock)"
+   "Label printer, 12 mm tape"
   ],
   "safety": [
-   "The insert iron and the soldering iron are hot: let parts cool before handling."
+   "Irons are hot."
   ]
  },
  "wires": [],
@@ -32,7 +32,7 @@
      "w": 771,
      "h": 771,
      "size": "main",
-     "caption": "Top face",
+     "caption": "",
      "callouts": {
       "HWN-0011": [
        [
@@ -122,7 +122,7 @@
      "w": 553,
      "h": 553,
      "size": "small",
-     "caption": "From above",
+     "caption": "",
      "callouts": {}
     }
    ]
@@ -139,12 +139,12 @@
    "shared": {
     "HWA-0001": 1
    },
-   "tools": "hex; optional: nut comb PST-0011 (printed, see make files)",
+   "tools": "hex",
    "notes": [
-    "The tray holes are 25 mm apart, so the nuts must be too: push every nut to the same end of its slot (mark that end of the rail BOTTOM) before tightening.",
-    "From the back: a drop of Loctite 243 on each M6x10 button head, start it by hand, push the nut to the bottom of its slot, tighten.",
-    "Any method that holds the pitch is fine. One way: drop 8 nuts into the nut comb, lay the rail on them channel side down, start the screws, push the rail toward BOTTOM until it stops, tighten; the comb also stops the nuts turning. Move it along with its first pocket on the last tightened nut.",
-    "Then check P4 on every rail."
+    "All nuts to the BOTTOM end of their slots.",
+    "Loctite 243 on each screw.",
+    "Optional: nut comb PST-0011.",
+    "Check P4."
    ],
    "views": [
     {
@@ -152,7 +152,7 @@
      "w": 367,
      "h": 773,
      "size": "main",
-     "caption": "Close-up of the lowest pair, pulled apart",
+     "caption": "",
      "callouts": {
       "HWN-0013": [
        [
@@ -179,7 +179,7 @@
      "w": 90,
      "h": 768,
      "size": "small",
-     "caption": "All pairs on one rail",
+     "caption": "",
      "callouts": {}
     },
     {
@@ -187,7 +187,7 @@
      "w": 1412,
      "h": 796,
      "size": "small",
-     "caption": "Optional nut comb PST-0011: 8 pockets at 25 mm",
+     "caption": "Nut comb (optional)",
      "callouts": {}
     }
    ]
@@ -202,7 +202,7 @@
    },
    "tools": "hex",
    "notes": [
-    "Slide all 20 nuts in from the ends first: 12 for the adapters, 8 for the brackets."
+    "Slide in 12 + 8 nuts first."
    ],
    "views": [
     {
@@ -210,7 +210,7 @@
      "w": 799,
      "h": 773,
      "size": "main",
-     "caption": "Lowest adapter, screws pulled out",
+     "caption": "",
      "callouts": {
       "PST-0008": [
        [
@@ -278,7 +278,7 @@
      "w": 793,
      "h": 773,
      "size": "main",
-     "caption": "Close-up at the hub",
+     "caption": "",
      "callouts": {
       "HWX-0008": [
        [
@@ -385,8 +385,7 @@
    },
    "tools": "hex",
    "notes": [
-    "One spacer between adapter and rail at each screw.",
-    "The rail's BOTTOM end stands on the hub top. Push the rail down onto the hub while tightening, so all four rails start at the same height."
+    "Rail end down on the hub."
    ],
    "views": [
     {
@@ -394,7 +393,7 @@
      "w": 944,
      "h": 773,
      "size": "main",
-     "caption": "Rail on the lowest adapter, spacer and screw pulled out",
+     "caption": "",
      "callouts": {
       "HWS-0003": [
        [
@@ -435,10 +434,9 @@
    },
    "tools": "hex",
    "notes": [
-    "Lower stack on nuts 1 to 10 (counting up from the hub), upper stack on nuts 11 to 20.",
-    "Screws in holes 1, 5 and 10 of each stack. Start all three by hand before tightening any.",
-    "Push the stack down and against the rail, then tighten bottom, middle, top. No threadlocker. Do not over-tighten in PLA.",
-    "If a screw will not start, a nut is off pitch: recheck that rail with the comb, do not force it."
+    "Nuts 1-10 and 11-20. Holes 1, 5, 10.",
+    "Start all 3, then tighten.",
+    "No Loctite. Snug only (PLA)."
    ],
    "views": [
     {
@@ -446,7 +444,7 @@
      "w": 1139,
      "h": 773,
      "size": "main",
-     "caption": "Close-up: one tray screw pulled out",
+     "caption": "",
      "callouts": {
       "PST-0007": [
        [
@@ -484,7 +482,7 @@
      "w": 1139,
      "h": 731,
      "size": "main",
-     "caption": "Close-up at the top",
+     "caption": "",
      "callouts": {
       "HWX-0004": [
        [
@@ -502,8 +500,8 @@
    "parts": {},
    "tools": "label printer",
    "notes": [
-    "Columns 1 to 4 clockwise seen from above: a label with the column number on the top end of each column's rails.",
-    "Each tray: a label on its front lip, column then position from the bottom, e.g. 1-01 to 1-10."
+    "Column 1-4 on rail tops, clockwise.",
+    "Trays: 1-01 to 1-10."
    ],
    "views": [
     {
