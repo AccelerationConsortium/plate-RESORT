@@ -36,7 +36,10 @@ for name, folder in MAP.items():
         if v["id"] not in res:
             print("missing", v["id"]); continue
         out = f"step{v['id'][-3:]}.png"
-        box, (w, h) = crop(SP / res[v["id"]]["img"], pics / out)
+        src = SP / res[v["id"]]["img"]
+        box, (w, h) = crop(src, pics / out)
+        # Fusion's view coordinates follow the display scaling of the window at capture time
+        SCALE = 1.25 if Image.open(src).size[0] == 1139 else 1.0
         call = {pn: [[round(min(max(x / SCALE - box[0], 0), w), 1), round(min(max(y / SCALE - box[1], 0), h), 1)] for x, y in pts]
                 for pn, pts in res[v["id"]]["pts"].items()}
         tr = [[round(a / SCALE - box[0], 1), round(b / SCALE - box[1], 1), round(c / SCALE - box[0], 1), round(d / SCALE - box[1], 1)]

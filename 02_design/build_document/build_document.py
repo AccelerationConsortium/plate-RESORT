@@ -112,7 +112,7 @@ def figure(v):
         sides[side].append([tgt[1], pn, pts, tgt])
     g = [f'<image href="{e(v["img"])}" x="0" y="0" width="{w}" height="{h}"/>']
     # assembly path: dashed line from each pulled-out part back to where it fits
-    g += [f'<line x1="{a:.0f}" y1="{b:.0f}" x2="{c:.0f}" y2="{d:.0f}" stroke="#444" stroke-width="2" stroke-dasharray="10 6"/>'
+    g += [f'<line x1="{a:.0f}" y1="{b:.0f}" x2="{c:.0f}" y2="{d:.0f}" stroke="#888" stroke-width="1.5" stroke-dasharray="6 5"/>'
           for a, b, c, d in v.get("trails", []) if abs(a - c) + abs(b - d) > 8]
     for side, items in sides.items():
         items.sort(key=lambda it: it[0])
