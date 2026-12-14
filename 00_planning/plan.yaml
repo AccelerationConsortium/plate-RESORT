@@ -40,7 +40,7 @@ roles: roles.yaml
 gates:                     # gates passed together share one actual date and approval
   - {gate: G0, target: 2026-12-10, actual: 2026-12-10, approval: "DR-001, kc: plan looks good ... design review is good"}
   - {gate: G1, target: 2026-12-10, actual: 2026-12-10, approval: "DR-001, kc: plan looks good ... design review is good"}   # G0 + G1 together (balanced), review DR-001
-  - {gate: G2, target: 2026-12-11, actual: null, approval: null}   # before the pooled order
+  - {gate: G2, target: 2026-12-11, actual: 2026-12-14, approval: "DR-002, kc: im happy with g2 lets approve"}
   - {gate: G3, target: 2026-12-31, actual: null, approval: null}
   - {gate: G4, target: 2026-12-31, actual: null, approval: null}   # G3 + G4 together
 skipped_gates: []

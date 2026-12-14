@@ -4,12 +4,12 @@ gate: G2                 # balanced level: G2 on its own
 ecrs: []
 prepared_by: design-agent (Claude Code, Claude Opus 5.5)
 prepared_on: 2026-12-12
-date: null
+date: 2026-12-14
 participants:
   humans: [kc]
   agents: ["design-agent (Claude Opus 5.5)", "review-agent (fresh Claude Code subagent, same model)"]
-conversation: "Claude Code desktop session on plate-resort, 2026-12-11 to 12-12 (not committed)"
-decision: null
+conversation: "Claude Code desktop session on plate-resort, 2026-12-11 to 12-14 (not committed)"
+decision: approved
 ---
 
 # DR-002: G2 design freeze (package and minutes)
@@ -40,7 +40,7 @@ needed).
 
 CAD versions exported: PST-0001 v2, PST-0002 v11, PST-0003 v2, PST-0004 v2, PST-0005 v27,
 PST-0006 v13, PST-0007 v6 (configuration "5 trays"), PST-0008 v2, PST-0009 v2, PST-0010 v2.
-Base PST-A-0002 v5. The tower PST-A-0003 and the top assembly PST-A-0001 are v1.
+Base PST-A-0002 v6, tower PST-A-0003 v2, top assembly PST-A-0001 v2 (joint visibility only since v5 and v1; no geometry change). Nut comb PST-0011 v1 (optional build tool, not on the BOM).
 
 ## Changes since DR-001
 - Parts and BOM: the wiring walk-through added terminals, ferrules, WAGO splices, the USB cable,
@@ -71,7 +71,7 @@ Base PST-A-0002 v5. The tower PST-A-0003 and the top assembly PST-A-0001 are v1.
 | Anything new or unproven? | The base was built and brought up 2026-12-02; new since: standoff stacks, lip ring, rail adapters, BME280 position. Hub sag by FEA (REQ-002); tray droop by FEA in PETG, trays now PLA (T8 measures it) |
 | Buildable from the package alone? | Yes: parts, wiring, order and a picture per step (D1) |
 | Guide: purpose, limits, warnings, service access? | Outline: every risk with a label or instruction control is in section 3 |
-| Independent review findings dispositioned? | 10 open, awaiting kc (below) |
+| Independent review findings dispositioned? | Yes: all 10 by kc, 2026-12-12 (`findings.csv`); G2-F8 (DC rating) and G2-F10 (fit items) stay open to the order and the first build |
 | Adopted design: every inventory line ends somewhere? | Yes (`inventory.csv`); the unit itself was not checked line by line |
 
 ## Independent review
@@ -81,5 +81,30 @@ recommendation; kc's decisions are entered there. It found the BOM, steps and wi
 agreement, and wire gauges and polarity correct. Only G2-F8 (thermal protector DC rating) affects
 the order.
 
+## Minutes
+### Decisions
+| # | Disposition | Reason or action |
+|---|---|---|
+| D1 | accept | Pictures added 2026-12-12 to 12-13; parts gallery and CAD access and routing checks before G3 |
+| D2 | accept | Top assembly updated to base v6 and tower v2 on 2026-12-13; STEP export before the milestones |
+| D3 | accept | kc places the orders; G2-F8 (DC rating) to confirm before the order |
+| D4 | accept | As recommended; the rail adapters stay PETG (PLA offered 2026-12-14, not taken up) |
+| D5 | accept | As recommended |
+
+### Independent findings
+| # | Disposition | Reason |
+|---|---|---|
+| G2-F1 to G2-F7, G2-F9 | accept | Actioned in the package (`findings.csv`) |
+| G2-F8 | accept in part | REQ-014 limit raised to 70 C; the DC rating is still to confirm before the order |
+| G2-F10 | accept | Settled at the first build on the traveller |
+
+### Added after the independent review
+Nut placement on the DIN rails (tower step 3, check P4: 25.0 +/- 0.3 mm, 225.0 +/- 0.5 mm over 10
+nuts, any method; the nut comb PST-0011 is optional), tray alignment (step 7, check P2), and labels
+(base 21, tower 9, top 5).
+
 ## Approval (SOP-001 §7)
-Not yet given.
+- **Question asked:** none; kc gave the approval unprompted after the G2 package, the review copy and the findings were discussed.
+- **Answer:** "im happy with g2 lets approve"
+- **By / when:** kc, 2026-12-14, Claude Code desktop session on plate-resort (not committed)
+- **Scope:** PST-A-0001 rev A approved for build: the three build documents and their appendices as in git at the commit that records this approval.

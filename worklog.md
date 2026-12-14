@@ -2,6 +2,16 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-14
+- **G2 approved** (DR-002, kc: "im happy with g2 lets approve"). Build documents set to Approved for
+  build. Findings G2-F1 to F7 and F9 closed; G2-F8 (thermal protector DC rating, before the order)
+  and G2-F10 (fit items, at the first build) open.
+- Callout and dashed-line positions fixed on views captured after a Fusion display-scale change.
+- 23 stale agent worktrees removed from the github folder; rulebook PR #89 (worktree rule) merged.
+- kc started printing the base in PETG; finds the half-printed part flexible.
+- **Next:** Fusion milestones `<PN> rev A` on the exported versions (check none is newer), top
+  assembly STEP; kc places the orders after the DC rating check.
+
 ## 2026-12-12: design-agent (agent), with kc
 - **Changed:** G2 package drafted. `bom.csv` filled from the BOM proposal with callouts (A custom,
   B bought, C wire-making, H hardware; 76 lines, steps match). `build_document.py` writes the
