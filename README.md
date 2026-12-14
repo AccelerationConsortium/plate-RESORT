@@ -1,5 +1,7 @@
 # Plate Resort
 
+**[Project tracker](https://accelerationconsortium.github.io/plate-RESORT/)**: where the project stands, what is next and what needs a decision, with links to every record. It follows the work in progress on each branch.
+
 A motorized, rotating plate store for lab automation. A stepper-driven base turns a tower of plate hotels so that the requested column of well plates faces a robot arm.
 
 <!-- TODO: photo -->

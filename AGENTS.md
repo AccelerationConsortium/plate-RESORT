@@ -116,8 +116,9 @@ human for approval.
 
 - `tools/lifecycle.py` writes the project tracker (`lifecycle.html`) from the records: status and what is next, the
   gate timeline, what needs a decision, what is carried forward, requirements and risks, builds, and a key to every
-  kind of number. `.github/workflows/lifecycle.yml` publishes it with GitHub Pages on every change to `main` (the
-  human turns Pages on once: repository Settings, Pages, source "GitHub Actions"). Run the tool before a gate review
+  kind of number. `.github/workflows/lifecycle.yml` publishes it with GitHub Pages on every push to any
+  branch (`tools/tracker_site.py`: `main` and every active branch; the front page is the branch that changed
+  last). Its link is the first line of `README.md`. Run the tool before a gate review
   and read the page as the approver would: nothing may look open that is not.
 - `tools/redline_pdf.py` writes the marked-up redline PDFs after a build (SOP-004 section 10).
 - Keep the records in the words the tracker reads (minimalQMS `docs/INTERFACES.md`, "Status words"): at G3 every risk

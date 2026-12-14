@@ -1,9 +1,15 @@
-# Publishes the project lifecycle tracker (tools/lifecycle.py) with GitHub Pages on every change to main.
+# Publishes the project lifecycle tracker with GitHub Pages on every push to any branch, so it follows the work
+# while it is in progress (gate work, change requests), not only the released state on main.
+# tools/tracker_site.py builds one tracker per branch: main and every branch not yet merged into main that changed
+# in the last 30 days. The front page is the branch that changed last; a bar on each page links to the others.
 # The pages are generated here, not kept in the repo: they are a view of the records, not records.
+# One-time settings (tools/tracker_site.py does not change them): Settings, Pages, source "GitHub Actions"; and the
+# github-pages environment lets every branch deploy (Settings, Environments, github-pages, no branch restriction).
 name: Lifecycle tracker
 on:
   push:
-    branches: [main]
+    branches: ["**"]
+  delete:
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,16 +26,13 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - run: python tools/lifecycle.py
-      - name: Assemble the site (the tracker pages plus the files they link to)
-        run: |
-          mkdir _site
-          rsync -a --exclude .git --exclude _site --exclude .github ./ _site/
-          echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=lifecycle.html"><a href="lifecycle.html">Project lifecycle tracker</a>' > _site/index.html
+      - run: python tools/tracker_site.py --out _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
