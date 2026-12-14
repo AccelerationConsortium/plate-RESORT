@@ -9,8 +9,15 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 - Callout and dashed-line positions fixed on views captured after a Fusion display-scale change.
 - 23 stale agent worktrees removed from the github folder; rulebook PR #89 (worktree rule) merged.
 - kc started printing the base in PETG; finds the half-printed part flexible.
-- **Next:** Fusion milestones `<PN> rev A` on the exported versions (check none is newer), top
-  assembly STEP; kc places the orders after the DC rating check.
+- G2-F8 closed: the protector's DC rating accepted as is (kc). Merged sub-branches `qms/as-found`,
+  `qms/bom-proposal`, `qms/design-notes` and `feat/v3-bringup` deleted (no commits outside the gate
+  branch). PR #7 into `main` closed unmerged (kc); the work stays on `qms/g0-g1-review`.
+- Milestones `<PN> rev A` marked on the exported versions of 10 custom parts: PST-0001 v2, 0002 v11,
+  0003 v2, 0004 v2, 0005 v27, 0006 v13, 0008 v2, 0009 v2, 0010 v2, 0011 v1. Not marked:
+  - PST-0007 v6: a configured design; the API cannot milestone it.
+  - PST-A-0001, 0002, 0003: kc saved newer versions (top v3, base v7, tower v3, 2026-12-14
+    13:29 to 13:31, no description) after the exported v2, v6, v2.
+- **Next:** milestones on PST-0007 and the three assemblies; top assembly STEP.
 
 ## 2026-12-12: design-agent (agent), with kc
 - **Changed:** G2 package drafted. `bom.csv` filled from the BOM proposal with callouts (A custom,

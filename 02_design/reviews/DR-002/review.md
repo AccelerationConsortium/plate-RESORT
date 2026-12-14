@@ -71,7 +71,7 @@ Base PST-A-0002 v6, tower PST-A-0003 v2, top assembly PST-A-0001 v2 (joint visib
 | Anything new or unproven? | The base was built and brought up 2026-12-02; new since: standoff stacks, lip ring, rail adapters, BME280 position. Hub sag by FEA (REQ-002); tray droop by FEA in PETG, trays now PLA (T8 measures it) |
 | Buildable from the package alone? | Yes: parts, wiring, order and a picture per step (D1) |
 | Guide: purpose, limits, warnings, service access? | Outline: every risk with a label or instruction control is in section 3 |
-| Independent review findings dispositioned? | Yes: all 10 by kc, 2026-12-12 (`findings.csv`); G2-F8 (DC rating) and G2-F10 (fit items) stay open to the order and the first build |
+| Independent review findings dispositioned? | Yes: all 10 by kc, 2026-12-12 (`findings.csv`); G2-F10 (fit items) stays open to the first build |
 | Adopted design: every inventory line ends somewhere? | Yes (`inventory.csv`); the unit itself was not checked line by line |
 
 ## Independent review
@@ -87,7 +87,7 @@ the order.
 |---|---|---|
 | D1 | accept | Pictures added 2026-12-12 to 12-13; parts gallery and CAD access and routing checks before G3 |
 | D2 | accept | Top assembly updated to base v6 and tower v2 on 2026-12-13; STEP export before the milestones |
-| D3 | accept | kc places the orders; G2-F8 (DC rating) to confirm before the order |
+| D3 | accept | kc places the orders |
 | D4 | accept | As recommended; the rail adapters stay PETG (PLA offered 2026-12-14, not taken up) |
 | D5 | accept | As recommended |
 
@@ -95,7 +95,7 @@ the order.
 | # | Disposition | Reason |
 |---|---|---|
 | G2-F1 to G2-F7, G2-F9 | accept | Actioned in the package (`findings.csv`) |
-| G2-F8 | accept in part | REQ-014 limit raised to 70 C; the DC rating is still to confirm before the order |
+| G2-F8 | accept in part | REQ-014 limit raised to 70 C; the DC rating accepted as is (kc, 2026-12-14) |
 | G2-F10 | accept | Settled at the first build on the traveller |
 
 ### Added after the independent review
