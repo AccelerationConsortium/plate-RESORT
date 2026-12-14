@@ -3,8 +3,11 @@
 # tools/tracker_site.py builds one tracker per branch: main and every branch not yet merged into main that changed
 # in the last 30 days. The front page is the branch that changed last; a bar on each page links to the others.
 # The pages are generated here, not kept in the repo: they are a view of the records, not records.
-# One-time settings (tools/tracker_site.py does not change them): Settings, Pages, source "GitHub Actions"; and the
-# github-pages environment lets every branch deploy (Settings, Environments, github-pages, no branch restriction).
+# Two jobs, as in GitHub's own Pages workflow: the deploy job starts once the build job's upload is registered.
+# In one job the deploy step sometimes looked for the upload before GitHub had registered it ("No artifacts named
+# github-pages"), and the run failed although the site was built.
+# One-time settings (the agent sets them when the repository is first pushed): Settings, Pages, source "GitHub
+# Actions"; and the github-pages environment lets every branch deploy (no branch restriction).
 name: Lifecycle tracker
 on:
   push:
@@ -19,22 +22,26 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  publish:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python tools/tracker_site.py --out _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install pyyaml
-      - run: python tools/tracker_site.py --out _site
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
