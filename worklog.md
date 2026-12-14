@@ -17,7 +17,12 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
   - PST-0007 v6: a configured design; the API cannot milestone it.
   - PST-A-0001, 0002, 0003: kc saved newer versions (top v3, base v7, tower v3, 2026-12-14
     13:29 to 13:31, no description) after the exported v2, v6, v2.
-- **Next:** milestones on PST-0007 and the three assemblies; top assembly STEP.
+- kc: today's assembly saves (top v3, base v7, tower v3) were only moving and hiding, and can be
+  discarded; rev A is the exported top v2, base v6, tower v2.
+- The API marks a milestone only on a design's latest version, whichever version is asked for:
+  `PST-A-0001 rev A` landed on top v3, not v2. To fix by hand in the Data Panel: remove it from
+  v3, mark top v2, base v6, tower v2 and PST-0007 v6 (a configured design, refused by the API).
+- **Next:** those four milestones (kc); top assembly STEP.
 
 ## 2026-12-12: design-agent (agent), with kc
 - **Changed:** G2 package drafted. `bom.csv` filled from the BOM proposal with callouts (A custom,
