@@ -1,0 +1,27 @@
+# SOP-006-A01 Build record header
+build: B001
+started: 2026-12-14              # first plate sliced
+builder: kc
+assembly: {pn: PST-A-0001, rev: A, state: approved-for-build}   # DR-002, 2026-12-14
+built_from: {commit: e29b213, cad: "Fusion PST-A-0001 v2, PST-A-0002 v6, PST-A-0003 v2 (rev A milestones)"}
+qms_rev: "1.0.0"
+config:
+  PST-A-0002: A
+  PST-A-0003: A
+  PST-0001: A
+  PST-0002: A
+  PST-0003: A
+  PST-0004: A
+  PST-0005: A
+  PST-0006: A
+  PST-0007: A
+  PST-0008: A
+  PST-0009: A
+  PST-0010: A
+units: []                        # added at assembly
+purchases: []                    # December pooled order lines, added when the order is placed
+from_stock: []
+made_in_house: []                # added as plates finish (print_log.csv)
+equipment: []
+deviations: []
+nonconformances: []
