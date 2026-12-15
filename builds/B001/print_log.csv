@@ -7,5 +7,5 @@ PST-0006,PST-0006 encoder mount rev A,1,PST-0006 Encoder mount.stl (not a B001 p
 PST-0009,PST-0009 hub lip ring half rev A,2,Lip ring half.stl (not a B001 plate),EQ-004 headache (P1S),not recorded,done,2026-12-14 02:28,-,DEV-002: printed before G2 from a working export; check against rev A at the build
 PST-0010,PST-0010 limit switch mount rev A,1,not recorded,not recorded,not recorded,done,2026-12-14,-,DEV-002: printed before G2 (kc); not in the cloud task history
 PST-0005,PST-0005 base floor rev A,1,B001_print_P1S_floor.3mf,EQ-004 headache (P1S),"Bambu PETG HF, black (AMS slot 4)",done,2026-12-15 00:34,2026-12-15 04:12,sliced for P1S; a first start at 2026-12-14 23:40 was stopped after 52 min
-PST-0001,PST-0001 turntable hub rev A,1,B001_print_H2S_hub.3mf,EQ-005 toothache (H2S),"Bambu PETG HF, black (AMS slot 4)",sliced,-,-,"4 walls, 50% gyroid; about 7.6 h, 174 g"
+PST-0001,PST-0001 turntable hub rev A,1,B001_print_H2S_hub.3mf,EQ-005 toothache (H2S),"Bambu PETG HF, black (AMS slot 4)",sliced,-,-,"4 walls, 50% cubic; about 3.4 h, 180 g"
 PST-0008,PST-0008 rail adapter rev A,3,B001_print_P1S_rails.3mf,EQ-004 headache (P1S),"Bambu PETG HF, black (AMS slot 4)",sliced,-,-,"4 walls, 50% grid; about 5.6 h, 273 g"
