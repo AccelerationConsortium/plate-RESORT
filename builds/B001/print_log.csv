@@ -1,2 +1,3 @@
 pn,description,qty,file,printer,filament,state,started,finished,notes
 PST-0003,PST-0003 base deck rev A,1,B001_print_P1S_deck.3mf,-,-,sliced,-,-,sliced for P1S
+PST-0004,PST-0004 base shell rev A,1,B001_print_H2S_shell.3mf,-,-,sliced,-,-,sliced for H2S
