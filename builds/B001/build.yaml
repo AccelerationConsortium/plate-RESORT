@@ -23,5 +23,5 @@ purchases: []                    # December pooled order lines, added when the o
 from_stock: []
 made_in_house: []                # added as plates finish (print_log.csv)
 equipment: []
-deviations: []
+deviations: [DEV-002]
 nonconformances: []
