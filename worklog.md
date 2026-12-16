@@ -2,6 +2,25 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-16: design agent (agent), CAD for B001 redlines RL-B001-18 and RL-B001-08
+- **Changed (agent, Fusion):** limit switch moved to the motor-controller side for the deck reprint
+  (design notes section 16). PST-0003 Base deck v3 (wire window and mount inserts turned 180 deg),
+  PST-0010 Limit switch mount v3 (`switch_travel` 4 mm: up-down adjustment), PST-A-0002 Base v8,
+  PST-A-0001 Plate Resort v4 (tower turned 180 deg to show home). Deck and mount STL and f3d
+  re-exported into the A02 make files; revision stays A (a fix found in B001).
+- kc, 2026-12-16 (B001 session): "Priority is to reprint the deck. That limit switch position must be
+  swapped. Let's make sure it gets reprinted tonight." Nothing printed by the agent.
+- Base v8 and top v4 were saved on top of kc's base v7 and top v3 (moving and hiding only, which kc
+  said could be discarded); nothing in either is hidden and every joint is healthy.
+- **Next:** kc slices and prints the deck v3 (same settings as the B001 deck); the B001 session updates
+  base steps 9 and 16, W5 in wiring.csv and the top-assembly window step; redlines RL-B001-08 and
+  RL-B001-18 answered there with the text this session hands over.
+- **Blocked / unsure:** whether home must face the robot (if so, the cam moves and the hub is
+  reprinted). Not updated: `agent-models.csv` in the private playbook (it has uncommitted changes on
+  another branch).
+- **Time:** agent about 1.5 h on design (CAD) and 0.3 h on documentation; human hands-on about
+  0.1 h on design (messages relayed through the B001 session). Product time, by the agent's reading.
+
 ## 2026-12-14
 - **G2 approved** (DR-002, kc: "im happy with g2 lets approve"). Build documents set to Approved for
   build. Findings G2-F1 to F7 and F9 closed; G2-F8 (thermal protector DC rating, before the order)

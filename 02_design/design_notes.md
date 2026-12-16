@@ -768,3 +768,39 @@ have. kc's decisions:
   before any is tightened. Check P2 now measures tray 1 and tray 10 heights on all columns (proposed limit 1 mm,
   to confirm with the robot) and slides a plate into every tray. New check P4: the comb drops over every run of
   nuts.
+
+## 16. Limit switch moved to the motor-controller side, 2026-12-16 (B001)
+
+- **Problem (kc, 2026-12-16):** "we moved the tic without moving the limit switch. now we just need a
+  longer wire to reach the back. not a dealbreaker but its better to move the limit switch. ... lets
+  just redesign the deck and flip it". The switch sat at 90 deg (the panel side, r 55 mm); the Tic is
+  directly opposite at 270 deg, on the floor about 62 mm below the deck (B001 redline RL-B001-18).
+  Later the same day, in the B001 session: "Priority is to reprint the deck. That limit switch
+  position must be swapped. Let's make sure it gets reprinted tonight."
+- **Change (agent, not checked by a person):**
+  - `PST-0003 Base deck` v3: the 24 x 8 mm wire window (now y -52.6 to -60.6 mm) and the two M3
+    insert holes for the mount (y -51.6 mm, 40 mm apart) turned 180 deg about the axis. Both sketches
+    fully constrained. Nothing else changed: the carrier is round, the six lip ring inserts repeat
+    every 60 deg.
+  - `PST-0010 Limit switch mount` v3: `switch_travel` 1.5 to 4 mm. The switch slots now run 13.4 to
+    19.8 mm above the deck, the nut pockets 12 to 23 mm; mid travel stays at 16.6 mm, so the nominal
+    switch height is unchanged. This is the up-down adjustment kc asked for (RL-B001-08); the switch
+    is set in the top assembly with the hub on, as the instruction already says. The M3 hole pattern
+    is unchanged, so the new mount also fits the B001 deck.
+  - `PST-A-0002 Base` v8: deck v3, mount v3. The mount-to-deck joint was remade (mount hole 2 on
+    deck hole 1, rigid, 180 deg) so the switch still faces outward. The pedestal is 0.6 mm from the
+    carrier as before; the mount's foot ends are about 1.7 mm from the countersunk heads of the two
+    rear standoff screws. Interference near the switch: only inserts in plastic and screws in inserts.
+  - `PST-A-0001 Plate Resort` v4: base v8; the tower turned 180 deg on `J_tower_hub_on_thrust_washer`
+    so the model shows home. The only overlap is the cam on the SS-5T plunger: pressed 0.9 mm at home.
+- **Home position: hub and lip ring unchanged (no hub reprint).** The home cam (`PST-0001`, r 55 mm,
+  under the hub at its home mark) now reaches the switch half a turn later. At home the hub's home
+  mark sits in the reference window of the lip ring half on the controller side (both halves are the
+  same design, each with its window). The home offset is set at each build by eye anyway (REQ-013).
+  On a 4-column tower the column that faces a given side at home shifts by two; the top-assembly
+  window step must name the window on the controller side. Not decided: whether home must face the robot (kc did not answer; if it
+  must, the cam moves on the hub and the hub is reprinted).
+- **Wire W5:** about 100 mm from the switch tabs straight down through the window to the controller
+  (CAD estimate, the controller's RC and GND pins are not modelled), against more than 200 mm along
+  the old route. The 150 mm jumpers (ECW-0005) stay and now have slack.
+- **For B001:** the printed deck (v2) stays, with a longer W5 (kc). The deck v3 is for the reprint.
