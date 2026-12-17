@@ -2,6 +2,32 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-17: design agent (agent), converter ring terminals modelled (B001)
+- kc, 2026-12-16 (relayed by the B001 session): "Connectors shouldn't be ghost designs. They can be
+  imported because I think we would have been able to see interference of the fork had it been in there."
+- **Changed (agent, Fusion):** ECJ-0025 Ring terminal M3 22-16 AWG red v4 in `OTS library/ECJ`, from
+  TE's STEP for 8-31880-1 (downloaded 2026-12-16 with kc's OK; kc accepted TE's ECAD model terms),
+  recoloured red sleeve and tin-look metal. ECW-0013 Patch cable Cat6 slim 15 cm (ghost) v1 in
+  `OTS library/ECW`. PST-A-0002 Base v10 (ECW-0003 ghost replaced by ECW-0013, six ECJ-0009 fork
+  ghosts removed) and v11 (six ECJ-0025 jointed to the SD-15A-05 screw seats: two stacked on each
+  12 V input, one on each 5 V output). PST-A-0001 Plate Resort v5 (base reference v11).
+- Base v9 was saved by mistake into a stale v7 copy held open by kc's xArm scratch layout, so v9 has
+  the switch back on the panel side. v10 was saved from v8 and replaces it; its description says so.
+- **Interference (base v11, rings vs converter, barriers and shell):** ring tongues overlap the
+  converter model's screw heads, which the supplier model draws seated on the plate (expected, a
+  model simplification). The lower rings' sleeves sit about 1 mm into the terminal block's front
+  lip, so the real rings tilt up slightly. The two stacked rings on each input overlap each other when
+  modelled flat; the real upper ring rides up on the lower one, and the space above the terminal row
+  is clear up to the deck. No ring touches a barrier (tongue 5.54 mm, barriers 6.62 mm apart).
+- **CAD BOM check (base v11):** ECJ-0025 6 and ECW-0013 1 match the B001 base bom.csv. Differences
+  already known: HWB-0003 8 in CAD against 4 (HWB-0003 stands in for HWB-0037), and HWB-0029,
+  HWM-0002, -0003, -0004 and -0006 are modelled in the base but listed on the top BOM.
+- **Next:** the B001 session sets `cad_source` for ECJ-0025 and ECW-0013 in the base bom.csv and drops
+  the "ghost design still ..." notes; the parts library gets `model` and `model_source` for both
+  (PR #52 branch) and their rows in the private `models.csv`.
+- **Time:** agent about 1.5 h on design (CAD) and 0.2 h on documentation; human hands-on about 0.1 h
+  (the TE download approval, the terms, and handing Fusion back). Product time, by the agent's reading.
+
 ## 2026-12-16: design agent (agent), CAD for B001 redlines RL-B001-18 and RL-B001-08
 - **Changed (agent, Fusion):** limit switch moved to the motor-controller side for the deck reprint
   (design notes section 16). PST-0003 Base deck v3 (wire window and mount inserts turned 180 deg),
