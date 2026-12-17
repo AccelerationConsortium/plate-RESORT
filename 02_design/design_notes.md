@@ -512,6 +512,29 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
     break on the disc instead of 2 mm doubles the flat bearing to 3 mm, and a 3 mm larger disc (with
     the ring wall moved out to match) would give 4.5 mm. Not checked: the ring's strength under a
     knock (not calculated).
+- **Stiffer ring, one-band window (2026-12-17, later, B001).** kc: "Can you make it more rigid? Holes
+  stay the same but other ring add more rigidity." Then, on the window: "No, let's reprint this not
+  with two lines, but one thick line, where it can be touching. That's both easier to print and
+  easier to read. We could even do a second colour with AMS." `PST-0009` v3 to v4:
+  - Wall 4 to 4.5 mm, outward only (inward is the hub disc gap). Not 5 mm: a 1/4 in bit holder
+    on the deck screws (r 83) would then clear the wall by only 0.35 mm; at 4.5 mm it clears 0.85 mm.
+    `split_screw_r` is now fixed at 84 mm instead of following the wall, so no hole moved.
+  - A rim on the lip top, r 75 to 78.5, 6 mm tall (`lip_rim_w`, `lip_rim_h`): the lip and wall now
+    form an L with a flange at each end, which is what stiffens the long thin arc. Lip top 50.8 mm
+    above the deck; 15.6 mm clear of the lowest rotating part (coupling nuts at 66.4 mm).
+  - Four gussets between the flange and the wall, 3 mm thick, 20 mm tall, out to 1 mm inside the
+    flange edge, at 45, 75, 105 and 135 deg from the split (`gusset_h`, `gusset_t`,
+    `gusset_start_angle`, `gusset_pitch`): 15 deg from each deck screw and clear of the split screw's
+    driver path along the split line. No root fillets yet.
+  - Window: the two 1 mm lines are replaced by one band, `reference_window_gap` wide (2.11 mm, same
+    formula and limits), r 69 to 75, pocketed 0.6 mm and filled by a separate body,
+    `Reference band inlay`, for a second filament. A column passes while the visible hub mark lies
+    within the band; its edge touching the band edge is exactly REQ-001's 1 mm at the plate. Making
+    "touching the line" itself the pass rule does not work: with a 1 mm hub mark the line would be
+    0.1 mm wide. To tighten the check, lower `position_tolerance` (0.75 mm gives a 1.83 mm band).
+  - Holes checked unchanged (deck countersinks at r 83, 30/90/150 deg; split holes at x +/-84, z 9).
+    Top `PST-A-0001` v7: interference unchanged (insert press fits and head seating only); the rim,
+    gussets and inlay touch nothing. Still not checked: strength (not calculated).
 
 ## 11. G2 design changes, 2026-12-10
 

@@ -2,6 +2,20 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-17: design agent (agent), lip ring stiffened, one-band window (B001)
+- kc (relayed by the B001 session): "Can you make it more rigid? Holes stay the same but other ring
+  add more rigidity." kc, here: "No, let's reprint this not with two lines, but one thick line, where
+  it can be touching. That's both easier to print and easier to read. We could even do a second
+  colour with AMS."
+- **Changed (agent, Fusion):** PST-0009 v4: wall 4.5 mm, 6 mm rim on the lip, 4 gussets; the two-line
+  window is one 2.11 mm band inlaid 0.6 mm as its own body. Top PST-A-0001 v7. Every hole unchanged.
+  Ring STL, inlay STL, two-body 3MF and f3d exported; README, BOM note, REQ-013 test, checks F2 and
+  T12, design notes 10.4 updated.
+- **Next:** kc picks the band colour and prints the two halves (flange down, no supports).
+- **Not checked:** ring strength; gussets have no root fillets.
+- **Time:** agent about 0.8 h design, 0.2 h documentation; human about 10 to 15 min (questions on the
+  window). Product time.
+
 ## 2026-12-17: design agent (agent), lip ring halves screwed together (B001)
 - kc (relayed by the plate resort session): "I would like to be able to screw in the lip ring half.
   Ideally just this part gets changed but anything we can do to make this more secure would be nice."
