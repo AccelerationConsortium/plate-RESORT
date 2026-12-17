@@ -470,6 +470,48 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   on a hub HWN-0011 insert, as before, and the kit's button head screw reaches 6 mm into it. The
   bottom-leg T-nut is not used on this build (the screw goes into the insert); in the model it
   sits inside the hub. `RG_tower` was rebuilt after the swap (it held the removed gussets).
+- **Where the ring is fitted (2026-12-17):** on freestanding builds only. The 80-plate tower is held
+  by its own top bearing and does not need it (kc, above). The deck always has the 6 inserts.
+- **Halves screwed together, lip thicker (2026-12-17, B001).** kc: "I would like to be able to
+  screw in the lip ring half. Ideally just this part gets changed but anything we can do to make
+  this more secure would be nice." Only `PST-0009 Hub lip ring half` changed, v2 to v3 (the PN
+  design; the versions in section 11 are the earlier file's):
+  - A tab on each end of each half, outside the wall at flange level: r 76 to 90 (into the wall,
+    so it is not a thin tangent attachment), 12 mm tall above the flange (`split_tab_h`), 2 mm
+    fillets to the wall. One M3 x 10 flat head (HWB-0007) crosses each split line, tangentially,
+    at r 84, 9 mm above the deck (`split_screw_r`, `split_screw_z`), into an M3 heat-set insert
+    (HWN-0008) in the other half's tab: insert hole 5.2324 x 7 mm, flat bottom, opening on the
+    split face (`split_insert_hole_d`, `split_insert_hole_depth`); the insert side tab is 9 mm
+    long (`split_tab_insert_len`), the head side 5 mm with a 6.9 mm 90 deg countersink
+    (`split_tab_head_len`). The screw reaches 5.45 mm past the split: the whole 3.81 mm insert,
+    and 1.6 mm spare in the hole. Boss around the insert 12 x 12 mm, twice the 5.59 mm insert OD.
+  - Each half has the insert at one end and the screw head at the other, so the two halves are
+    still one design, the second turned 180 deg. Both still slide in from the side over the hub
+    rim after the hub is in, with the tower on: the tabs are outside the wall and end at the
+    split line, so the second half's tab meets the first's face to face. The driver reaches each
+    split screw along the split line over the flange; nothing is there within 35 mm (checked in
+    the top assembly).
+  - Lip 2.5 to 4 mm (`lip_t`), upward: lip top from 43.3 to 44.8 mm above the deck; the 0.3 mm gap
+    to the hub disc is unchanged. Checked through a full turn: the lowest rotating parts over the
+    lip band (r 69.2 to 78.5) are the rail coupling nuts at 66.4 mm and the trays at 69 mm, so
+    21.6 mm stays clear.
+  - Deck screws M3 x 6 to M3 x 10 flat head (HWB-0007), as the deck is unchanged: the deck is 6 mm
+    thick at r 83 and the insert 3.81 mm long, so the 6 mm screw engaged about 3 mm and the 10 mm
+    one takes the whole insert. Its tip ends 1.45 mm below the deck underside; nothing is within
+    37 mm below the six holes. One screw size for the whole ring (8 per unit).
+  - Print: flange on the bed, as before. The split holes are horizontal: the 5.23 mm insert hole
+    and the 3.4 mm clearance hole print with a slight droop at the top (the iron and the screw
+    clear it); the countersink overhang is 45 deg. No supports.
+  - In `PST-A-0001 Plate Resort` v6: ring v3, 8 HWB-0007 and 2 HWN-0008, all jointed. Interference
+    around the ring: the insert press fits and the screw heads' seating in their countersinks
+    (1.6 mm3) only; no contact with the hub, rails or brackets.
+  - More overlap on the disc would need the hub changed (not done). Now the lip covers the flat
+    top of the disc by 1.5 mm (r 69.5 to 71); outside that the disc has its 2 mm edge break, so on
+    a hard lift the lip bears on the rounded edge. The lip cannot move inward instead: the DIN rails
+    stand 3.3 mm inside it, the clearance kc asked for. A hub change would gain it: a 0.5 mm edge
+    break on the disc instead of 2 mm doubles the flat bearing to 3 mm, and a 3 mm larger disc (with
+    the ring wall moved out to match) would give 4.5 mm. Not checked: the ring's strength under a
+    knock (not calculated).
 
 ## 11. G2 design changes, 2026-12-10
 

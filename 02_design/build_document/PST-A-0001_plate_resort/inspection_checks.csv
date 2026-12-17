@@ -1,5 +1,5 @@
 pn,check_id,characteristic,method,criterion,sample,notes
-PST-A-0001,F1,Tower seating,Lift the tower by hand,Tower does not lift off: lip ring halves fitted with all 6 screws,every unit,Step 4 (RISK-007)
+PST-A-0001,F1,Tower seating,Lift the tower by hand,Tower does not lift off: lip ring halves fitted with all 8 screws (2 across the splits, 6 into the deck),every unit,Step 4 (RISK-007)
 PST-A-0001,F2,Home offset,Home; look through the reference window,Home mark centred in the window; offset saved,every unit,Step 4 (REQ-013)
 PST-A-0001,T1,REQ-001 repeat position,bringup.py index and load tests; robot or dial indicator at the bottom and top tray,Within 1 mm at every column over 20 moves under load,first unit,Test procedure to be written from bringup.py before G3
 PST-A-0001,T2,REQ-002 hub sag,Analysis (02_design/analysis/base_225_fea),0.5 mm or less at 25 kg,design,Done: about 0.46 mm at 25 kg
