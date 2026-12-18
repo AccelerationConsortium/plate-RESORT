@@ -1,0 +1,22 @@
+{
+  "started": "2026-12-17 16:48:41",
+  "tests": {
+    "preflight": {
+      "status": "WARN",
+      "detail": "",
+      "notes": [
+        "could not read \"y\" as a voltage"
+      ]
+    },
+    "pi": {
+      "status": "PASS",
+      "detail": "",
+      "notes": [
+        "no under-voltage alarm (rpi_volt hwmon)",
+        "CPU 42.5 C",
+        "/dev/i2c-1 present"
+      ]
+    }
+  },
+  "pi_5v": null
+}

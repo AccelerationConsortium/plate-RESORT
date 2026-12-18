@@ -10,6 +10,8 @@ Tests the components one at a time, in the order they depend on each other:
   switch     SS-5 home switch on Tic RC (W7): press/release seen by the Tic
   encoder    AS5600 on the Qwiic bus (W5): present, magnet in range, quiet at rest
   jog        motor (W6): small encoder-checked jog, then a visible jog
+  estop      E-stop loop (W3, W7): pull the shorting plug; the Tic must report Low VIN,
+             refuse a move, and stay still after the plug goes back until --resume
   home       Tic homing on RC (--home rev), repeated to check repeatability
   index      four 90-degree indexes with optional column-offset alignment
   load       repeated 90-degree indexes with a load on the hub; the encoder checks
@@ -44,9 +46,9 @@ COLUMNS = 4
 USTEPS_PER_COLUMN = USTEPS_PER_TOWER_REV // COLUMNS                   # 40,000
 
 AS5600_ADDR = 0x36
-TESTS = ['preflight', 'pi', 'tic', 'settings', 'switch', 'encoder', 'jog', 'home', 'index', 'load']
-TIC_TESTS = {'tic', 'settings', 'switch', 'jog', 'home', 'index', 'load'}
-MOTION_TESTS = {'jog', 'home', 'index', 'load'}
+TESTS = ['preflight', 'pi', 'tic', 'settings', 'switch', 'encoder', 'jog', 'estop', 'home', 'index', 'load']
+TIC_TESTS = {'tic', 'settings', 'switch', 'jog', 'estop', 'home', 'index', 'load'}
+MOTION_TESTS = {'jog', 'estop', 'home', 'index', 'load'}
 
 
 # ---------------------------------------------------------------- units
@@ -425,7 +427,7 @@ class Bringup:
             'Motor coil pairs metered: black-green and red-blue each read low ohms, '
             'wired Black A1, Green A2, Red B1, Blue B2?',
             '12 V polarity correct at SD-15 (B9) +Vin/-Vin and at Tic (B7) VIN/GND?',
-            'W7 at the Tic: NO to RC, middle empty, COM to GND?',
+            'Limit switch (W5): receptacles on C (end tab) and NO (middle tab), NC end tab empty; leads on Tic RC and GND?',
         ]
         for check in checks:
             if not self.ask(check):
@@ -621,6 +623,68 @@ class Bringup:
             self.move_to(0, 'visible jog back')
             if not self.ask('Did it move smoothly (no grinding, skipping or rubbing)?', True):
                 raise Fail('rough motion reported')
+
+    def test_estop(self):
+        """The E-stop socket (W7 shorting plug or an E-stop) and the motor's thermal
+        protector are in series in the Tic's 12 V feed (W3). The Tic keeps its logic
+        power from USB, so an open loop shows as a Low VIN error that stops the motor.
+        A thermal trip looks the same; this test opens the loop at the plug."""
+        tic = self.need_tic()
+        self.confirm_motion()
+
+        def vin(st):
+            return first_number(lookup(st, 'VIN voltage'))
+
+        def low_vin(st):
+            return any('low vin' in e.lower() for e in status_errors(st))
+
+        def position(st):
+            return int(first_number(lookup(st, 'Current position')) or 0)
+
+        with tic.keepalive():
+            tic('--halt-and-set-position', 0)
+            self.energize()
+            st = tic.status()
+            self.note('ok', f'loop closed: VIN {vin(st):.1f} V, no errors, energized')
+            self.wait_enter('Pull the shorting plug (or press the E-stop)')
+            deadline = time.monotonic() + 2
+            while not low_vin(st := tic.status()):
+                if time.monotonic() > deadline:
+                    raise Fail(f'no Low VIN error with the plug out (VIN {vin(st):.1f} V): '
+                               'check W3 runs through E-stop pins 1 and 2')
+                time.sleep(0.05)
+            self.note('ok', f'plug out: Low VIN reported, VIN {vin(st):.1f} V, '
+                            f'energized: {lookup(st, "Energized")}')
+            before = position(st)
+            try:
+                tic('--resume')
+            except RuntimeError:
+                pass
+            tic('--position', before + USTEPS_PER_MOTOR_REV // 4)
+            time.sleep(1.5)
+            st = tic.status()
+            if position(st) != before:
+                raise Fail(f'motor moved with the loop open ({before} -> {position(st)} usteps)')
+            if not low_vin(st):
+                raise Fail('Low VIN cleared with the plug out')
+            self.note('ok', 'move refused with the loop open: position unchanged, Low VIN still set')
+            self.wait_enter('Put the shorting plug back (or release the E-stop)')
+            deadline = time.monotonic() + 3
+            while low_vin(st := tic.status()):
+                if time.monotonic() > deadline:
+                    raise Fail(f'Low VIN still set with the plug back (VIN {vin(st):.1f} V)')
+                time.sleep(0.05)
+            time.sleep(1.0)
+            st = tic.status()
+            if position(st) != before:
+                raise Fail(f'motor moved by itself when the loop closed ({before} -> {position(st)})')
+            self.note('ok', f'plug back: Low VIN cleared, VIN {vin(st):.1f} V, motor still '
+                            f'(errors now: {", ".join(status_errors(st)) or "none"})')
+            self.energize()
+            self.move_to(before + USTEPS_PER_MOTOR_REV // 4, 'move after resume')
+            self.move_to(before, 'move back')
+            self.note('ok', 'moves again only after --resume')
+            self.report['estop'] = 'pass'
 
     def test_home(self):
         tic = self.need_tic()

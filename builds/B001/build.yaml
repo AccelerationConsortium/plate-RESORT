@@ -20,8 +20,10 @@ config:
   PST-0010: A
 units: []                        # added at assembly
 purchases: []                    # December pooled order lines, added when the order is placed
-from_stock: []
+from_stock:
+  - {item: "ECJ-0025 ring terminal TE 8-31880-1, lab stock (DigiKey, 2026-10-12)", qty: 6}
+  - {item: "unshielded patch cable, kc's own (in place of ECW-0013 for B001)", qty: 1}
 made_in_house: []                # added as plates finish (print_log.csv)
 equipment: []
-deviations: [DEV-002]
+deviations: [DEV-002, DEV-003]
 nonconformances: []

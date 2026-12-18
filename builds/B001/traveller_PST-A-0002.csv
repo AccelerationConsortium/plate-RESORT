@@ -1,0 +1,57 @@
+Title,Build traveller (one per unit)
+Document no.,PST-A-0002-A04
+Rev,A
+Assembly no.,PST-A-0002
+Assembly name,"Plate Resort base: turntable drive, electronics and power"
+Serial number,
+Pi hostname,"sdl99-pi5-pst-a-0002-<yymmdd><letter>: the base serial, dated the day the Pi is installed in the base (naming rule, kc 2026-12-17); filled in when the serial is assigned"
+Build,B001
+Git commit built from,e29b213
+CAD version built from,Fusion PST-A-0002 v6 (rev A)
+Builder,kc
+Date started,2026-12-16
+
+item,description,result (pass/fail/na),initials,date,comment,NC
+W1,Wire W1: Jack to rocker and 12 V input,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+W2,Wire W2: Rocker to 12 V input,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+W3,Wire W3: 12 V to the motor controller through the E-stop socket and the thermal protector,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+W4,Wire W4: 5 V to the Qwiic pHAT,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+W5,Wire W5: Limit switch to the motor controller,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+W6,Wire W6: Motor leads,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+W7,Wire W7: Shorting plug,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S1,Step 1: Inserts: carrier,pass,kc,2026-12-16,,
+S2,Step 2: Inserts: shell,pass,kc,2026-12-16,,
+S3,Step 3: Inserts: deck,pass,kc,2026-12-16,Done on the first deck (v2); repeat on deck v3 when it is printed (RL-B001-18).,
+S4,Step 4: Inserts and threads: floor,pass,kc,2026-12-16,2 of 4 Pi inserts fitted (RL-B001-01),
+S5,Step 5: Inserts: encoder mount,na,kc,2026-12-16,"DEV-003: encoder assembly from the earlier unit kept (tapped mount, plastic M2.5 screws, magnet glued)",
+S6,Step 6: Magnet on the motor shaft,na,kc,2026-12-16,"DEV-003: encoder assembly from the earlier unit kept (tapped mount, plastic M2.5 screws, magnet glued)",
+S7,Step 7: Encoder on the motor,na,kc,2026-12-16,"DEV-003: encoder assembly from the earlier unit kept (tapped mount, plastic M2.5 screws, magnet glued)",
+S8,Step 8: Thermal protector on the motor,pass,kc,2026-12-16,,
+S9,Step 9: Motor and coupling on the carrier,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S10,Step 10: Carrier on the deck,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S11,"Step 11: Limit switch on its mount, mount on the deck",done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S12,Step 12: Power converter and motor controller on the floor,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S13,"Step 13: Pi: card, cooler, pHAT, then on the floor",done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S14,Step 14: Temperature sensor on the floor,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S15,Step 15: Standoff stacks,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S16,Step 16: Panel parts in the shell,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S17,Step 17: Shell on the floor,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S18,Step 18: Wire the floor,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S18b,Set the 5 V on the converter (new step 19 from RL-B001-10; check P6),pass,kc,2026-12-17,Converter trimmed with V.ADJ,
+S19,Step 19: Deck on the shell,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S20,"Step 20: Shorting plug, power on and settings",done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+S21,Step 21: Labels on the base,done,kc,2026-12-17,Recorded 2026-12-18 from kc's word 'build is done'; deviations in redlines_PST-A-0002.csv,
+P1,Heat-set inserts: Flush or up to 0.3 mm below the face; square; the screw starts by hand,,,,,
+P2,Encoder magnet: Centred on the shaft end; no adhesive in the bearing; magnet detected and in range,pass,kc,2026-12-17,"bringup.py encoder pass: magnet detected, AGC 38, magnitude 2130, quiet at rest, follows the shaft by hand. test_records/bringup/261217_165852_switch-encoder.log",
+P3,Thermal protector: Flat on the motor case under tape and tie; closed (continuity) at room temperature,pass,kc,2026-12-16,"Bench trip test before fitting (heat gun, in air): opened when heated, closed again on cooling (auto reset). Fitted flat on the stepper body under Kapton; continuity after fitting. Cable tie fitted; continuity after the tie. Photos photos/PST-A-0002_S08_thermal_protector_trip_test.jpg, photos/PST-A-0002_S08_thermal_protector_fitted.jpg, photos/PST-A-0002_S08_thermal_protector_tied.jpg",
+P4,Motor coil pairs: Black-green and red-blue are the pairs (a few ohms); open between pairs,pass,kc,2026-12-17,"Coil pairs metered (kc, bring-up preflight answer). test_records/bringup/261217_164841_preflight-pi.log",
+P5,12 V polarity: +12 V on +Vin and VIN; no short between 12 V and ground,pass,kc,2026-12-17,Polarity checked before switching on (kc).,
+P6,5 V supply: 5.05 to 5.15 V (trim the converter to 5.1 V),pass,kc,2026-12-17,"5.101 V DC at the pHAT 5V and GND terminals (meter min 5.0, max 5.1). Photo photos/PST-A-0002_P6_5V_at_phat.jpg",
+P7,Wiring before closing: Every crimp and ferrule holds; no bare copper outside a terminal; limit switch plugs on GND and RC as marked and secured; no wire under the deck path or near the coupling,,,,,
+P8,Controller settings: Current limit at or below the motor rating and as in the file; disable_safe_start is false (the motor does not move after a supply loss until told to),pass,kc,2026-12-17,bringup.py settings pass: current limit 672 mA (motor 1000 mA); safe start active (safe start violation shown until resume). test_records/bringup/261217_165823_tic-settings.log,
+P9,Coupling hub height: A shaft end 1.2 to 1.7 mm below the hub top face; turntable hub seats on its thrust washer without rocking when fitted (added by RL-B001-06),pass,kc,2026-12-16,A measured 1.5 mm after resetting the hub (as found: shaft end about 2.5 mm above the hub top). Seat check open until the turntable hub is fitted (top assembly),
+F3,Panel: Rocker switch; barrel jack; RJ45; E-stop socket with the shorting plug or an E-stop fitted,,,,,
+F4,Labels: Serial number on the shell; 12 V adapter warning beside the jack; both flat and legible,,,,,
+
+Notes and photos,
+"Unit accepted for test (initials, date)",

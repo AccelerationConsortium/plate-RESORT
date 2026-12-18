@@ -17,3 +17,5 @@ default settings for the rest. Final settings and the sliced plates are recorded
 
 Where a part shows v2, it differs from v1 only in the Part Number property and the description
 (set 2026-12-12 so the exports carry the PN); the geometry is unchanged.
+
+B001 (2026-12-17): PST-0007 printed lying on its spine (spine face on the bed), no supports, 4 walls, 50 % infill. The layer lines then cross each shelf root, so the shelves are weaker in bending than the upright FEA; check tray droop at the load test.

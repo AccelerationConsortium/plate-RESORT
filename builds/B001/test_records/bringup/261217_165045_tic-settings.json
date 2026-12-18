@@ -1,0 +1,17 @@
+{
+  "started": "2026-12-17 16:50:45",
+  "tests": {
+    "tic": {
+      "status": "FAIL",
+      "detail": "VIN 0.0 V; expected about 12 V. Check rocker, W1 and W2",
+      "notes": [
+        "Tic T825 Stepper Motor Controller serial 00485687, firmware 1.09"
+      ]
+    }
+  },
+  "tic": {
+    "Name": "Tic T825 Stepper Motor Controller",
+    "Serial number": "00485687",
+    "Firmware version": "1.09"
+  }
+}

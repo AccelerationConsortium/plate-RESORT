@@ -27,38 +27,41 @@
  "wires": [
   {
    "id": "W1",
-   "title": "Jack to rocker and 12 V input",
+   "title": "Jack to rocker (negative) and 12 V input",
    "parts": {
     "ECJ-0017": 1,
-    "ECJ-0013": 1,
-    "ECJ-0009": 1
-   }
+    "ECJ-0026": 1,
+    "ECJ-0025": 1
+   },
+   "notes": []
   },
   {
    "id": "W2",
-   "title": "Rocker to 12 V input",
+   "title": "Rocker to the 12 V negative input",
    "parts": {
     "ECJ-0017": 1,
-    "ECJ-0009": 1
-   }
+    "ECJ-0025": 1
+   },
+   "notes": []
   },
   {
    "id": "W3",
    "title": "12 V to the motor controller through the E-stop socket and the thermal protector",
    "parts": {
-    "ECJ-0009": 2,
-    "ECJ-0013": 1,
-    "ECJ-0002": 1,
-    "ECJ-0001": 1
-   }
+    "ECJ-0026": 2,
+    "ECJ-0025": 1,
+    "ECJ-0001": 2
+   },
+   "notes": []
   },
   {
    "id": "W4",
    "title": "5 V to the Qwiic pHAT",
    "parts": {
-    "ECJ-0009": 2,
+    "ECJ-0025": 2,
     "ECJ-0001": 2
-   }
+   },
+   "notes": []
   },
   {
    "id": "W5",
@@ -68,8 +71,8 @@
     "ECJ-0003": 2
    },
    "notes": [
-    "Cut one end, crimp receptacles. Fold wire double.",
-    "NO to RC, COM to GND."
+    "Cut one end off each jumper wire. Fold the stripped end double and crimp on a receptacle.",
+    "Connect NO to RC and COM to GND."
    ]
   },
   {
@@ -77,14 +80,16 @@
    "title": "Motor leads",
    "parts": {
     "ECJ-0002": 4
-   }
+   },
+   "notes": []
   },
   {
    "id": "W7",
    "title": "Shorting plug",
    "parts": {
     "ECJ-0007": 1
-   }
+   },
+   "notes": []
   }
  ],
  "steps": [
@@ -134,6 +139,9 @@
      "callouts": {},
      "trails": []
     }
+   ],
+   "notes": [
+    "Press the 4 inserts in flush with the surface."
    ]
   },
   {
@@ -146,7 +154,8 @@
    },
    "tools": "insert iron",
    "notes": [
-    "M4 from below. M3 on top."
+    "Press the M4 inserts in from the bottom face.",
+    "Press the M3 inserts in from the top face."
    ],
    "views": [
     {
@@ -225,7 +234,7 @@
    },
    "tools": "insert iron",
    "notes": [
-    "2 for limit switch mount, 6 for lip ring."
+    "Two inserts hold the limit switch mount. Six hold the hub lip ring."
    ],
    "views": [
     {
@@ -294,8 +303,7 @@
    },
    "tools": "insert iron, M2 tap",
    "notes": [
-    "Tap 2 bosses M2, 6 deep.",
-    "3 M4 inserts in the raised pads."
+    "Tap the 2 bosses marked M2 to a depth of 6 mm."
    ],
    "views": [
     {
@@ -348,7 +356,22 @@
        ]
       ]
      },
-     "trails": []
+     "trails": [],
+     "marks": [
+      {
+       "label": "M2",
+       "pts": [
+        [
+         390.7,
+         535.6
+        ],
+        [
+         371.1,
+         649.8
+        ]
+       ]
+      }
+     ]
     },
     {
      "img": "pictures/step04b.png",
@@ -370,7 +393,7 @@
    },
    "tools": "insert iron",
    "notes": [
-    "From the back."
+    "Press the inserts in from the flat face. The board mounts on this face."
    ],
    "views": [
     {
@@ -378,7 +401,7 @@
      "w": 769,
      "h": 769,
      "size": "main",
-     "caption": "",
+     "caption": "Flat face (board side): inserts here",
      "callouts": {
       "HWN-0007": [
        [
@@ -406,184 +429,7 @@
      "w": 1111,
      "h": 650,
      "size": "small",
-     "caption": "",
-     "callouts": {},
-     "trails": []
-    }
-   ]
-  },
-  {
-   "asm": "base",
-   "title": "Magnet on the motor shaft",
-   "parts": {
-    "ECA-0001": 1,
-    "HWX-0005": 1
-   },
-   "notes": [
-    "1 drop of adhesive. Keep it off the bearing."
-   ],
-   "shared": {
-    "HWA-0002": 1
-   },
-   "views": [
-    {
-     "img": "pictures/step06a.png",
-     "w": 1004,
-     "h": 766,
-     "size": "main",
-     "caption": "",
-     "callouts": {
-      "HWX-0005": [
-       [
-        518.0,
-        668.0
-       ]
-      ],
-      "ECA-0001": [
-       [
-        410.0,
-        0
-       ]
-      ]
-     },
-     "trails": [
-      [
-       518.0,
-       668.0,
-       518.0,
-       297.0
-      ]
-     ]
-    },
-    {
-     "img": "pictures/step06b.png",
-     "w": 364,
-     "h": 620,
-     "size": "small",
-     "caption": "",
-     "callouts": {},
-     "trails": []
-    }
-   ]
-  },
-  {
-   "asm": "base",
-   "title": "Encoder on the motor",
-   "parts": {
-    "HWB-0009": 2,
-    "ECM-0005": 1,
-    "HWB-0037": 4
-   },
-   "tools": "Phillips, hex",
-   "notes": [
-    "Chip faces the magnet."
-   ],
-   "views": [
-    {
-     "img": "pictures/step07a.png",
-     "w": 554,
-     "h": 892,
-     "size": "main",
-     "caption": "",
-     "callouts": {
-      "PST-0006": [
-       [
-        276.0,
-        355.0
-       ]
-      ],
-      "HWB-0009": [
-       [
-        276.0,
-        360.0
-       ],
-       [
-        276.0,
-        543.0
-       ]
-      ],
-      "ECM-0005": [
-       [
-        276.0,
-        708.0
-       ]
-      ],
-      "HWB-0037": [
-       [
-        177.0,
-        869.0
-       ],
-       [
-        376.0,
-        846.0
-       ],
-       [
-        254.0,
-        892
-       ],
-       [
-        299.0,
-        809.0
-       ]
-      ]
-     },
-     "trails": [
-      [
-       276.0,
-       355.0,
-       276.0,
-       170.0
-      ],
-      [
-       276.0,
-       360.0,
-       276.0,
-       5.0
-      ],
-      [
-       276.0,
-       543.0,
-       276.0,
-       188.0
-      ],
-      [
-       276.0,
-       708.0,
-       276.0,
-       190.0
-      ],
-      [
-       177.0,
-       869.0,
-       177.0,
-       204.0
-      ],
-      [
-       376.0,
-       846.0,
-       376.0,
-       181.0
-      ],
-      [
-       254.0,
-       906.0,
-       254.0,
-       241.0
-      ],
-      [
-       299.0,
-       809.0,
-       299.0,
-       144.0
-      ]
-     ]
-    },
-    {
-     "img": "pictures/step07b.png",
-     "w": 368,
-     "h": 635,
-     "size": "small",
-     "caption": "Fitted",
+     "caption": "Flat face up",
      "callouts": {},
      "trails": []
     }
@@ -597,7 +443,8 @@
     "HWX-0009": 1
    },
    "notes": [
-    "Flat on the case. Kapton over, tie around."
+    "Place it on the square motor body, not on the gearbox.",
+    "Lay it flat, cover it with Kapton tape and hold it with a cable tie."
    ],
    "shared": {
     "HWT-0001": 1
@@ -612,87 +459,11 @@
      "callouts": {
       "ECS-0001": [
        [
-        148.8,
-        290.6
+        100.0,
+        490.0
        ]
       ]
      },
-     "trails": []
-    }
-   ]
-  },
-  {
-   "asm": "base",
-   "title": "Motor and coupling on the carrier",
-   "parts": {
-    "HWB-0017": 4,
-    "HWM-0001": 1
-   },
-   "tools": "hex",
-   "notes": [
-    "Clamp hub on the 8 mm shaft."
-   ],
-   "views": [
-    {
-     "img": "pictures/step09a.png",
-     "w": 370,
-     "h": 706,
-     "size": "main",
-     "caption": "",
-     "callouts": {
-      "HWB-0017": [
-       [
-        229.0,
-        208.0
-       ],
-       [
-        229.0,
-        252.0
-       ],
-       [
-        140.0,
-        208.0
-       ],
-       [
-        140.0,
-        252.0
-       ]
-      ],
-      "HWM-0001": [
-       [
-        185.0,
-        68.0
-       ]
-      ],
-      "ECA-0001": [
-       [
-        162.0,
-        466.0
-       ]
-      ]
-     },
-     "trails": [
-      [
-       185.0,
-       68.0,
-       185.0,
-       177.0
-      ],
-      [
-       162.0,
-       466.0,
-       162.0,
-       326.0
-      ]
-     ]
-    },
-    {
-     "img": "pictures/step09b.png",
-     "w": 445,
-     "h": 624,
-     "size": "small",
-     "caption": "Fitted",
-     "callouts": {},
      "trails": []
     }
    ]
@@ -764,6 +535,95 @@
       ]
      ]
     }
+   ],
+   "notes": []
+  },
+  {
+   "asm": "base",
+   "title": "Motor and coupling on the carrier",
+   "parts": {
+    "HWB-0017": 4,
+    "HWM-0001": 1
+   },
+   "tools": "hex",
+   "notes": [
+    "The carrier must already be on the deck (step 7).",
+    "Clamp the coupling hub so the shaft end is 1.5 mm below the hub's top face (A, P9). Measure with the depth rod of a caliper.",
+    "If unsure, set the hub lower rather than higher. A hub set too high lifts the turntable.",
+    "The hub clamps on the shaft. No key is used."
+   ],
+   "views": [
+    {
+     "img": "pictures/step09a.png",
+     "w": 370,
+     "h": 706,
+     "size": "main",
+     "caption": "",
+     "callouts": {
+      "HWB-0017": [
+       [
+        229.0,
+        208.0
+       ],
+       [
+        229.0,
+        252.0
+       ],
+       [
+        140.0,
+        208.0
+       ],
+       [
+        140.0,
+        252.0
+       ]
+      ],
+      "HWM-0001": [
+       [
+        185.0,
+        68.0
+       ]
+      ],
+      "ECA-0001": [
+       [
+        162.0,
+        466.0
+       ]
+      ]
+     },
+     "trails": [
+      [
+       185.0,
+       68.0,
+       185.0,
+       177.0
+      ],
+      [
+       162.0,
+       466.0,
+       162.0,
+       326.0
+      ]
+     ]
+    },
+    {
+     "img": "pictures/step09b.png",
+     "w": 445,
+     "h": 624,
+     "size": "small",
+     "caption": "Fitted",
+     "callouts": {},
+     "trails": []
+    },
+    {
+     "img": "pictures/step09c.png",
+     "w": 832,
+     "h": 409,
+     "size": "main",
+     "caption": "Side section: coupling hub height",
+     "callouts": {},
+     "trails": []
+    }
    ]
   },
   {
@@ -778,7 +638,9 @@
    },
    "tools": "hex",
    "notes": [
-    "W5 on the tabs first."
+    "Push the W5 connectors onto the tabs marked C (end tab) and NO (middle tab) before you mount it. Leave the NC end tab empty. There is no room afterwards.",
+    "The mount goes on the back of the deck, over the motor controller. The switch faces outward, away from the carrier.",
+    "Leave the 2 mount screws snug. The switch height is set in the top assembly (PST-A-0001, step 5)."
    ],
    "views": [
     {
@@ -898,7 +760,7 @@
    },
    "tools": "hex",
    "notes": [
-    "Solder Tic terminals and header first."
+    "Solder the terminal blocks and header pins to the motor controller first."
    ],
    "views": [
     {
@@ -957,7 +819,7 @@
    },
    "tools": "Phillips",
    "notes": [
-    "Flash the card first."
+    "Load the software onto the memory card first."
    ],
    "views": [
     {
@@ -1030,7 +892,7 @@
    },
    "tools": "hex",
    "notes": [
-    "Sensor side up."
+    "Mount the board with the sensor facing up."
    ],
    "views": [
     {
@@ -1152,7 +1014,7 @@
     "ECJ-0006": 1
    },
    "notes": [
-    "W1, W2 on the rocker before it snaps in."
+    "Connect W1 and W2 to the rocker switch before you snap it into the shell."
    ],
    "wires": [
     "W1",
@@ -1231,79 +1093,9 @@
   },
   {
    "asm": "base",
-   "title": "Shell on the floor",
-   "parts": {
-    "HWB-0017": 4
-   },
-   "tools": "hex",
-   "notes": [],
-   "views": [
-    {
-     "img": "pictures/step17a.png",
-     "w": 1048,
-     "h": 703,
-     "size": "main",
-     "caption": "",
-     "callouts": {
-      "PST-0004": [
-       [
-        504.0,
-        297.0
-       ]
-      ],
-      "HWB-0017": [
-       [
-        197.0,
-        499.0
-       ],
-       [
-        850.0,
-        473.0
-       ],
-       [
-        497.0,
-        647.0
-       ],
-       [
-        550.0,
-        325.0
-       ]
-      ]
-     },
-     "trails": [
-      [
-       197.0,
-       499.0,
-       197.0,
-       431.0
-      ],
-      [
-       850.0,
-       473.0,
-       850.0,
-       405.0
-      ],
-      [
-       497.0,
-       647.0,
-       497.0,
-       579.0
-      ],
-      [
-       550.0,
-       325.0,
-       550.0,
-       257.0
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "asm": "base",
    "title": "Wire the floor",
    "parts": {
-    "ECW-0003": 1,
+    "ECW-0013": 1,
     "ECW-0004": 1,
     "ECP-0004": 1
    },
@@ -1313,8 +1105,9 @@
     "W6"
    ],
    "notes": [
-    "W6 motor leads, W3 protector.",
-    "Check 12 V polarity (P5). Set 5.1 V (P6)."
+    "Leave the shell loose on the floor until step 19, so you can reach the boards with the meter.",
+    "Connect the motor leads (W6) and the thermal protector (W3) to the motor controller.",
+    "Check the 12 V polarity before you switch on (P5)."
    ],
    "views": [
     {
@@ -1324,7 +1117,7 @@
      "size": "main",
      "caption": "",
      "callouts": {
-      "ECW-0003": [
+      "ECW-0013": [
        [
         476.8,
         341.4
@@ -1349,6 +1142,215 @@
   },
   {
    "asm": "base",
+   "title": "Set the 5 V on the converter",
+   "parts": {},
+   "tools": "multimeter, small flat screwdriver",
+   "notes": [
+    "Switch on. Turn the converter's adjustment screw (V.ADJ) until the pHAT 5V and GND terminals read 5.10 V.",
+    "It passes at 5.05 to 5.15 V (P6). The 0.1 V above 5 V covers the drop in the wires and header to the Pi under load. Switch off."
+   ],
+   "views": [
+    {
+     "img": "pictures/step12a.png",
+     "w": 1085,
+     "h": 576,
+     "size": "main",
+     "caption": "Adjustment screw (V.ADJ)",
+     "callouts": {
+      "ECP-0002": [
+       [
+        396.2,
+        173.6
+       ]
+      ]
+     },
+     "trails": []
+    }
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Magnet on the motor shaft",
+   "parts": {
+    "ECA-0001": 1,
+    "HWX-0005": 1
+   },
+   "notes": [
+    "The motor is already on the deck. Support the deck so the motor hangs free.",
+    "Glue the magnet to the end of the motor shaft with one drop of adhesive.",
+    "Keep the adhesive out of the bearing."
+   ],
+   "shared": {
+    "HWA-0002": 1
+   },
+   "views": [
+    {
+     "img": "pictures/step06a.png",
+     "w": 1004,
+     "h": 766,
+     "size": "main",
+     "caption": "",
+     "callouts": {
+      "HWX-0005": [
+       [
+        518.0,
+        668.0
+       ]
+      ],
+      "ECA-0001": [
+       [
+        410.0,
+        0
+       ]
+      ]
+     },
+     "trails": [
+      [
+       518.0,
+       668.0,
+       518.0,
+       297.0
+      ]
+     ]
+    },
+    {
+     "img": "pictures/step06b.png",
+     "w": 364,
+     "h": 620,
+     "size": "small",
+     "caption": "",
+     "callouts": {},
+     "trails": []
+    }
+   ]
+  },
+  {
+   "asm": "base",
+   "title": "Encoder on the motor",
+   "parts": {
+    "HWB-0009": 2,
+    "ECM-0005": 1,
+    "HWB-0037": 4
+   },
+   "tools": "Phillips, hex",
+   "notes": [
+    "Put the ridged face of the mount against the motor. The board mounts on the flat face.",
+    "The chip on the board faces the magnet.",
+    "Fit the board just before the deck goes on the shell. Do not rest the deck on it."
+   ],
+   "views": [
+    {
+     "img": "pictures/step07a.png",
+     "w": 554,
+     "h": 892,
+     "size": "main",
+     "caption": "",
+     "callouts": {
+      "PST-0006": [
+       [
+        276.0,
+        355.0
+       ]
+      ],
+      "HWB-0009": [
+       [
+        276.0,
+        360.0
+       ],
+       [
+        276.0,
+        543.0
+       ]
+      ],
+      "ECM-0005": [
+       [
+        276.0,
+        708.0
+       ]
+      ],
+      "HWB-0037": [
+       [
+        177.0,
+        869.0
+       ],
+       [
+        376.0,
+        846.0
+       ],
+       [
+        254.0,
+        892
+       ],
+       [
+        299.0,
+        809.0
+       ]
+      ]
+     },
+     "trails": [
+      [
+       276.0,
+       355.0,
+       276.0,
+       170.0
+      ],
+      [
+       276.0,
+       360.0,
+       276.0,
+       5.0
+      ],
+      [
+       276.0,
+       543.0,
+       276.0,
+       188.0
+      ],
+      [
+       276.0,
+       708.0,
+       276.0,
+       190.0
+      ],
+      [
+       177.0,
+       869.0,
+       177.0,
+       204.0
+      ],
+      [
+       376.0,
+       846.0,
+       376.0,
+       181.0
+      ],
+      [
+       254.0,
+       906.0,
+       254.0,
+       241.0
+      ],
+      [
+       299.0,
+       809.0,
+       299.0,
+       144.0
+      ]
+     ]
+    },
+    {
+     "img": "pictures/step07b.png",
+     "w": 368,
+     "h": 635,
+     "size": "small",
+     "caption": "Fitted",
+     "callouts": {},
+     "trails": []
+    }
+   ]
+  },
+  {
+   "asm": "base",
    "title": "Deck on the shell",
    "parts": {
     "HWB-0007": 4,
@@ -1357,8 +1359,10 @@
    },
    "tools": "hex",
    "notes": [
-    "Plug W5 and Qwiic cables first.",
-    "Nothing pinched."
+    "Set the shell on the floor, loose. Do not screw it to the floor yet (step 20).",
+    "Connect W5 and the Qwiic cables before you fit the deck.",
+    "W5 drops straight down through the deck window to the motor controller.",
+    "Check that no wire is pinched."
    ],
    "wires": [
     "W5"
@@ -1490,13 +1494,86 @@
   },
   {
    "asm": "base",
+   "title": "Shell screws from underneath",
+   "parts": {
+    "HWB-0017": 4
+   },
+   "tools": "hex",
+   "notes": [
+    "Do this after the deck is on (step 19). The deck's screws into the 3 standoffs line the shell up.",
+    "Turn the base over and drive the 4 screws up through the floor into the shell."
+   ],
+   "views": [
+    {
+     "img": "pictures/step17a.png",
+     "w": 1048,
+     "h": 703,
+     "size": "main",
+     "caption": "",
+     "callouts": {
+      "PST-0004": [
+       [
+        504.0,
+        297.0
+       ]
+      ],
+      "HWB-0017": [
+       [
+        197.0,
+        499.0
+       ],
+       [
+        850.0,
+        473.0
+       ],
+       [
+        497.0,
+        647.0
+       ],
+       [
+        550.0,
+        325.0
+       ]
+      ]
+     },
+     "trails": [
+      [
+       197.0,
+       499.0,
+       197.0,
+       431.0
+      ],
+      [
+       850.0,
+       473.0,
+       850.0,
+       405.0
+      ],
+      [
+       497.0,
+       647.0,
+       497.0,
+       579.0
+      ],
+      [
+       550.0,
+       325.0,
+       550.0,
+       257.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "asm": "base",
    "title": "Shorting plug, power on and settings",
    "parts": {},
    "wires": [
     "W7"
    ],
    "notes": [
-    "Plug in, load Tic settings (P8)."
+    "Fit the shorting plug and switch on. Load the motor controller settings (P8)."
    ],
    "views": [
     {
@@ -1532,8 +1609,8 @@
    "parts": {},
    "tools": "label printer",
    "notes": [
-    "Serial on the back.",
-    "\"12 V only\" by the jack."
+    "Put the serial number label on the back.",
+    "Put the \"12 V only\" label beside the power jack."
    ],
    "views": [
     {
@@ -1548,5 +1625,1066 @@
    ]
   }
  ],
- "cover": "pictures/cover.png"
+ "cover": "pictures/cover.png",
+ "wiring_layout": {
+  "ECP-0004": [
+   80,
+   40
+  ],
+  "ECJ-0004": [
+   300,
+   40
+  ],
+  "ECX-0003": [
+   520,
+   40
+  ],
+  "ECP-0002": [
+   300,
+   200
+  ],
+  "ECJ-0006": [
+   560,
+   200
+  ],
+  "ECJ-0007": [
+   860,
+   200
+  ],
+  "ECS-0001": [
+   860,
+   340
+  ],
+  "ECM-0008": [
+   560,
+   460
+  ],
+  "ECA-0001": [
+   860,
+   460
+  ],
+  "ECX-0002": [
+   860,
+   580
+  ],
+  "ECM-0007": [
+   300,
+   340
+  ],
+  "ECM-0006": [
+   300,
+   580
+  ],
+  "ECJ-0005": [
+   80,
+   580
+  ],
+  "ECM-0005": [
+   80,
+   340
+  ],
+  "ECM-0001": [
+   80,
+   460
+  ]
+ },
+ "wiring_links": [
+  [
+   "ECM-0007",
+   "ECM-0006",
+   "on the GPIO header"
+  ],
+  [
+   "ECJ-0007",
+   "ECJ-0006",
+   "plugs in"
+  ]
+ ],
+ "wiring_detail": {
+  "size": [
+   1300,
+   1240
+  ],
+  "groups": [
+   [
+    "Outside",
+    10,
+    70,
+    170,
+    560
+   ],
+   [
+    "Front panel (in the shell)",
+    195,
+    70,
+    230,
+    830
+   ],
+   [
+    "Floor",
+    440,
+    70,
+    570,
+    1110
+   ],
+   [
+    "Deck and motor",
+    1030,
+    70,
+    260,
+    890
+   ]
+  ],
+  "nodes": {
+   "ECP-0004": {
+    "at": [
+     20,
+     150
+    ],
+    "w": 150,
+    "R": [
+     "plug"
+    ]
+   },
+   "ECJ-0007": {
+    "at": [
+     20,
+     470
+    ],
+    "w": 150,
+    "R": [
+     "M12 plug"
+    ],
+    "note": "W7: pins 1-2 bridged"
+   },
+   "ECJ-0004": {
+    "at": [
+     220,
+     140
+    ],
+    "w": 180,
+    "L": [
+     "socket"
+    ],
+    "R": [
+     "+ red lead",
+     "- black lead"
+    ]
+   },
+   "ECX-0003": {
+    "at": [
+     220,
+     300
+    ],
+    "w": 180,
+    "R": [
+     "tab 1",
+     "tab 2"
+    ]
+   },
+   "ECJ-0006": {
+    "at": [
+     220,
+     450
+    ],
+    "w": 180,
+    "L": [
+     "M12"
+    ],
+    "R": [
+     "1 brown",
+     "2 white",
+     "3 blue: cut back",
+     "4 black: cut back"
+    ]
+   },
+   "ECJ-0005": {
+    "at": [
+     220,
+     760
+    ],
+    "w": 180,
+    "R": [
+     "RJ45"
+    ]
+   },
+   "ECJ-0026#A": {
+    "at": [
+     505,
+     150
+    ],
+    "w": 130,
+    "label": "WAGO A",
+    "L": [
+     "jack +",
+     "E-stop brown"
+    ],
+    "R": [
+     "to +Vin"
+    ]
+   },
+   "ECP-0002": {
+    "at": [
+     670,
+     140
+    ],
+    "L": [
+     "+Vin",
+     "-Vin",
+     "+V (5 V out)",
+     "-V"
+    ]
+   },
+   "ECM-0008": {
+    "at": [
+     670,
+     400
+    ],
+    "L": [
+     "GND"
+    ],
+    "R": [
+     "VIN",
+     "A1",
+     "A2",
+     "B1",
+     "B2",
+     "RC",
+     "GND (RC)",
+     "USB"
+    ]
+   },
+   "ECM-0007": {
+    "at": [
+     670,
+     680
+    ],
+    "L": [
+     "5V",
+     "GND"
+    ],
+    "R": [
+     "Qwiic"
+    ]
+   },
+   "ECM-0006": {
+    "at": [
+     670,
+     860
+    ],
+    "L": [
+     "Ethernet"
+    ],
+    "R": [
+     "USB-A"
+    ]
+   },
+   "ECM-0001": {
+    "at": [
+     670,
+     1030
+    ],
+    "R": [
+     "Qwiic"
+    ]
+   },
+   "ECJ-0026#B": {
+    "at": [
+     895,
+     150
+    ],
+    "w": 105,
+    "label": "WAGO B",
+    "L": [
+     "E-stop"
+    ],
+    "R": [
+     "lead 1"
+    ]
+   },
+   "ECJ-0026#C": {
+    "at": [
+     895,
+     260
+    ],
+    "w": 105,
+    "label": "WAGO C",
+    "L": [
+     "Tic VIN"
+    ],
+    "R": [
+     "lead 2"
+    ]
+   },
+   "ECS-0001": {
+    "at": [
+     1080,
+     170
+    ],
+    "w": 195,
+    "L": [
+     "lead 1",
+     "lead 2"
+    ],
+    "note": "on the motor body"
+   },
+   "ECA-0001": {
+    "at": [
+     1080,
+     418
+    ],
+    "w": 195,
+    "L": [
+     "black",
+     "green",
+     "red",
+     "blue"
+    ]
+   },
+   "ECX-0002": {
+    "at": [
+     1080,
+     650
+    ],
+    "w": 195,
+    "L": [
+     "COM",
+     "NO"
+    ]
+   },
+   "ECM-0005": {
+    "at": [
+     1080,
+     810
+    ],
+    "w": 195,
+    "L": [
+     "Qwiic in",
+     "Qwiic out"
+    ]
+   }
+  },
+  "links": [
+   [
+    "ECJ-0007:M12 plug",
+    "ECJ-0006:M12",
+    "plugs in"
+   ],
+   [
+    "ECM-0007",
+    "ECM-0006",
+    "pHAT sits on the Pi's GPIO header"
+   ]
+  ],
+  "wires": [
+   {
+    "w": "W12",
+    "a": "ECP-0004:plug",
+    "b": "ECJ-0004:socket",
+    "c": "cable",
+    "x": 195,
+    "label_at": [
+     195,
+     190
+    ]
+   },
+   {
+    "w": "W1",
+    "a": "ECJ-0004:- black lead",
+    "b": "ECX-0003:tab 1",
+    "c": "black",
+    "tb": "ECJ-0017",
+    "x": 430,
+    "label_at": [
+     430,
+     290
+    ]
+   },
+   {
+    "w": "W1",
+    "a": "ECJ-0004:+ red lead",
+    "b": "ECJ-0026#A:jack +",
+    "c": "red",
+    "x": 476,
+    "label_at": [
+     460,
+     202
+    ]
+   },
+   {
+    "w": "W1",
+    "a": "ECJ-0026#A:to +Vin",
+    "b": "ECP-0002:+Vin",
+    "c": "red",
+    "tb": "ECJ-0025",
+    "x": 652,
+    "label_at": [
+     652,
+     180
+    ]
+   },
+   {
+    "w": "W2",
+    "a": "ECX-0003:tab 2",
+    "b": "ECP-0002:-Vin",
+    "c": "black",
+    "ta": "ECJ-0017",
+    "tb": "ECJ-0025",
+    "via": [
+     [
+      444,
+      380
+     ],
+     [
+      444,
+      300
+     ],
+     [
+      656,
+      300
+     ],
+     [
+      656,
+      220
+     ]
+    ],
+    "label_at": [
+     560,
+     300
+    ]
+   },
+   {
+    "w": "W3",
+    "a": "ECJ-0006:1 brown",
+    "b": "ECJ-0026#A:E-stop brown",
+    "c": "brown",
+    "x": 458,
+    "label_at": [
+     458,
+     440
+    ]
+   },
+   {
+    "w": "W3",
+    "a": "ECJ-0006:2 white",
+    "b": "ECJ-0026#B:E-stop",
+    "c": "white",
+    "via": [
+     [
+      490,
+      530
+     ],
+     [
+      490,
+      118
+     ],
+     [
+      870,
+      118
+     ],
+     [
+      870,
+      212
+     ]
+    ],
+    "label_at": [
+     700,
+     118
+    ]
+   },
+   {
+    "w": "W3",
+    "a": "ECJ-0006:3 blue: cut back",
+    "c": "blue"
+   },
+   {
+    "w": "W3",
+    "a": "ECJ-0006:4 black: cut back",
+    "c": "black"
+   },
+   {
+    "w": "W3",
+    "a": "ECJ-0026#B:lead 1",
+    "b": "ECS-0001:lead 1",
+    "c": "grey",
+    "x": 1045,
+    "label_at": [
+     1030,
+     212
+    ]
+   },
+   {
+    "w": "W3",
+    "a": "ECJ-0026#C:lead 2",
+    "b": "ECS-0001:lead 2",
+    "c": "grey",
+    "x": 1058,
+    "label_at": [
+     1030,
+     322
+    ]
+   },
+   {
+    "w": "W3",
+    "a": "ECJ-0026#C:Tic VIN",
+    "b": "ECM-0008:VIN",
+    "c": "red",
+    "tb": "ECJ-0001",
+    "via": [
+     [
+      880,
+      322
+     ],
+     [
+      880,
+      462
+     ]
+    ],
+    "label_at": [
+     880,
+     400
+    ]
+   },
+   {
+    "w": "W3",
+    "a": "ECP-0002:-Vin",
+    "b": "ECM-0008:GND",
+    "c": "black",
+    "ta": "ECJ-0025",
+    "tb": "ECJ-0001",
+    "x": 636,
+    "label_at": [
+     636,
+     400
+    ]
+   },
+   {
+    "w": "W4",
+    "a": "ECP-0002:+V (5 V out)",
+    "b": "ECM-0007:5V",
+    "c": "red",
+    "ta": "ECJ-0025",
+    "tb": "ECJ-0001",
+    "x": 612,
+    "label_at": [
+     612,
+     600
+    ]
+   },
+   {
+    "w": "W4",
+    "a": "ECP-0002:-V",
+    "b": "ECM-0007:GND",
+    "c": "black",
+    "ta": "ECJ-0025",
+    "tb": "ECJ-0001",
+    "x": 598,
+    "label_at": [
+     598,
+     640
+    ]
+   },
+   {
+    "w": "W6",
+    "a": "ECM-0008:A1",
+    "b": "ECA-0001:black",
+    "c": "black",
+    "ta": "ECJ-0002",
+    "label_at": [
+     1000,
+     480
+    ]
+   },
+   {
+    "w": "W6",
+    "a": "ECM-0008:A2",
+    "b": "ECA-0001:green",
+    "c": "green",
+    "ta": "ECJ-0002",
+    "label_at": [
+     1000,
+     498
+    ]
+   },
+   {
+    "w": "W6",
+    "a": "ECM-0008:B1",
+    "b": "ECA-0001:red",
+    "c": "red",
+    "ta": "ECJ-0002",
+    "label_at": [
+     1000,
+     516
+    ]
+   },
+   {
+    "w": "W6",
+    "a": "ECM-0008:B2",
+    "b": "ECA-0001:blue",
+    "c": "blue",
+    "ta": "ECJ-0002",
+    "label_at": [
+     1000,
+     534
+    ]
+   },
+   {
+    "w": "W5",
+    "a": "ECM-0008:RC",
+    "b": "ECX-0002:NO",
+    "c": "jumper",
+    "tb": "ECJ-0003",
+    "x": 960,
+    "label_at": [
+     960,
+     660
+    ]
+   },
+   {
+    "w": "W5",
+    "a": "ECM-0008:GND (RC)",
+    "b": "ECX-0002:COM",
+    "c": "jumper",
+    "dash": true,
+    "tb": "ECJ-0003",
+    "x": 945,
+    "label_at": [
+     945,
+     630
+    ]
+   },
+   {
+    "w": "W11",
+    "a": "ECM-0008:USB",
+    "b": "ECM-0006:USB-A",
+    "c": "cable",
+    "x": 905,
+    "label_at": [
+     905,
+     860
+    ]
+   },
+   {
+    "w": "W10",
+    "a": "ECM-0006:Ethernet",
+    "b": "ECJ-0005:RJ45",
+    "c": "cable",
+    "x": 500,
+    "label_at": [
+     500,
+     870
+    ]
+   },
+   {
+    "w": "W8",
+    "a": "ECM-0007:Qwiic",
+    "b": "ECM-0005:Qwiic in",
+    "c": "qwiic",
+    "x": 1010,
+    "label_at": [
+     1010,
+     800
+    ]
+   },
+   {
+    "w": "W9",
+    "a": "ECM-0005:Qwiic out",
+    "b": "ECM-0001:Qwiic",
+    "c": "qwiic",
+    "x": 1010,
+    "label_at": [
+     1010,
+     990
+    ]
+   }
+  ],
+  "legend": [
+   [
+    "ECJ-0025",
+    "ring terminal (red, M3)"
+   ],
+   [
+    "ECJ-0001",
+    "ferrule 0.5 mm2 (white)"
+   ],
+   [
+    "ECJ-0002",
+    "ferrule 0.25 mm2"
+   ],
+   [
+    "ECJ-0017",
+    "receptacle 0.187 in"
+   ],
+   [
+    "ECJ-0003",
+    "receptacle 2.8 mm"
+   ],
+   [
+    "ECJ-0026",
+    "3-way WAGO"
+   ]
+  ]
+ },
+ "wiring_insets": [
+  {
+   "title": "Power and E-stop loop (12 V)",
+   "note": "The same wires as above, drawn in a line. The E-stop socket and the thermal protector are in series in the motor controller's 12 V feed only: opening either one stops the motor, and the Pi stays on. WAGO A is the 12 V + node; WAGO C lets the deck, with the protector, unplug from the floor. The rocker switches the negative.",
+   "size": [
+    1300,
+    330
+   ],
+   "no_legend": true,
+   "groups": [
+    [
+     "Front panel",
+     10,
+     30,
+     200,
+     290
+    ],
+    [
+     "Floor",
+     230,
+     30,
+     370,
+     290
+    ],
+    [
+     "Front panel",
+     615,
+     30,
+     215,
+     170
+    ],
+    [
+     "Floor",
+     845,
+     30,
+     120,
+     170
+    ],
+    [
+     "Motor",
+     980,
+     30,
+     170,
+     170
+    ],
+    [
+     "Floor",
+     1165,
+     30,
+     130,
+     290
+    ]
+   ],
+   "nodes": {
+    "ECJ-0004": {
+     "at": [
+      20,
+      60
+     ],
+     "w": 180,
+     "R": [
+      "+ red lead",
+      "- black lead"
+     ]
+    },
+    "ECX-0003": {
+     "at": [
+      20,
+      200
+     ],
+     "w": 180,
+     "R": [
+      "tab 1",
+      "tab 2"
+     ]
+    },
+    "ECJ-0026#A": {
+     "at": [
+      255,
+      40
+     ],
+     "w": 120,
+     "label": "WAGO A",
+     "L": [
+      "jack +"
+     ],
+     "R": [
+      "to +Vin",
+      "E-stop brown"
+     ]
+    },
+    "ECP-0002": {
+     "at": [
+      415,
+      60
+     ],
+     "w": 170,
+     "L": [
+      "+Vin",
+      "-Vin"
+     ],
+     "R": [
+      "-Vin 2nd ring"
+     ]
+    },
+    "ECJ-0006": {
+     "at": [
+      625,
+      60
+     ],
+     "w": 195,
+     "L": [
+      "1 brown"
+     ],
+     "R": [
+      "2 white"
+     ],
+     "note": "1-2 closed by plug or E-stop"
+    },
+    "ECJ-0026#B": {
+     "at": [
+      855,
+      60
+     ],
+     "w": 100,
+     "label": "WAGO B",
+     "L": [
+      "white"
+     ],
+     "R": [
+      "lead 1"
+     ]
+    },
+    "ECS-0001": {
+     "at": [
+      990,
+      60
+     ],
+     "w": 150,
+     "L": [
+      "lead 1"
+     ],
+     "R": [
+      "lead 2"
+     ],
+     "note": "opens when hot"
+    },
+    "ECJ-0026#C": {
+     "at": [
+      1175,
+      60
+     ],
+     "w": 110,
+     "label": "WAGO C",
+     "L": [
+      "lead 2"
+     ],
+     "R": [
+      "to VIN"
+     ]
+    },
+    "ECM-0008": {
+     "at": [
+      1175,
+      190
+     ],
+     "w": 110,
+     "label": "Tic",
+     "L": [
+      "VIN",
+      "GND"
+     ]
+    }
+   },
+   "wires": [
+    {
+     "w": "W1",
+     "a": "ECJ-0004:+ red lead",
+     "b": "ECJ-0026#A:jack +",
+     "c": "red",
+     "x": 220,
+     "label_at": [
+      220,
+      110
+     ]
+    },
+    {
+     "w": "W1",
+     "a": "ECJ-0004:- black lead",
+     "b": "ECX-0003:tab 1",
+     "c": "black",
+     "tb": "ECJ-0017",
+     "x": 212,
+     "label_at": [
+      212,
+      200
+     ]
+    },
+    {
+     "w": "W1",
+     "a": "ECJ-0026#A:to +Vin",
+     "b": "ECP-0002:+Vin",
+     "c": "red",
+     "tb": "ECJ-0025",
+     "x": 395,
+     "label_at": [
+      395,
+      95
+     ]
+    },
+    {
+     "w": "W2",
+     "a": "ECX-0003:tab 2",
+     "b": "ECP-0002:-Vin",
+     "c": "black",
+     "ta": "ECJ-0017",
+     "tb": "ECJ-0025",
+     "x": 240,
+     "label_at": [
+      240,
+      250
+     ]
+    },
+    {
+     "w": "W3",
+     "a": "ECJ-0026#A:E-stop brown",
+     "b": "ECJ-0006:1 brown",
+     "c": "brown",
+     "via": [
+      [
+       375,
+       120
+      ],
+      [
+       400,
+       120
+      ],
+      [
+       400,
+       30
+      ],
+      [
+       605,
+       30
+      ],
+      [
+       605,
+       122
+      ]
+     ],
+     "label_at": [
+      500,
+      30
+     ]
+    },
+    {
+     "w": "W3",
+     "a": "ECJ-0006:2 white",
+     "b": "ECJ-0026#B:white",
+     "c": "white",
+     "x": 838,
+     "label_at": [
+      838,
+      100
+     ]
+    },
+    {
+     "w": "W3",
+     "a": "ECJ-0026#B:lead 1",
+     "b": "ECS-0001:lead 1",
+     "c": "grey",
+     "x": 972,
+     "label_at": [
+      972,
+      100
+     ]
+    },
+    {
+     "w": "W3",
+     "a": "ECS-0001:lead 2",
+     "b": "ECJ-0026#C:lead 2",
+     "c": "grey",
+     "x": 1158,
+     "label_at": [
+      1158,
+      100
+     ]
+    },
+    {
+     "w": "W3",
+     "a": "ECJ-0026#C:to VIN",
+     "b": "ECM-0008:VIN",
+     "c": "red",
+     "tb": "ECJ-0001",
+     "via": [
+      [
+       1295,
+       122
+      ],
+      [
+       1295,
+       180
+      ],
+      [
+       1160,
+       180
+      ],
+      [
+       1160,
+       252
+      ],
+      [
+       1175,
+       252
+      ]
+     ],
+     "label_at": [
+      1230,
+      180
+     ]
+    },
+    {
+     "w": "W3",
+     "a": "ECP-0002:-Vin 2nd ring",
+     "b": "ECM-0008:GND",
+     "c": "black",
+     "ta": "ECJ-0025",
+     "tb": "ECJ-0001",
+     "via": [
+      [
+       600,
+       122
+      ],
+      [
+       610,
+       122
+      ],
+      [
+       610,
+       300
+      ],
+      [
+       1150,
+       300
+      ],
+      [
+       1150,
+       270
+      ],
+      [
+       1175,
+       270
+      ]
+     ],
+     "label_at": [
+      880,
+      300
+     ]
+    }
+   ]
+  }
+ ]
 }

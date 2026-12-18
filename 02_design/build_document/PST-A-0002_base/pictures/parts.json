@@ -316,5 +316,23 @@
   "w_mm": 8.5,
   "h_mm": 16.2,
   "kind": "cad"
+ },
+ "ECJ-0025": {
+  "file": "pictures/parts/ECJ-0025.svg",
+  "w_mm": 18.0,
+  "h_mm": 6.0,
+  "kind": "schematic"
+ },
+ "ECW-0013": {
+  "file": "pictures/parts/ECW-0013.svg",
+  "w_mm": 151.0,
+  "h_mm": 9.0,
+  "kind": "schematic"
+ },
+ "ECJ-0026": {
+  "file": "pictures/parts/ECJ-0026.svg",
+  "w_mm": 28.0,
+  "h_mm": 14.0,
+  "kind": "schematic"
  }
 }

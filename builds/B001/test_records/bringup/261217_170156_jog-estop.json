@@ -1,0 +1,42 @@
+{
+  "started": "2026-12-17 17:01:56",
+  "tests": {
+    "tic": {
+      "status": "PASS",
+      "detail": "",
+      "notes": [
+        "Tic T825 Stepper Motor Controller serial 00485687, firmware 1.09",
+        "VIN 11.8 V",
+        "operation state: De-energized, energized: No",
+        "idle errors (normal before --resume): Intentionally de-energized, Command timeout, Safe start violation"
+      ]
+    },
+    "jog": {
+      "status": "PASS",
+      "detail": "",
+      "notes": [
+        "+400 usteps -> encoder +89.6 motor deg (expect +/-90)",
+        "forward = cw from above"
+      ]
+    },
+    "estop": {
+      "status": "PASS",
+      "detail": "",
+      "notes": [
+        "loop closed: VIN 11.8 V, no errors, energized",
+        "plug out: Low VIN reported, VIN 2.0 V, energized: No",
+        "move refused with the loop open: position unchanged, Low VIN still set",
+        "plug back: Low VIN cleared, VIN 11.9 V, motor still (errors now: Safe start violation)",
+        "moves again only after --resume"
+      ]
+    }
+  },
+  "tic": {
+    "Name": "Tic T825 Stepper Motor Controller",
+    "Serial number": "00485687",
+    "Firmware version": "1.09"
+  },
+  "encoder_sign": 1,
+  "forward_direction_from_above": "cw",
+  "estop": "pass"
+}

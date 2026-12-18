@@ -216,8 +216,7 @@
    },
    "tools": "hex",
    "notes": [
-    "Turn the hub until the coupling drops in.",
-    "Set home offset."
+    "Turn the hub until the coupling drops in."
    ],
    "views": [
     {
@@ -334,11 +333,24 @@
   },
   {
    "asm": "top",
+   "title": "Limit switch height, then home offset",
+   "parts": {},
+   "tools": "hex",
+   "notes": [
+    "Loosen the 2 limit switch mount screws.",
+    "Turn the tower by hand. Slide the switch up or down in its slots (4 mm of travel) until it clicks as the hub's cam passes, and nothing rubs.",
+    "Tighten the screws (F4).",
+    "Home the turntable and set the home offset (F2)."
+   ],
+   "views": []
+  },
+  {
+   "asm": "top",
    "title": "Window mark and pinch warning",
    "parts": {},
    "tools": "label printer, paint pen",
    "notes": [
-    "Home, then dot the window column 1 faces.",
+    "Home, then dot the back window (controller side) that column 1 faces.",
     "Pinch warning below the tower."
    ],
    "views": [

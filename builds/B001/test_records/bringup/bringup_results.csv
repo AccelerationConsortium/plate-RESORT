@@ -1,0 +1,12 @@
+date,unit,test,result,note,log
+2026-12-17,PST-A-0002 B001,preflight,warn,"Coil pairs, 12 V polarity and limit switch wiring answered yes by kc. The 5 V prompt was answered 'y', not a voltage, so it warned; 5.101 V was measured by meter at P6",261217_164841_preflight-pi.log
+2026-12-17,PST-A-0002 B001,pi,pass,"No under-voltage alarm; CPU 42.5 C; /dev/i2c-1 present",261217_164841_preflight-pi.log
+2026-12-17,PST-A-0002 B001,tic,fail,"Tic T825 serial 00485687, firmware 1.09 found over USB; VIN 0.0 V (Pi on, so 12 V reaches the converter): the motor 12 V loop was open because the shorting plug was out of the E-stop socket. settings not run",261217_165045_tic-settings.log
+2026-12-17,PST-A-0002 B001,tic,pass,"Plug in: VIN 11.8 V; de-energized; idle errors only (intentionally de-energized, command timeout, safe start violation)",261217_165823_tic-settings.log
+2026-12-17,PST-A-0002 B001,settings,pass,"serial mode, 1/8 step, current limit 672 mA (motor 1000 mA), command timeout 1000 ms, RC limit switch reverse with pull-up, auto homing off",261217_165823_tic-settings.log
+2026-12-17,PST-A-0002 B001,switch,pass,"After moving the receptacle from NC to NO: released inactive, pressed seen, released seen on Tic RC",261217_165852_switch-encoder.log
+2026-12-17,PST-A-0002 B001,encoder,pass,"AS5600 at 0x36: magnet detected, AGC 38, magnitude 2130, noise at rest +/-0.00 deg; turned by hand +45.3 motor deg",261217_165852_switch-encoder.log
+2026-12-17,PST-A-0002 B001,jog,pass,"+400 usteps -> encoder +89.6 motor deg (expect 90); visible jog 15 tower deg; forward = clockwise from above; smooth",261217_170156_jog-estop.log
+2026-12-17,PST-A-0002 B001,estop,pass,"At rest: plug out -> Low VIN, VIN 2.0 V, de-energized; move refused, position unchanged; plug back -> VIN 11.9 V, motor still with safe start violation until resume, then moved. Not the mid-move timed stop of PST-A-0001 T11 (REQ-012)",261217_170156_jog-estop.log
+2026-12-17,PST-A-0002 B001,backlash (enc_watch.py),info,"Top disc rocked by hand: motor shaft range 0.69 deg held, 0.62 deg free (0.007 and 0.006 tower deg). The motor shaft does not follow the rocking that kc feels, so the play is after the motor: gearbox, Oldham coupling or hub. Disc play not yet measured at the rim",console only
+2026-12-17,PST-A-0002 B001,BME280 read,pass,"BME280 answers at 0x77: inside 25.8 C, 19 %RH, 1003.4 hPa (base closed, idle after the motion tests); Pi CPU 46.3 C. Not the 1 h REQ-006 test (PST-A-0001 T6)",console only

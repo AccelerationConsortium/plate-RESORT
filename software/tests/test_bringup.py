@@ -112,6 +112,7 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(bringup.select_tests('encoder', None), ['encoder'])
         self.assertEqual(bringup.select_tests('load', None), ['tic', 'load'])
         self.assertNotIn('jog', bringup.select_tests(None, 'jog,index'))
+        self.assertEqual(bringup.select_tests('estop', None), ['tic', 'estop'])
 
     def test_unknown_test(self):
         with self.assertRaises(ValueError):
