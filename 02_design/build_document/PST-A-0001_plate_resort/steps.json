@@ -212,11 +212,14 @@
    "title": "Tower on the base, lip ring",
    "parts": {
     "PST-0009": 2,
-    "HWB-0006": 6
+    "HWN-0008": 2,
+    "HWB-0007": 8
    },
-   "tools": "hex",
+   "tools": "hex, insert iron",
    "notes": [
+    "Before: 1 insert in each ring half's split tab, flush with the split face.",
     "Turn the hub until the coupling drops in.",
+    "Slide both ring halves in over the hub rim. 2 split screws snug, 6 deck screws, then tighten the split screws.",
     "Set home offset."
    ],
    "views": [

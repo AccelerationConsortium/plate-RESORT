@@ -470,6 +470,71 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   on a hub HWN-0011 insert, as before, and the kit's button head screw reaches 6 mm into it. The
   bottom-leg T-nut is not used on this build (the screw goes into the insert); in the model it
   sits inside the hub. `RG_tower` was rebuilt after the swap (it held the removed gussets).
+- **Where the ring is fitted (2026-12-17):** on freestanding builds only. The 80-plate tower is held
+  by its own top bearing and does not need it (kc, above). The deck always has the 6 inserts.
+- **Halves screwed together, lip thicker (2026-12-17, B001).** kc: "I would like to be able to
+  screw in the lip ring half. Ideally just this part gets changed but anything we can do to make
+  this more secure would be nice." Only `PST-0009 Hub lip ring half` changed, v2 to v3 (the PN
+  design; the versions in section 11 are the earlier file's):
+  - A tab on each end of each half, outside the wall at flange level: r 76 to 90 (into the wall,
+    so it is not a thin tangent attachment), 12 mm tall above the flange (`split_tab_h`), 2 mm
+    fillets to the wall. One M3 x 10 flat head (HWB-0007) crosses each split line, tangentially,
+    at r 84, 9 mm above the deck (`split_screw_r`, `split_screw_z`), into an M3 heat-set insert
+    (HWN-0008) in the other half's tab: insert hole 5.2324 x 7 mm, flat bottom, opening on the
+    split face (`split_insert_hole_d`, `split_insert_hole_depth`); the insert side tab is 9 mm
+    long (`split_tab_insert_len`), the head side 5 mm with a 6.9 mm 90 deg countersink
+    (`split_tab_head_len`). The screw reaches 5.45 mm past the split: the whole 3.81 mm insert,
+    and 1.6 mm spare in the hole. Boss around the insert 12 x 12 mm, twice the 5.59 mm insert OD.
+  - Each half has the insert at one end and the screw head at the other, so the two halves are
+    still one design, the second turned 180 deg. Both still slide in from the side over the hub
+    rim after the hub is in, with the tower on: the tabs are outside the wall and end at the
+    split line, so the second half's tab meets the first's face to face. The driver reaches each
+    split screw along the split line over the flange; nothing is there within 35 mm (checked in
+    the top assembly).
+  - Lip 2.5 to 4 mm (`lip_t`), upward: lip top from 43.3 to 44.8 mm above the deck; the 0.3 mm gap
+    to the hub disc is unchanged. Checked through a full turn: the lowest rotating parts over the
+    lip band (r 69.2 to 78.5) are the rail coupling nuts at 66.4 mm and the trays at 69 mm, so
+    21.6 mm stays clear.
+  - Deck screws M3 x 6 to M3 x 10 flat head (HWB-0007), as the deck is unchanged: the deck is 6 mm
+    thick at r 83 and the insert 3.81 mm long, so the 6 mm screw engaged about 3 mm and the 10 mm
+    one takes the whole insert. Its tip ends 1.45 mm below the deck underside; nothing is within
+    37 mm below the six holes. One screw size for the whole ring (8 per unit).
+  - Print: flange on the bed, as before. The split holes are horizontal: the 5.23 mm insert hole
+    and the 3.4 mm clearance hole print with a slight droop at the top (the iron and the screw
+    clear it); the countersink overhang is 45 deg. No supports.
+  - In `PST-A-0001 Plate Resort` v6: ring v3, 8 HWB-0007 and 2 HWN-0008, all jointed. Interference
+    around the ring: the insert press fits and the screw heads' seating in their countersinks
+    (1.6 mm3) only; no contact with the hub, rails or brackets.
+  - More overlap on the disc would need the hub changed (not done). Now the lip covers the flat
+    top of the disc by 1.5 mm (r 69.5 to 71); outside that the disc has its 2 mm edge break, so on
+    a hard lift the lip bears on the rounded edge. The lip cannot move inward instead: the DIN rails
+    stand 3.3 mm inside it, the clearance kc asked for. A hub change would gain it: a 0.5 mm edge
+    break on the disc instead of 2 mm doubles the flat bearing to 3 mm, and a 3 mm larger disc (with
+    the ring wall moved out to match) would give 4.5 mm. Not checked: the ring's strength under a
+    knock (not calculated).
+- **Stiffer ring, one-band window (2026-12-17, later, B001).** kc: "Can you make it more rigid? Holes
+  stay the same but other ring add more rigidity." Then, on the window: "No, let's reprint this not
+  with two lines, but one thick line, where it can be touching. That's both easier to print and
+  easier to read. We could even do a second colour with AMS." `PST-0009` v3 to v4:
+  - Wall 4 to 4.5 mm, outward only (inward is the hub disc gap). Not 5 mm: a 1/4 in bit holder
+    on the deck screws (r 83) would then clear the wall by only 0.35 mm; at 4.5 mm it clears 0.85 mm.
+    `split_screw_r` is now fixed at 84 mm instead of following the wall, so no hole moved.
+  - A rim on the lip top, r 75 to 78.5, 6 mm tall (`lip_rim_w`, `lip_rim_h`): the lip and wall now
+    form an L with a flange at each end, which is what stiffens the long thin arc. Lip top 50.8 mm
+    above the deck; 15.6 mm clear of the lowest rotating part (coupling nuts at 66.4 mm).
+  - Four gussets between the flange and the wall, 3 mm thick, 20 mm tall, out to 1 mm inside the
+    flange edge, at 45, 75, 105 and 135 deg from the split (`gusset_h`, `gusset_t`,
+    `gusset_start_angle`, `gusset_pitch`): 15 deg from each deck screw and clear of the split screw's
+    driver path along the split line. No root fillets yet.
+  - Window: the two 1 mm lines are replaced by one band, `reference_window_gap` wide (2.11 mm, same
+    formula and limits), r 69 to 75, pocketed 0.6 mm and filled by a separate body,
+    `Reference band inlay`, for a second filament. A column passes while the visible hub mark lies
+    within the band; its edge touching the band edge is exactly REQ-001's 1 mm at the plate. Making
+    "touching the line" itself the pass rule does not work: with a 1 mm hub mark the line would be
+    0.1 mm wide. To tighten the check, lower `position_tolerance` (0.75 mm gives a 1.83 mm band).
+  - Holes checked unchanged (deck countersinks at r 83, 30/90/150 deg; split holes at x +/-84, z 9).
+    Top `PST-A-0001` v7: interference unchanged (insert press fits and head seating only); the rim,
+    gussets and inlay touch nothing. Still not checked: strength (not calculated).
 
 ## 11. G2 design changes, 2026-12-10
 
@@ -762,9 +827,51 @@ have. kc's decisions:
   optional (kc, 2026-12-13): the builder may use any method; check P4 measures the pitch with calipers. The comb is
   moved along with its first pocket on the last tightened nut (8 + 7 + 5). It is a build tool: in the make files,
   not on the BOM.
+- **Correction (B001, 2026-12-18, RL-B001-T02):** every coupling nut goes to the TOP end of its slot, not the
+  bottom: with the nuts at the bottom, the rail adapter's rail screw cannot go into the slot it shares with a nut.
+  `PST-A-0003 Tower` v4: the 8 tray stacks are jointed to the top ends of their slots (every tray 11.7 mm
+  higher, the slot travel); the 3 rail adapters are 11.7 mm lower, so each adapter's rail screws sit at the
+  bottom ends of their slots; the rails still stand on the hub (z 40.5). v4 also has 1 screw and 1 T-nut per
+  adapter (RL-B001-T04). The "BOTTOM end" wording above is superseded.
 - **Rails:** each rail's BOTTOM end stands on the hub top (rail z 40.5 = hub top in the CAD), so the four rails
   start at the same height.
 - **Trays:** lower stack on nuts 1 to 10, upper on 11 to 20; screws in holes 1, 5 and 10; all three started
   before any is tightened. Check P2 now measures tray 1 and tray 10 heights on all columns (proposed limit 1 mm,
   to confirm with the robot) and slides a plate into every tray. New check P4: the comb drops over every run of
   nuts.
+
+## 16. Limit switch moved to the motor-controller side, 2026-12-16 (B001)
+
+- **Problem (kc, 2026-12-16):** "we moved the tic without moving the limit switch. now we just need a
+  longer wire to reach the back. not a dealbreaker but its better to move the limit switch. ... lets
+  just redesign the deck and flip it". The switch sat at 90 deg (the panel side, r 55 mm); the Tic is
+  directly opposite at 270 deg, on the floor about 62 mm below the deck (B001 redline RL-B001-18).
+  Later the same day, in the B001 session: "Priority is to reprint the deck. That limit switch
+  position must be swapped. Let's make sure it gets reprinted tonight."
+- **Change (agent, not checked by a person):**
+  - `PST-0003 Base deck` v3: the 24 x 8 mm wire window (now y -52.6 to -60.6 mm) and the two M3
+    insert holes for the mount (y -51.6 mm, 40 mm apart) turned 180 deg about the axis. Both sketches
+    fully constrained. Nothing else changed: the carrier is round, the six lip ring inserts repeat
+    every 60 deg.
+  - `PST-0010 Limit switch mount` v3: `switch_travel` 1.5 to 4 mm. The switch slots now run 13.4 to
+    19.8 mm above the deck, the nut pockets 12 to 23 mm; mid travel stays at 16.6 mm, so the nominal
+    switch height is unchanged. This is the up-down adjustment kc asked for (RL-B001-08); the switch
+    is set in the top assembly with the hub on, as the instruction already says. The M3 hole pattern
+    is unchanged, so the new mount also fits the B001 deck.
+  - `PST-A-0002 Base` v8: deck v3, mount v3. The mount-to-deck joint was remade (mount hole 2 on
+    deck hole 1, rigid, 180 deg) so the switch still faces outward. The pedestal is 0.6 mm from the
+    carrier as before; the mount's foot ends are about 1.7 mm from the countersunk heads of the two
+    rear standoff screws. Interference near the switch: only inserts in plastic and screws in inserts.
+  - `PST-A-0001 Plate Resort` v4: base v8; the tower turned 180 deg on `J_tower_hub_on_thrust_washer`
+    so the model shows home. The only overlap is the cam on the SS-5T plunger: pressed 0.9 mm at home.
+- **Home position: hub and lip ring unchanged (no hub reprint).** The home cam (`PST-0001`, r 55 mm,
+  under the hub at its home mark) now reaches the switch half a turn later. At home the hub's home
+  mark sits in the reference window of the lip ring half on the controller side (both halves are the
+  same design, each with its window). The home offset is set at each build by eye anyway (REQ-013).
+  On a 4-column tower the column that faces a given side at home shifts by two; the top-assembly
+  window step must name the window on the controller side. Not decided: whether home must face the robot (kc did not answer; if it
+  must, the cam moves on the hub and the hub is reprinted).
+- **Wire W5:** about 100 mm from the switch tabs straight down through the window to the controller
+  (CAD estimate, the controller's RC and GND pins are not modelled), against more than 200 mm along
+  the old route. The 150 mm jumpers (ECW-0005) stay and now have slack.
+- **For B001:** the printed deck (v2) stays, with a longer W5 (kc). The deck v3 is for the reprint.
