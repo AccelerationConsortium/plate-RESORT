@@ -827,6 +827,12 @@ have. kc's decisions:
   optional (kc, 2026-12-13): the builder may use any method; check P4 measures the pitch with calipers. The comb is
   moved along with its first pocket on the last tightened nut (8 + 7 + 5). It is a build tool: in the make files,
   not on the BOM.
+- **Correction (B001, 2026-12-18, RL-B001-T02):** every coupling nut goes to the TOP end of its slot, not the
+  bottom: with the nuts at the bottom, the rail adapter's rail screw cannot go into the slot it shares with a nut.
+  `PST-A-0003 Tower` v4: the 8 tray stacks are jointed to the top ends of their slots (every tray 11.7 mm
+  higher, the slot travel); the 3 rail adapters are 11.7 mm lower, so each adapter's rail screws sit at the
+  bottom ends of their slots; the rails still stand on the hub (z 40.5). v4 also has 1 screw and 1 T-nut per
+  adapter (RL-B001-T04). The "BOTTOM end" wording above is superseded.
 - **Rails:** each rail's BOTTOM end stands on the hub top (rail z 40.5 = hub top in the CAD), so the four rails
   start at the same height.
 - **Trays:** lower stack on nuts 1 to 10, upper on 11 to 20; screws in holes 1, 5 and 10; all three started

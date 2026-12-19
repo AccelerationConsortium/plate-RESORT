@@ -2,6 +2,25 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-18: design agent (agent), B001 CAD redlines
+- kc (relayed by the B001 session): "Pass it along to the redesign base deck session then." Redlines
+  RL-B001-T01, T02, T04, T07, 15 and 23 (records in `builds/B001/` on the B001 branch).
+- **Changed (agent, Fusion):**
+  - HWM-0002 v2: black (RL-B001-15). HWS-0003 v2: white (RL-B001-T07). Both shared OTS corrections; their
+    Part Number property held an upload timestamp and now holds the PN; descriptions filled.
+  - PST-A-0003 Tower v4/v5: nuts at the TOP end of their slots, trays +11.7 mm, adapters -11.7 mm, rails
+    re-jointed and still on the hub (RL-B001-T02); 1 screw and 1 T-nut per adapter (RL-B001-T04); v5 takes
+    HWS-0003 v2. Interference: press fits only.
+  - PST-A-0001 Plate Resort v8: tower v5, `RG_tower` rebuilt.
+  - PST-A-0002 Base v12: +Vin has one ring terminal (ECJ-0025 6 to 5); HWM-0002 v2.
+  - Design notes section 15 (nut comb): TOP-end correction.
+- **Open:** RL-B001-T01 (lip ring 2-3 mm lower): the CAD shows 22.6 mm from the ring top to the lowest tray
+  and 27.3 mm to the lowest nut, so it does not show the contact seen on B001; asked kc which part touches
+  before cutting (option: rim 6 to 3 mm). RL-B001-23 three-way WAGOs: ECJ-0026 needs WAGO's STEP; asked kc
+  to approve the download. Top assembly still references base v11 until then.
+- **Found:** the tower CAD uses HWN-0014 T-nuts; the BOM uses HWN-0015 since 2026-12-11 (no HWN-0015 model).
+- **Time:** agent about 1.5 h design (CAD); human about 5 min. Product time.
+
 ## 2026-12-17: design agent (agent), lip ring stiffened, one-band window (B001)
 - kc (relayed by the B001 session): "Can you make it more rigid? Holes stay the same but other ring
   add more rigidity." kc, here: "No, let's reprint this not with two lines, but one thick line, where
