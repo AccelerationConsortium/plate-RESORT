@@ -26,12 +26,14 @@ REV = b.USTEPS_PER_TOWER_REV
 COL = b.USTEPS_PER_COLUMN
 LETTERS = 'ABCD'
 ENC_TOL = 3.0           # motor deg; a skipped step cycle is 7.2
-BACKLASH = 1500         # usteps (3.4 deg) backed up before a clockwise approach, - nudges only
+BACKOFF = 1500          # usteps forward off the switch before the slow home
+BACKLASH = 1500         # usteps (3.4 deg) backed up past a target before the clockwise approach
 
 HELP = """  +N / -N     nudge N usteps (+ = clockwise from above), e.g. +200, -50
               (-N backs up 3.4 deg extra, then comes forward onto the spot)
   +Nd / -Nd   nudge N degrees, e.g. +1.5d
-  a b c d     go to that column's saved position (always clockwise)
+  a b c d     go to that column's saved position (shortest way; the last motion is
+              always clockwise: a move back goes 3.4 deg past, then comes forward)
   s           save this position for the current column (sb = save as column B)
   h           home again
   p           show the saved positions
@@ -53,11 +55,20 @@ def column_position(cal, k):
     return (cal['column_a_usteps'] + (k - 1) * COL + cal['trim_usteps'][k - 1]) % REV
 
 
-def plan(raw, target):
-    """Tic position that reaches `target` (0..REV) from the raw Tic position, turning
-    clockwise only: a target behind the tower is reached the long way round, through
-    home. The gearbox backlash is then always taken up the same way."""
-    return raw + (target - raw) % REV
+def plan(raw, target, on_switch=False, cw_only=False):
+    """Tic positions to visit to reach `target` (0..REV) from the raw Tic position.
+    The last motion is always clockwise, so the gearbox backlash is taken up the same
+    way every time. A target ahead is reached directly. A target behind is reached by
+    backing up past it and coming forward (never below home); with cw_only, or while
+    the cam holds the switch (the Tic will not reverse there), by going clockwise the
+    long way round, through home."""
+    here = raw % REV
+    if target >= here:
+        return [raw + target - here]
+    if on_switch or cw_only:
+        return [raw + REV - here + target]
+    final = raw - (here - target)
+    return [max(raw - here, final - BACKLASH), final]
 
 
 def plan_back(raw, step):
@@ -87,25 +98,31 @@ class Calibrate(b.Bringup):
     def find_home(self):
         """Fast reverse search for the switch, then the Tic's own slow homing."""
         limit = lambda st: b.yes(b.lookup(st, 'Reverse limit active'))  # noqa: E731
+        sign = 1 if self.cw_only else -1
         if not limit(self.tic.status()):
-            self.say('Turning clockwise to find the limit switch (up to one turn, about 55 s)...')
+            self.say(f'Turning {"clockwise" if sign > 0 else "counter-clockwise"} to find the '
+                     f'limit switch (up to one turn, about 55 s)...')
             self.tic('--halt-and-set-position', 0)
-            self.tic('--position', REV + 5000)
+            self.tic('--position', sign * (REV + 5000))
             timeout = 10 + (REV + 5000) / self.args.speed
             try:
-                self.wait_until(lambda st: limit(st) or int(b.first_number(
-                    b.lookup(st, 'Current position')) or 0) == REV + 5000,
+                self.wait_until(lambda st: limit(st) or abs(int(b.first_number(
+                    b.lookup(st, 'Current position')) or 0)) == REV + 5000,
                                 timeout, 'switch search')
             finally:
                 self.tic('--halt-and-hold')
             if limit(self.tic.status()):
-                self.say('switch found; creeping clockwise off the cam (slow, can take a minute)')
-            elif self.position() >= REV + 5000:
+                self.say('switch found')
+            elif abs(self.position()) >= REV + 5000:
                 raise b.Fail('the switch did not trip in a full turn: check the cam on the hub '
                              'and the switch height')
             else:
                 self.say('ran past the cam; the Tic backs onto it once to home')
         self.tic('--halt-and-set-position', 0)
+        if self.cw_only:
+            self.say('creeping clockwise off the cam (slow, can take a minute)')
+        else:
+            self.move_to(BACKOFF, 'back off the switch')
         t0 = time.monotonic()
         self.home()
         self.note('ok', f'homed in {time.monotonic() - t0:.1f} s; position 0 = cam just off the switch')
@@ -142,10 +159,14 @@ class Calibrate(b.Bringup):
         """Go to a position in 0..REV. The Tic counts on past one turn; only the
         part within the turn matters."""
         raw = self.position()
-        final = plan(raw, target % REV)
-        if final - raw > REV // 2:
-            self.say('clockwise only: going the long way round, through home')
-        self.move_to(final)
+        on_switch = b.yes(b.lookup(self.tic.status(), 'Reverse limit active'))
+        moves = plan(raw, target % REV, on_switch, self.cw_only)
+        if moves[-1] - raw > REV // 2:
+            self.say('the limit switch is pressed here, so the Tic will not reverse: going '
+                     'clockwise the long way round' if on_switch and not self.cw_only
+                     else 'clockwise only: going the long way round, through home')
+        for i, m in enumerate(moves):
+            self.move_to(m, 'back up' if i < len(moves) - 1 else 'move')
         self.encoder_check()
         return target % REV
 
@@ -245,6 +266,8 @@ if __name__ == '__main__':
                    help='for goto: A, B, C or D')
     p.add_argument('--yes', action='store_true', help='skip the clear-to-move question')
     p.add_argument('--serial')
+    p.add_argument('--cw-only', action='store_true',
+                   help='never turn counter-clockwise for column moves or the homing search')
     opts = p.parse_args()
     args = b.parser().parse_args(['--yes'] if opts.yes else [])
     args.serial = opts.serial
@@ -253,6 +276,7 @@ if __name__ == '__main__':
     try:
         cal = Calibrate(args)
         cal.column = opts.column
+        cal.cw_only = opts.cw_only
         cal.main(opts.mode)
     except (b.Fail, b.Skip) as exc:
         sys.exit(f'  FAIL  {exc}')
