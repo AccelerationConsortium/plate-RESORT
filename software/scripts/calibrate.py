@@ -53,6 +53,20 @@ def column_position(cal, k):
     return (cal['column_a_usteps'] + (k - 1) * COL + cal['trim_usteps'][k - 1]) % REV
 
 
+def plan(raw, target, on_switch):
+    """Tic positions to visit to reach `target` (0..REV) from the raw Tic position.
+    Forward (clockwise) moves go direct. A reverse move backs up past the target and
+    comes forward, to take up backlash; it never goes below home, and it is not
+    possible while the cam holds the switch, so then the move goes forward through home."""
+    here = raw % REV
+    if target >= here:
+        return [raw + target - here]
+    if on_switch:
+        return [raw + REV - here + target]
+    final = raw - (here - target)
+    return [max(raw - here, final - BACKLASH), final]
+
+
 class Calibrate(b.Bringup):
     def position(self):
         return int(b.first_number(b.lookup(self.tic.status(), 'Current position')) or 0)
@@ -122,12 +136,18 @@ class Calibrate(b.Bringup):
             self.note('warn', msg + ': steps lost or the motor stalled; home again (h)')
 
     def goto(self, target):
-        target = max(0, target)
-        if target < self.position():
-            self.move_to(max(0, target - BACKLASH), 'backlash approach')
-        self.move_to(target)
+        """Go to a position in 0..REV. The Tic counts on past one turn; only the
+        part within the turn matters."""
+        raw = self.position()
+        on_switch = b.yes(b.lookup(self.tic.status(), 'Reverse limit active'))
+        moves = plan(raw, target % REV, on_switch)
+        if on_switch and len(moves) == 1 and moves[0] - raw > REV // 2:
+            self.say('the limit switch is pressed here, so the Tic will not reverse: '
+                     'going clockwise the long way round')
+        for i, m in enumerate(moves):
+            self.move_to(m, 'backlash approach' if i < len(moves) - 1 else 'move')
         self.encoder_check()
-        return target
+        return target % REV
 
     def show(self, cal):
         for k in range(1, b.COLUMNS + 1):
@@ -159,7 +179,7 @@ class Calibrate(b.Bringup):
         self.say(HELP)
         self.show(cal)
         while True:
-            pos = self.position()
+            pos = self.position() % REV
             reply = input(f'  [column {LETTERS[column - 1]}] at {pos} usteps = '
                           f'{b.usteps_to_tower_deg(pos):.2f} deg > ').strip().lower()
             if re.fullmatch(r'[a-d]', reply):          # a..d = go to that column
@@ -184,6 +204,9 @@ class Calibrate(b.Bringup):
                 step = b.tower_deg_to_usteps(step) if reply.endswith('d') else int(step)
                 if pos + step < 0:
                     self.say('cannot go below home (the switch is there); home is 0')
+                elif step < 0 and b.yes(b.lookup(self.tic.status(), 'Reverse limit active')):
+                    self.say('the limit switch is pressed here, so the Tic will not reverse; '
+                             'nudge + or go to another column')
                 else:
                     self.goto(pos + step)
             else:
