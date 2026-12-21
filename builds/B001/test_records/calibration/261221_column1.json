@@ -1,0 +1,19 @@
+{
+ "column1_usteps": 38050,
+ "trim_usteps": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "saved": "2026-12-21 17:44:27",
+ "tic_serial": "00485687",
+ "usteps_per_tower_rev": 160000,
+ "columns_usteps": {
+  "1": 38050,
+  "2": 78050,
+  "3": 118050,
+  "4": 158050
+ },
+ "encoder_motor_deg_at_save": 107.58
+}

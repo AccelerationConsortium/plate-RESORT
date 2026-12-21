@@ -142,7 +142,7 @@ class Calibrate(b.Bringup):
             elif re.fullmatch(r's[1-4]?', reply):
                 column = int(reply[1]) if len(reply) > 1 else column
                 self.save(cal, column, pos)
-            elif re.fullmatch(r'[+-]\d+(\.\d+)?d?', reply):
+            elif re.fullmatch(r'[+-]?\d+(\.\d+)?d?', reply):
                 step = float(reply.rstrip('d'))
                 step = b.tower_deg_to_usteps(step) if reply.endswith('d') else int(step)
                 if pos + step < 0:
