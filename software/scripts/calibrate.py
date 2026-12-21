@@ -26,6 +26,7 @@ REV = b.USTEPS_PER_TOWER_REV
 COL = b.USTEPS_PER_COLUMN
 BACKOFF = 1500          # usteps forward off the switch before the slow home
 LETTERS = 'ABCD'
+ENC_TOL = 3.0           # motor deg; a skipped step cycle is 7.2
 BACKLASH = 400          # usteps below the target before a forward approach
 
 HELP = """  +N / -N     nudge N usteps (+ = clockwise from above), e.g. +200, -50
@@ -91,12 +92,41 @@ class Calibrate(b.Bringup):
         t0 = time.monotonic()
         self.home()
         self.note('ok', f'homed in {time.monotonic() - t0:.1f} s; position 0 = cam just off the switch')
+        try:
+            time.sleep(0.3)
+            self.home_enc = self.need_encoder().angle()
+        except b.Skip as exc:
+            self.home_enc = None
+            self.note('warn', f'no encoder check: {exc}')
+            return
+        before = load().get('home_encoder_motor_deg')
+        if before is not None:
+            d = b.angle_diff(self.home_enc, before)
+            self.note('ok' if abs(d) <= ENC_TOL else 'warn',
+                      f'home is {d:+.1f} motor deg = {d / b.GEAR_RATIO:+.3f} tower deg from the home '
+                      f'at calibration')
+
+    def encoder_check(self):
+        """Compare the motor-shaft encoder with where the step count says the motor is."""
+        if getattr(self, 'home_enc', None) is None:
+            return
+        time.sleep(0.3)
+        pos = self.position()
+        expected = self.home_enc + pos * 360 / b.USTEPS_PER_MOTOR_REV
+        err = b.angle_diff(self.need_encoder().angle(), expected % 360)
+        msg = (f'encoder {err:+.1f} motor deg from the step count '
+               f'(= {err / b.GEAR_RATIO:+.3f} tower deg) at {pos} usteps')
+        if abs(err) <= ENC_TOL:
+            self.note('ok', msg)
+        else:
+            self.note('warn', msg + ': steps lost or the motor stalled; home again (h)')
 
     def goto(self, target):
         target = max(0, target)
         if target < self.position():
             self.move_to(max(0, target - BACKLASH), 'backlash approach')
         self.move_to(target)
+        self.encoder_check()
         return target
 
     def show(self, cal):
@@ -115,6 +145,8 @@ class Calibrate(b.Bringup):
                    columns_usteps={LETTERS[i - 1]: column_position(cal, i) for i in range(1, b.COLUMNS + 1)})
         try:
             cal['encoder_motor_deg_at_save'] = round(self.need_encoder().angle(), 2)
+            if getattr(self, 'home_enc', None) is not None:
+                cal['home_encoder_motor_deg'] = round(self.home_enc, 2)
         except b.Skip:
             pass
         with open(CAL_FILE, 'w', encoding='utf-8') as f:
