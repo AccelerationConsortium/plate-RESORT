@@ -30,7 +30,7 @@ BACKLASH = 400          # usteps below the target before a forward approach
 
 HELP = """  +N / -N     nudge N usteps (+ = clockwise from above), e.g. +200, -50
   +Nd / -Nd   nudge N degrees, e.g. +1.5d
-  a b c d     go to that column's saved position (c1 .. c4 also work)
+  a b c d     go to that column's saved position
   s           save this position for the current column (sb = save as column B)
   h           home again
   p           show the saved positions
@@ -43,13 +43,13 @@ def load():
             cal = json.load(f)
     except (OSError, ValueError):
         cal = {}
-    cal.setdefault('column1_usteps', 0)
+    cal.setdefault('column_a_usteps', cal.pop('column1_usteps', 0))
     cal.setdefault('trim_usteps', [0] * b.COLUMNS)
     return cal
 
 
 def column_position(cal, k):
-    return (cal['column1_usteps'] + (k - 1) * COL + cal['trim_usteps'][k - 1]) % REV
+    return (cal['column_a_usteps'] + (k - 1) * COL + cal['trim_usteps'][k - 1]) % REV
 
 
 class Calibrate(b.Bringup):
@@ -107,12 +107,12 @@ class Calibrate(b.Bringup):
 
     def save(self, cal, k, pos):
         if k == 1:
-            cal['column1_usteps'] = pos % REV
+            cal['column_a_usteps'] = pos % REV
         else:
-            cal['trim_usteps'][k - 1] = pos - (cal['column1_usteps'] + (k - 1) * COL)
+            cal['trim_usteps'][k - 1] = pos - (cal['column_a_usteps'] + (k - 1) * COL)
         cal.update(saved=time.strftime('%Y-%m-%d %H:%M:%S'), tic_serial=self.serial,
                    usteps_per_tower_rev=REV,
-                   columns_usteps={str(i): column_position(cal, i) for i in range(1, b.COLUMNS + 1)})
+                   columns_usteps={LETTERS[i - 1]: column_position(cal, i) for i in range(1, b.COLUMNS + 1)})
         try:
             cal['encoder_motor_deg_at_save'] = round(self.need_encoder().angle(), 2)
         except b.Skip:
