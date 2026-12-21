@@ -536,13 +536,17 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
     Top `PST-A-0001` v7: interference unchanged (insert press fits and head seating only); the rim,
     gussets and inlay touch nothing. Still not checked: strength (not calculated).
 - **B001, 2026-12-21 (RL-B001-T01).** kc: "It's the tray that touches the top of the lip. It needs to be lowered
-  ever so slightly. I don't see what it actually does anyway, that upper extrude." The upper extrude is the
-  stiffening rim. `lip_rim_h` 6 to 3 mm (`PST-0009` v5): ring top 50.8 to 47.8 mm above the deck; the 4 mm lip
-  over the hub disc, the wall, the gussets, the holes and the band are unchanged. Kept at 3 mm, not removed:
-  it is the top flange of the L section; stiffness with the lower rim is not calculated. Top `PST-A-0001`
-  v9 (with base v12): no interference at the ring. The CAD shows the lowest tray 25.6 mm above the ring top,
-  so it still does not reproduce the contact seen on B001 (the unit's lowest tray stack probably sits lower
-  than the model); check the fit on the unit with the reprinted rings.
+  ever so slightly. I don't see what it actually does anyway, that upper extrude." Then: "How about just make
+  it 2 mm high and we're good, if it helps with stiffness." The upper extrude is the stiffening rim; it has no
+  other function. `lip_rim_h` 6 to 2 mm (`PST-0009` v7; v5 had 3 mm, v6 none): ring top 50.8 to 46.8 mm above
+  the deck, 2 mm above the reference band. The 4 mm lip over the hub disc, the wall, the gussets, the holes and
+  the band are unchanged. Stiffness with the lower rim is not calculated.
+  - Top `PST-A-0001` v10: no interference at the ring; the nearest moving part is a DIN rail, 3.3 mm from
+    the lip. The model has the lowest tray 26.6 mm above the ring top, so it does not show the contact.
+  - Why (read from the B001 photos, not confirmed by kc): on the unit the lowest tray stack hangs from the
+    rail's first slot; the model has it one slot (25 mm) higher. First slot, nut at the top end: tray bottom
+    48.4 mm above the deck, 2.4 mm into the v4 ring (kc: "2-3 mm") and 1.6 mm clear of the v7 ring.
+    Open: make the tower model match the unit, or move the stack up a slot on the unit.
 
 ## 11. G2 design changes, 2026-12-10
 
