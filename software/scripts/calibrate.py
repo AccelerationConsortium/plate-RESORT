@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Home the Plate Resort tower and set the column positions by nudging.
+
+  python3 calibrate.py home      home onto the limit switch, then de-energize
+  python3 calibrate.py           home, then nudge and save the column positions
+
+Positions are microsteps from home (0 = the cam just off the switch).
++ is clockwise seen from above. 160,000 usteps = one tower turn; 444 usteps = 1 degree.
+The motor stays energized while the prompt is open, so the position is kept.
+Ctrl-C or q stops and de-energizes. Needs bringup.py beside this file.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bringup as b  # noqa: E402
+
+CAL_FILE = os.path.expanduser('~/plate_resort_calibration.json')
+REV = b.USTEPS_PER_TOWER_REV
+COL = b.USTEPS_PER_COLUMN
+BACKOFF = 1500          # usteps forward off the switch before the slow home
+BACKLASH = 400          # usteps below the target before a forward approach
+
+HELP = """  +N / -N     nudge N usteps (+ = clockwise from above), e.g. +200, -50
+  +Nd / -Nd   nudge N degrees, e.g. +1.5d
+  c1 .. c4    go to a column's saved position
+  s           save this position for the current column (s2 = save as column 2)
+  h           home again
+  p           show the saved positions
+  q           quit (de-energizes the motor)"""
+
+
+def load():
+    try:
+        with open(CAL_FILE, encoding='utf-8') as f:
+            cal = json.load(f)
+    except (OSError, ValueError):
+        cal = {}
+    cal.setdefault('column1_usteps', 0)
+    cal.setdefault('trim_usteps', [0] * b.COLUMNS)
+    return cal
+
+
+def column_position(cal, k):
+    return (cal['column1_usteps'] + (k - 1) * COL + cal['trim_usteps'][k - 1]) % REV
+
+
+class Calibrate(b.Bringup):
+    def position(self):
+        return int(b.first_number(b.lookup(self.tic.status(), 'Current position')) or 0)
+
+    def connect(self):
+        listing = subprocess.run([self.args.ticcmd, '--list'], capture_output=True, text=True).stdout
+        serials = re.findall(r'^\s*(\d+),', listing, re.M)
+        if len(serials) != 1 and not self.args.serial:
+            raise b.Fail(f'expected one Tic over USB, found {len(serials)}')
+        self.serial = self.args.serial or serials[0]
+        self.tic = b.Tic(self.args.ticcmd, self.serial)
+        vin = b.first_number(b.lookup(self.tic.status(), 'VIN voltage')) or 0
+        if vin < 10:
+            raise b.Fail(f'VIN {vin:.1f} V: the E-stop loop is open (plug out, E-stop pressed '
+                         f'or motor protector tripped)')
+
+    def find_home(self):
+        """Fast reverse search for the switch, then the Tic's own slow homing."""
+        limit = lambda st: b.yes(b.lookup(st, 'Reverse limit active'))  # noqa: E731
+        if not limit(self.tic.status()):
+            self.say('Searching in reverse for the limit switch (up to one turn, about 55 s)...')
+            self.tic('--halt-and-set-position', 0)
+            self.tic('--position', -(REV + 5000))
+            timeout = 10 + (REV + 5000) / self.args.speed
+            try:
+                self.wait_until(lambda st: limit(st) or int(b.first_number(
+                    b.lookup(st, 'Current position')) or 0) == -(REV + 5000),
+                                timeout, 'switch search')
+            finally:
+                self.tic('--halt-and-hold')
+            if not limit(self.tic.status()):
+                raise b.Fail('the switch did not trip in a full turn: check the cam on the hub '
+                             'and the switch height')
+            self.say('switch found')
+        self.tic('--halt-and-set-position', 0)
+        self.move_to(BACKOFF, 'back off the switch')
+        t0 = time.monotonic()
+        self.home()
+        self.note('ok', f'homed in {time.monotonic() - t0:.1f} s; position 0 = cam just off the switch')
+
+    def goto(self, target):
+        target = max(0, target)
+        if target < self.position():
+            self.move_to(max(0, target - BACKLASH), 'backlash approach')
+        self.move_to(target)
+        return target
+
+    def show(self, cal):
+        for k in range(1, b.COLUMNS + 1):
+            pos = column_position(cal, k)
+            self.say(f'column {k}: {pos:>6} usteps = {b.usteps_to_tower_deg(pos):7.2f} deg from home '
+                     f'(trim {cal["trim_usteps"][k - 1]:+d})')
+
+    def save(self, cal, k, pos):
+        if k == 1:
+            cal['column1_usteps'] = pos % REV
+        else:
+            cal['trim_usteps'][k - 1] = pos - (cal['column1_usteps'] + (k - 1) * COL)
+        cal.update(saved=time.strftime('%Y-%m-%d %H:%M:%S'), tic_serial=self.serial,
+                   usteps_per_tower_rev=REV,
+                   columns_usteps={str(i): column_position(cal, i) for i in range(1, b.COLUMNS + 1)})
+        try:
+            cal['encoder_motor_deg_at_save'] = round(self.need_encoder().angle(), 2)
+        except b.Skip:
+            pass
+        with open(CAL_FILE, 'w', encoding='utf-8') as f:
+            json.dump(cal, f, indent=1)
+        self.note('ok', f'column {k} saved at {pos} usteps -> {CAL_FILE}')
+
+    def nudge_loop(self):
+        cal = load()
+        column = 1
+        self.say(HELP)
+        self.show(cal)
+        while True:
+            pos = self.position()
+            reply = input(f'  [column {column}] at {pos} usteps = '
+                          f'{b.usteps_to_tower_deg(pos):.2f} deg > ').strip().lower()
+            if reply in ('q', 'quit'):
+                return
+            if reply in ('', '?', 'help'):
+                self.say(HELP)
+            elif reply == 'p':
+                self.show(cal)
+            elif reply == 'h':
+                self.find_home()
+            elif re.fullmatch(r'c[1-4]', reply):
+                column = int(reply[1])
+                self.goto(column_position(cal, column))
+            elif re.fullmatch(r's[1-4]?', reply):
+                column = int(reply[1]) if len(reply) > 1 else column
+                self.save(cal, column, pos)
+            elif re.fullmatch(r'[+-]\d+(\.\d+)?d?', reply):
+                step = float(reply.rstrip('d'))
+                step = b.tower_deg_to_usteps(step) if reply.endswith('d') else int(step)
+                if pos + step < 0:
+                    self.say('cannot go below home (the switch is there); home is 0')
+                else:
+                    self.goto(pos + step)
+            else:
+                self.say('not understood; Enter shows the commands')
+
+    def main(self, mode):
+        self.connect()
+        self.confirm_motion()
+        try:
+            with self.tic.keepalive():
+                self.energize()
+                self.find_home()
+                if mode != 'home':
+                    self.nudge_loop()
+        finally:
+            self.tic.stop()
+            self.say('stopped and de-energized')
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('mode', nargs='?', default='nudge', choices=['nudge', 'home'])
+    p.add_argument('--yes', action='store_true', help='skip the clear-to-move question')
+    p.add_argument('--serial')
+    opts = p.parse_args()
+    args = b.parser().parse_args(['--yes'] if opts.yes else [])
+    args.serial = opts.serial
+    try:
+        Calibrate(args).main(opts.mode)
+    except (b.Fail, b.Skip) as exc:
+        sys.exit(f'  FAIL  {exc}')
+    except KeyboardInterrupt:
+        sys.exit('  interrupted')
