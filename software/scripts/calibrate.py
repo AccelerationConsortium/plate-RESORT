@@ -24,14 +24,14 @@ import bringup as b  # noqa: E402
 CAL_FILE = os.path.expanduser('~/plate_resort_calibration.json')
 REV = b.USTEPS_PER_TOWER_REV
 COL = b.USTEPS_PER_COLUMN
-BACKOFF = 1500          # usteps forward off the switch before the slow home
 LETTERS = 'ABCD'
 ENC_TOL = 3.0           # motor deg; a skipped step cycle is 7.2
-BACKLASH = 400          # usteps below the target before a forward approach
+BACKLASH = 1500         # usteps (3.4 deg) backed up before a clockwise approach, - nudges only
 
 HELP = """  +N / -N     nudge N usteps (+ = clockwise from above), e.g. +200, -50
+              (-N backs up 3.4 deg extra, then comes forward onto the spot)
   +Nd / -Nd   nudge N degrees, e.g. +1.5d
-  a b c d     go to that column's saved position
+  a b c d     go to that column's saved position (always clockwise)
   s           save this position for the current column (sb = save as column B)
   h           home again
   p           show the saved positions
@@ -53,18 +53,19 @@ def column_position(cal, k):
     return (cal['column_a_usteps'] + (k - 1) * COL + cal['trim_usteps'][k - 1]) % REV
 
 
-def plan(raw, target, on_switch):
-    """Tic positions to visit to reach `target` (0..REV) from the raw Tic position.
-    Forward (clockwise) moves go direct. A reverse move backs up past the target and
-    comes forward, to take up backlash; it never goes below home, and it is not
-    possible while the cam holds the switch, so then the move goes forward through home."""
-    here = raw % REV
-    if target >= here:
-        return [raw + target - here]
-    if on_switch:
-        return [raw + REV - here + target]
-    final = raw - (here - target)
-    return [max(raw - here, final - BACKLASH), final]
+def plan(raw, target):
+    """Tic position that reaches `target` (0..REV) from the raw Tic position, turning
+    clockwise only: a target behind the tower is reached the long way round, through
+    home. The gearbox backlash is then always taken up the same way."""
+    return raw + (target - raw) % REV
+
+
+def plan_back(raw, step):
+    """A counter-clockwise nudge the user asked for: back up past the target, then come
+    forward onto it, so the last motion is still clockwise. Never below home."""
+    home = raw - raw % REV
+    final = max(home, raw - step)
+    return [max(home, final - BACKLASH), final]
 
 
 class Calibrate(b.Bringup):
@@ -87,22 +88,24 @@ class Calibrate(b.Bringup):
         """Fast reverse search for the switch, then the Tic's own slow homing."""
         limit = lambda st: b.yes(b.lookup(st, 'Reverse limit active'))  # noqa: E731
         if not limit(self.tic.status()):
-            self.say('Searching in reverse for the limit switch (up to one turn, about 55 s)...')
+            self.say('Turning clockwise to find the limit switch (up to one turn, about 55 s)...')
             self.tic('--halt-and-set-position', 0)
-            self.tic('--position', -(REV + 5000))
+            self.tic('--position', REV + 5000)
             timeout = 10 + (REV + 5000) / self.args.speed
             try:
                 self.wait_until(lambda st: limit(st) or int(b.first_number(
-                    b.lookup(st, 'Current position')) or 0) == -(REV + 5000),
+                    b.lookup(st, 'Current position')) or 0) == REV + 5000,
                                 timeout, 'switch search')
             finally:
                 self.tic('--halt-and-hold')
-            if not limit(self.tic.status()):
+            if limit(self.tic.status()):
+                self.say('switch found; creeping clockwise off the cam (slow, can take a minute)')
+            elif self.position() >= REV + 5000:
                 raise b.Fail('the switch did not trip in a full turn: check the cam on the hub '
                              'and the switch height')
-            self.say('switch found')
+            else:
+                self.say('ran past the cam; the Tic backs onto it once to home')
         self.tic('--halt-and-set-position', 0)
-        self.move_to(BACKOFF, 'back off the switch')
         t0 = time.monotonic()
         self.home()
         self.note('ok', f'homed in {time.monotonic() - t0:.1f} s; position 0 = cam just off the switch')
@@ -139,15 +142,17 @@ class Calibrate(b.Bringup):
         """Go to a position in 0..REV. The Tic counts on past one turn; only the
         part within the turn matters."""
         raw = self.position()
-        on_switch = b.yes(b.lookup(self.tic.status(), 'Reverse limit active'))
-        moves = plan(raw, target % REV, on_switch)
-        if on_switch and len(moves) == 1 and moves[0] - raw > REV // 2:
-            self.say('the limit switch is pressed here, so the Tic will not reverse: '
-                     'going clockwise the long way round')
-        for i, m in enumerate(moves):
-            self.move_to(m, 'backlash approach' if i < len(moves) - 1 else 'move')
+        final = plan(raw, target % REV)
+        if final - raw > REV // 2:
+            self.say('clockwise only: going the long way round, through home')
+        self.move_to(final)
         self.encoder_check()
         return target % REV
+
+    def nudge_back(self, step):
+        for i, m in enumerate(plan_back(self.position(), step)):
+            self.move_to(m, 'move' if i else 'back up')
+        self.encoder_check()
 
     def show(self, cal):
         for k in range(1, b.COLUMNS + 1):
@@ -207,6 +212,8 @@ class Calibrate(b.Bringup):
                 elif step < 0 and b.yes(b.lookup(self.tic.status(), 'Reverse limit active')):
                     self.say('the limit switch is pressed here, so the Tic will not reverse; '
                              'nudge + or go to another column')
+                elif step < 0:
+                    self.nudge_back(-step)
                 else:
                     self.goto(pos + step)
             else:
