@@ -5,8 +5,8 @@ version listed; that version is the one marked as a milestone after approval.
 
 | PN | Part | Qty per unit | Material | STL | Fusion design and version |
 |---|---|---|---|---|---|
-| PST-0009 | Hub lip ring half | 2 | PLA (PETG allowed), black | PST-0009_hub_lip_ring_half_rev_A.stl | PST-0009 Hub lip ring half v4 (re-exported 2026-12-17; v2, then v3, before) |
-| PST-0009 | Hub lip ring half: reference band inlay, printed with the ring in a second colour (AMS) | 2 | PLA, white (same material as the ring: PLA does not bond to PETG) | PST-0009_hub_lip_ring_half_band_inlay_rev_A.stl | PST-0009 Hub lip ring half v4 |
+| PST-0009 | Hub lip ring half | 2 | PLA (PETG allowed), black | PST-0009_hub_lip_ring_half_rev_A.stl | PST-0009 Hub lip ring half v5 (re-exported 2026-12-21; v2, v3, then v4, before) |
+| PST-0009 | Hub lip ring half: reference band inlay, printed with the ring in a second colour (AMS) | 2 | PLA, white (same material as the ring: PLA does not bond to PETG) | PST-0009_hub_lip_ring_half_band_inlay_rev_A.stl | PST-0009 Hub lip ring half v5 |
 
 Print settings: at least 4 walls and 50 % infill for the load-carrying parts (deck, carrier, hub, rail adapters, trays);
 default settings for the rest. Final settings and the sliced plates are recorded here at G3, from the parts that passed.
@@ -27,5 +27,9 @@ Where a part shows v2, it differs from v1 only in the Part Number property and t
   top PST-A-0001 v7). Every hole is where it was. Load both STLs as parts of one object (they share
   coordinates), or open `PST-0009_hub_lip_ring_half_rev_A.3mf`, which holds both bodies; give the inlay
   the second filament. Print flange down, no supports.
+- B001 redline RL-B001-T01 (2026-12-21): the stiffening rim is 3 mm tall instead of 6 mm, so the ring top
+  is 3 mm lower (47.8 mm above the deck); on B001 the lowest tray touched the rim top (PST-0009 v5, top
+  PST-A-0001 v9). The lip, wall, gussets, holes and reference band are unchanged. Rings printed from v4
+  are replaced.
 - 2026-12-17: ring material PLA (PETG allowed); it is not heated. kc: "It needs to be PETG? This one can be PLA,
   right? It isn't really heated." B001 rings sliced in PLA Matte black with a PLA Basic white inlay.

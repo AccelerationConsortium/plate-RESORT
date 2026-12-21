@@ -2,6 +2,17 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-21: design agent (agent), lip ring rim lowered (B001 RL-B001-T01)
+- kc: "Please redesign it. It's the tray that touches the top of the lip; it needs to be lowered ever so
+  slightly. I don't see what it actually does anyway, that upper extrude."
+- **Changed (agent, Fusion):** PST-0009 v5: stiffening rim 6 to 3 mm, ring top 3 mm lower; nothing else
+  changed. PST-A-0001 v9: PST-0009 v5 and base v12; no interference at the ring. Make files re-exported
+  (ring STL, inlay STL, 3MF, f3d); make-files README, BOM note and design notes updated.
+- **Not verified:** the CAD has the lowest tray 25.6 mm above the ring, so the contact on B001 is not
+  reproduced in the model; the fit is checked on the unit after the reprint. Nothing printed (needs kc's OK).
+- **Open:** RL-B001-23 three-way WAGOs (ECJ-0026): WAGO's CAD portal needs kc's sign-in.
+- **Time:** agent about 0.5 h design; human about 5 min. Product time.
+
 ## 2026-12-18: design agent (agent), B001 CAD redlines
 - kc (relayed by the B001 session): "Pass it along to the redesign base deck session then." Redlines
   RL-B001-T01, T02, T04, T07, 15 and 23 (records in `builds/B001/` on the B001 branch).

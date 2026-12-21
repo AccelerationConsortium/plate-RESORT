@@ -535,6 +535,14 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   - Holes checked unchanged (deck countersinks at r 83, 30/90/150 deg; split holes at x +/-84, z 9).
     Top `PST-A-0001` v7: interference unchanged (insert press fits and head seating only); the rim,
     gussets and inlay touch nothing. Still not checked: strength (not calculated).
+- **B001, 2026-12-21 (RL-B001-T01).** kc: "It's the tray that touches the top of the lip. It needs to be lowered
+  ever so slightly. I don't see what it actually does anyway, that upper extrude." The upper extrude is the
+  stiffening rim. `lip_rim_h` 6 to 3 mm (`PST-0009` v5): ring top 50.8 to 47.8 mm above the deck; the 4 mm lip
+  over the hub disc, the wall, the gussets, the holes and the band are unchanged. Kept at 3 mm, not removed:
+  it is the top flange of the L section; stiffness with the lower rim is not calculated. Top `PST-A-0001`
+  v9 (with base v12): no interference at the ring. The CAD shows the lowest tray 25.6 mm above the ring top,
+  so it still does not reproduce the contact seen on B001 (the unit's lowest tray stack probably sits lower
+  than the model); check the fit on the unit with the reprinted rings.
 
 ## 11. G2 design changes, 2026-12-10
 
