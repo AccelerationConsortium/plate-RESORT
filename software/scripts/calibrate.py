@@ -3,6 +3,7 @@
 
   python3 calibrate.py home      home onto the limit switch, then de-energize
   python3 calibrate.py           home, then nudge and save the column positions
+  python3 calibrate.py goto B    home, turn column B to the front, then de-energize
 
 Positions are microsteps from home (0 = the cam just off the switch).
 + is clockwise seen from above. 160,000 usteps = one tower turn; 444 usteps = 1 degree.
@@ -24,12 +25,13 @@ CAL_FILE = os.path.expanduser('~/plate_resort_calibration.json')
 REV = b.USTEPS_PER_TOWER_REV
 COL = b.USTEPS_PER_COLUMN
 BACKOFF = 1500          # usteps forward off the switch before the slow home
+LETTERS = 'ABCD'
 BACKLASH = 400          # usteps below the target before a forward approach
 
 HELP = """  +N / -N     nudge N usteps (+ = clockwise from above), e.g. +200, -50
   +Nd / -Nd   nudge N degrees, e.g. +1.5d
-  c1 .. c4    go to a column's saved position
-  s           save this position for the current column (s2 = save as column 2)
+  a b c d     go to that column's saved position (c1 .. c4 also work)
+  s           save this position for the current column (sb = save as column B)
   h           home again
   p           show the saved positions
   q           quit (de-energizes the motor)"""
@@ -100,7 +102,7 @@ class Calibrate(b.Bringup):
     def show(self, cal):
         for k in range(1, b.COLUMNS + 1):
             pos = column_position(cal, k)
-            self.say(f'column {k}: {pos:>6} usteps = {b.usteps_to_tower_deg(pos):7.2f} deg from home '
+            self.say(f'column {LETTERS[k - 1]}: {pos:>6} usteps = {b.usteps_to_tower_deg(pos):7.2f} deg from home '
                      f'(trim {cal["trim_usteps"][k - 1]:+d})')
 
     def save(self, cal, k, pos):
@@ -117,7 +119,7 @@ class Calibrate(b.Bringup):
             pass
         with open(CAL_FILE, 'w', encoding='utf-8') as f:
             json.dump(cal, f, indent=1)
-        self.note('ok', f'column {k} saved at {pos} usteps -> {CAL_FILE}')
+        self.note('ok', f'column {LETTERS[k - 1]} saved at {pos} usteps -> {CAL_FILE}')
 
     def nudge_loop(self):
         cal = load()
@@ -126,8 +128,11 @@ class Calibrate(b.Bringup):
         self.show(cal)
         while True:
             pos = self.position()
-            reply = input(f'  [column {column}] at {pos} usteps = '
+            reply = input(f'  [column {LETTERS[column - 1]}] at {pos} usteps = '
                           f'{b.usteps_to_tower_deg(pos):.2f} deg > ').strip().lower()
+            if re.fullmatch(r'[a-d]', reply):          # a..d = go to that column
+                reply = f'c{LETTERS.lower().index(reply) + 1}'
+            reply = re.sub(r'^s([a-d])$', lambda m: f's{LETTERS.lower().index(m[1]) + 1}', reply)
             if reply in ('q', 'quit'):
                 return
             if reply in ('', '?', 'help'):
@@ -159,7 +164,12 @@ class Calibrate(b.Bringup):
             with self.tic.keepalive():
                 self.energize()
                 self.find_home()
-                if mode != 'home':
+                if mode == 'goto':
+                    k = LETTERS.index(self.column) + 1
+                    pos = self.goto(column_position(load(), k))
+                    self.note('ok', f'column {self.column} facing: {pos} usteps = '
+                                    f'{b.usteps_to_tower_deg(pos):.2f} deg from home')
+                elif mode != 'home':
                     self.nudge_loop()
         finally:
             self.tic.stop()
@@ -168,14 +178,20 @@ class Calibrate(b.Bringup):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('mode', nargs='?', default='nudge', choices=['nudge', 'home'])
+    p.add_argument('mode', nargs='?', default='nudge', choices=['nudge', 'home', 'goto'])
+    p.add_argument('column', nargs='?', type=str.upper, choices=list(LETTERS),
+                   help='for goto: A, B, C or D')
     p.add_argument('--yes', action='store_true', help='skip the clear-to-move question')
     p.add_argument('--serial')
     opts = p.parse_args()
     args = b.parser().parse_args(['--yes'] if opts.yes else [])
     args.serial = opts.serial
+    if opts.mode == 'goto' and not opts.column:
+        p.error('goto needs a column: A, B, C or D')
     try:
-        Calibrate(args).main(opts.mode)
+        cal = Calibrate(args)
+        cal.column = opts.column
+        cal.main(opts.mode)
     except (b.Fail, b.Skip) as exc:
         sys.exit(f'  FAIL  {exc}')
     except KeyboardInterrupt:
