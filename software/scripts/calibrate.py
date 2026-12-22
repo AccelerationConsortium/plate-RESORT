@@ -161,7 +161,7 @@ class Calibrate(b.Bringup):
         raw = self.position()
         on_switch = b.yes(b.lookup(self.tic.status(), 'Reverse limit active'))
         moves = plan(raw, target % REV, on_switch, self.cw_only)
-        if moves[-1] - raw > REV // 2:
+        if target % REV < raw % REV and moves[-1] > raw:
             self.say('the limit switch is pressed here, so the Tic will not reverse: going '
                      'clockwise the long way round' if on_switch and not self.cw_only
                      else 'clockwise only: going the long way round, through home')
@@ -266,11 +266,13 @@ if __name__ == '__main__':
                    help='for goto: A, B, C or D')
     p.add_argument('--yes', action='store_true', help='skip the clear-to-move question')
     p.add_argument('--serial')
+    p.add_argument('--speed', type=float, default=3000, help='usteps/s (default 3000 = 6.75 tower deg/s)')
+    p.add_argument('--accel', type=float, default=3000, help='usteps/s^2 (default 3000)')
     p.add_argument('--cw-only', action='store_true',
                    help='never turn counter-clockwise for column moves or the homing search')
     opts = p.parse_args()
     args = b.parser().parse_args(['--yes'] if opts.yes else [])
-    args.serial = opts.serial
+    args.serial, args.speed, args.accel = opts.serial, opts.speed, opts.accel
     if opts.mode == 'goto' and not opts.column:
         p.error('goto needs a column: A, B, C or D')
     try:
