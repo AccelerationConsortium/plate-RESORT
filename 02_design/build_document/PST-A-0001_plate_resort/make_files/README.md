@@ -5,8 +5,8 @@ version listed; that version is the one marked as a milestone after approval.
 
 | PN | Part | Qty per unit | Material | STL | Fusion design and version |
 |---|---|---|---|---|---|
-| PST-0009 | Hub lip ring half | 2 | PLA (PETG allowed), black | PST-0009_hub_lip_ring_half_rev_A.stl | PST-0009 Hub lip ring half v8 (re-exported 2026-12-23; v2, v3, v4, then v7, before) |
-| PST-0009 | Hub lip ring half: reference band inlay, printed with the ring in a second colour (AMS) | 2 | PLA, white (same material as the ring: PLA does not bond to PETG) | PST-0009_hub_lip_ring_half_band_inlay_rev_A.stl | PST-0009 Hub lip ring half v8 |
+| PST-0009 | Hub lip ring half | 2 | PLA (PETG allowed), black | PST-0009_hub_lip_ring_half_rev_A.stl | PST-0009 Hub lip ring half v9 (re-exported 2026-12-23; v2, v3, v4, v7, then v8, before) |
+| PST-0009 | Hub lip ring half: reference band inlay, printed with the ring in a second colour (AMS) | 2 | PLA, white (same material as the ring: PLA does not bond to PETG) | PST-0009_hub_lip_ring_half_band_inlay_rev_A.stl | PST-0009 Hub lip ring half v9 |
 
 Print settings: at least 4 walls and 50 % infill for the load-carrying parts (deck, carrier, hub, rail adapters, trays);
 default settings for the rest. Final settings and the sliced plates are recorded here at G3, from the parts that passed.
@@ -37,5 +37,9 @@ Where a part shows v2, it differs from v1 only in the Part Number property and t
   hub disc and the tower juddered; kc, 2026-12-22: "Yes, I loosened the ring and the jitter went away."
   The lip, the band and the ring top are each 0.7 mm higher (ring top 47.5 mm above the deck); lip
   thickness, rim, wall, gussets and holes are unchanged. Rings printed from v7 are replaced.
+- B001, 2026-12-23: the stiffening rim is 1 mm tall instead of 2 mm, with a 12 mm gap in it at the reference
+  band (`lip_rim_h`, `rim_notch_w`; PST-0009 v9, top PST-A-0001 v12), so the band and the hub mark can be
+  seen from the side. kc: "I think it does help with stiffness. I would keep a very small upper lip. But it
+  also blocks my view when I try to do the testing for the offset." Ring top 46.5 mm above the deck.
 - 2026-12-17: ring material PLA (PETG allowed); it is not heated. kc: "It needs to be PETG? This one can be PLA,
   right? It isn't really heated." B001 rings sliced in PLA Matte black with a PLA Basic white inlay.

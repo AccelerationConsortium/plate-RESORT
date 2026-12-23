@@ -2,6 +2,23 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-23: design agent (agent), lip ring rim 1 mm with a sight gap at the band (B001)
+- Relayed by the plate resort session. kc: "I think it does help with stiffness. I would keep a very small
+  upper lip. But it also blocks my view when I try to do the testing for the offset."
+- **Changed (agent, Fusion):** PST-0009 v9: `lip_rim_h` 2 to 1 mm; a 12 mm gap cut through the rim, centred
+  on the reference band (`rim_notch_w`, `rim_sight_notch_cut`, down to the lip top). Chosen over a chamfer:
+  a chamfer on a 1 mm rim changes almost nothing, and the gap opens the view at any angle; it is 15 deg
+  from the nearest gussets. Ring top 46.5 mm above the deck. `lip_gap` 1 mm, `lip_t` 4 mm, wall, gussets,
+  holes and band unchanged. PST-A-0001 v12: no interference at the ring. Make files re-exported; README
+  and BOM note updated.
+- **Tray clearance (estimate, stack in the first slot, not measured):** tray bottom 48.4 mm, ring top
+  46.5 mm above the deck: 1.9 mm.
+- **Print:** `builds/B001/B001_print_P1S_lip_ring_v9_pla_supports.3mf`: 2 halves, PLA Matte black with a
+  PLA Basic white band, tree supports from the build plate only, no prime tower; about 3.3 h, 109 g.
+  Sliced only: not opened in Bambu Connect, not printed (needs kc's OK). The v7 plate is superseded.
+  The underside of the lip still prints on supports, so it will have the same scars as the v4 rings.
+- **Time:** agent about 0.6 h design and print preparation; human none here. Product time.
+
 ## 2026-12-23: design agent (agent), lip ring gap over the hub disc 0.3 to 1 mm (B001)
 - Relayed by the plate resort session: kc approved raising `lip_gap` to 1 mm. kc, 2026-12-22: "Yes, I
   loosened the ring and the jitter went away." On B001 the supported lip underside rubbed the hub disc
