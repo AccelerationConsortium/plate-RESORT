@@ -4,20 +4,26 @@ Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not ap
 
 ## 2026-12-23: design agent (agent), lip ring rim 1 mm with a sight gap at the band (B001)
 - Relayed by the plate resort session. kc: "I think it does help with stiffness. I would keep a very small
-  upper lip. But it also blocks my view when I try to do the testing for the offset."
-- **Changed (agent, Fusion):** PST-0009 v9: `lip_rim_h` 2 to 1 mm; a 12 mm gap cut through the rim, centred
-  on the reference band (`rim_notch_w`, `rim_sight_notch_cut`, down to the lip top). Chosen over a chamfer:
-  a chamfer on a 1 mm rim changes almost nothing, and the gap opens the view at any angle; it is 15 deg
-  from the nearest gussets. Ring top 46.5 mm above the deck. `lip_gap` 1 mm, `lip_t` 4 mm, wall, gussets,
-  holes and band unchanged. PST-A-0001 v12: no interference at the ring. Make files re-exported; README
-  and BOM note updated.
+  upper lip. But it also blocks my view when I try to do the testing for the offset." "Yeah, bigger notch
+  around both sides of the white tick?" "White mark extend all the way." "No, not full height. I mean in
+  the XY plane: since we have a notch it can go all the way through there."
+- **Changed (agent, Fusion):** PST-0009 v9, then v10 the same day.
+  - `lip_rim_h` 2 to 1 mm. Ring top 46.5 mm above the deck.
+  - A gap cut through the rim, centred on the reference band, down to the lip top (`rim_notch_w`,
+    `rim_sight_notch_cut`): 12 mm in v9, 30 mm in v10 (14 mm clear on each side of the band). Chosen over
+    a chamfer: a chamfer on a 1 mm rim changes almost nothing.
+  - v10: the band runs from `window_check_r` (inside the lip edge) to the wall outer face, 9.5 mm long
+    instead of 6 mm; width and 0.6 mm depth unchanged. The pass rule still reads at the lip edge.
+  - `lip_gap` 1 mm, `lip_t` 4 mm, wall, gussets and holes unchanged.
+  - PST-A-0001 v13: no interference at the ring. Make files re-exported; README and BOM note updated.
 - **Tray clearance (estimate, stack in the first slot, not measured):** tray bottom 48.4 mm, ring top
   46.5 mm above the deck: 1.9 mm.
-- **Print:** `builds/B001/B001_print_P1S_lip_ring_v9_pla_supports.3mf`: 2 halves, PLA Matte black with a
+- **Print:** `builds/B001/B001_print_P1S_lip_ring_v10_pla_supports.3mf`: 2 halves, PLA Matte black with a
   PLA Basic white band, tree supports from the build plate only, no prime tower; about 3.3 h, 109 g.
-  Sliced only: not opened in Bambu Connect, not printed (needs kc's OK). The v7 plate is superseded.
-  The underside of the lip still prints on supports, so it will have the same scars as the v4 rings.
-- **Time:** agent about 0.6 h design and print preparation; human none here. Product time.
+  Sliced only: not opened in Bambu Connect, not printed (needs kc's OK). The v7 plate is superseded; the
+  v9 plate was replaced before it was sent and is not kept. The underside of the lip still prints on
+  supports, so it will have the same scars as the v4 rings.
+- **Time:** agent about 1 h design and print preparation; human none here. Product time.
 
 ## 2026-12-23: design agent (agent), lip ring gap over the hub disc 0.3 to 1 mm (B001)
 - Relayed by the plate resort session: kc approved raising `lip_gap` to 1 mm. kc, 2026-12-22: "Yes, I
