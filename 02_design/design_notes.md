@@ -470,6 +470,13 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   on a hub HWN-0011 insert, as before, and the kit's button head screw reaches 6 mm into it. The
   bottom-leg T-nut is not used on this build (the screw goes into the insert); in the model it
   sits inside the hub. `RG_tower` was rebuilt after the swap (it held the removed gussets).
+- **Lip gap 0.3 mm is too small (B001, recorded 2026-12-23, RL-B001-A02):** the `PST-0009` v7 ring
+  rubbed on the hub disc and made the tower judder at about 7 Hz; with the ring loosened the judder
+  went away. Tree-support scars on the lip's underside plus the assembly stack-up are taken as the
+  cause (not measured). `lip_gap` goes from 0.3 to 1 mm in the next `PST-0009` version. Two effects
+  to check: with the same `lip_t` the ring top rises 0.7 mm, which leaves about 0.9 mm under the
+  lowest tray in the first slot (about 1.6 mm with v7, from photos); and the hub can lift 0.7 mm
+  more before the lip catches it. The hold-down still works the same way.
 
 ## 11. G2 design changes, 2026-12-10
 
