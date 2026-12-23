@@ -2,6 +2,20 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-23: design agent (agent), lip ring gap over the hub disc 0.3 to 1 mm (B001)
+- Relayed by the plate resort session: kc approved raising `lip_gap` to 1 mm. kc, 2026-12-22: "Yes, I
+  loosened the ring and the jitter went away." On B001 the supported lip underside rubbed the hub disc
+  (about 7 Hz stick-slip, about 0.5 mm at the trays).
+- **Changed (agent, Fusion):** PST-0009 v8: `lip_gap` 0.3 to 1 mm; lip underside 41.5 mm, ring top
+  47.5 mm above the deck (+0.7). Lip thickness, 2 mm rim, wall, gussets, holes and band unchanged.
+  PST-A-0001 v11: no interference at the ring. Make files re-exported (ring STL, inlay STL, 3MF, f3d);
+  README and BOM note updated. RL-B001-T01, the design notes and the print log are left to the B001 session.
+- **Tray clearance:** with the lowest stack in the rail's first slot (read from the photos, not confirmed),
+  the tray bottom is 48.4 mm above the deck: 0.9 mm above the ring top (was 1.6 mm with v7). The model
+  still has the stack one slot higher (25.9 mm clear).
+- **Not done:** nothing sliced or printed for v8 (needs kc's OK). The v7 plate is superseded.
+- **Time:** agent about 0.4 h design; human none here. Product time.
+
 ## 2026-12-21: design agent (agent), lip ring rim lowered to 2 mm (B001 RL-B001-T01)
 - kc: "Please redesign it. It's the tray that touches the top of the lip; it needs to be lowered ever so
   slightly. I don't see what it actually does anyway, that upper extrude." "How about just make it 2 mm

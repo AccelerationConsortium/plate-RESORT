@@ -5,8 +5,8 @@ version listed; that version is the one marked as a milestone after approval.
 
 | PN | Part | Qty per unit | Material | STL | Fusion design and version |
 |---|---|---|---|---|---|
-| PST-0009 | Hub lip ring half | 2 | PLA (PETG allowed), black | PST-0009_hub_lip_ring_half_rev_A.stl | PST-0009 Hub lip ring half v7 (re-exported 2026-12-21; v2, v3, then v4, before) |
-| PST-0009 | Hub lip ring half: reference band inlay, printed with the ring in a second colour (AMS) | 2 | PLA, white (same material as the ring: PLA does not bond to PETG) | PST-0009_hub_lip_ring_half_band_inlay_rev_A.stl | PST-0009 Hub lip ring half v7 |
+| PST-0009 | Hub lip ring half | 2 | PLA (PETG allowed), black | PST-0009_hub_lip_ring_half_rev_A.stl | PST-0009 Hub lip ring half v8 (re-exported 2026-12-23; v2, v3, v4, then v7, before) |
+| PST-0009 | Hub lip ring half: reference band inlay, printed with the ring in a second colour (AMS) | 2 | PLA, white (same material as the ring: PLA does not bond to PETG) | PST-0009_hub_lip_ring_half_band_inlay_rev_A.stl | PST-0009 Hub lip ring half v8 |
 
 Print settings: at least 4 walls and 50 % infill for the load-carrying parts (deck, carrier, hub, rail adapters, trays);
 default settings for the rest. Final settings and the sliced plates are recorded here at G3, from the parts that passed.
@@ -32,5 +32,10 @@ Where a part shows v2, it differs from v1 only in the Part Number property and t
   the rim top (PST-0009 v7, top PST-A-0001 v10). The lip, wall, gussets, holes and reference band are
   unchanged. Rings printed from v4 are replaced. Print with tree supports from the build plate only
   (the lip overhangs the wall by 4.5 mm), as the v4 rings were.
+- B001, 2026-12-23: the gap between the hub disc top and the lip underside is 1 mm instead of 0.3 mm
+  (`lip_gap`; PST-0009 v8, top PST-A-0001 v11). On B001 the lip underside, printed on supports, rubbed the
+  hub disc and the tower juddered; kc, 2026-12-22: "Yes, I loosened the ring and the jitter went away."
+  The lip, the band and the ring top are each 0.7 mm higher (ring top 47.5 mm above the deck); lip
+  thickness, rim, wall, gussets and holes are unchanged. Rings printed from v7 are replaced.
 - 2026-12-17: ring material PLA (PETG allowed); it is not heated. kc: "It needs to be PETG? This one can be PLA,
   right? It isn't really heated." B001 rings sliced in PLA Matte black with a PLA Basic white inlay.
