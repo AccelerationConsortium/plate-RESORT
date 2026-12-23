@@ -433,7 +433,7 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   ring". Modelled:
   - New `hub_lip_ring_half` v1 (sizes below were changed in v2), used twice: a 180 deg L-section ring. Wall d 142-150 from the
     deck up, 1 mm clear of the 140 mm hub disc. Lip from d 135, 2.5 mm thick, 0.3 mm over the hub
-    disc top (`lip_gap`), 1.3 mm clear of the DIN rail feet. Flange d 150-168, 3 mm, on the deck,
+    disc top (`lip_gap`; 1 mm since v8, see the end of this section), 1.3 mm clear of the DIN rail feet. Flange d 150-168, 3 mm, on the deck,
     3 x HWB-0006 (M3 x 6 flat head) per half. Parameters `lip_ring_*`, `hub_top_h`, `lip_gap`,
     `lip_t`.
   - The ring is split because a one-piece ring cannot pass over the disc: the lip overlaps it.
@@ -473,8 +473,9 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
 - **Lip gap 0.3 mm is too small (B001, recorded 2026-12-23, RL-B001-A02):** the `PST-0009` v7 ring
   rubbed on the hub disc and made the tower judder at about 7 Hz; with the ring loosened the judder
   went away. Tree-support scars on the lip's underside plus the assembly stack-up are taken as the
-  cause (not measured). `lip_gap` goes from 0.3 to 1 mm in the next `PST-0009` version. Two effects
-  to check: with the same `lip_t` the ring top rises 0.7 mm, which leaves about 0.9 mm under the
+  cause (not measured). `PST-0009` v8 (`PST-A-0001` v11) sets `lip_gap` to 1 mm: lip underside 41.5 mm,
+  ring top 47.5 mm above the deck, lip thickness unchanged. Two effects
+  to check: the ring top is 0.7 mm higher, which leaves about 0.9 mm under the
   lowest tray in the first slot (about 1.6 mm with v7, from photos); and the hub can lift 0.7 mm
   more before the lip catches it. The hold-down still works the same way.
 
