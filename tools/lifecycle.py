@@ -588,6 +588,14 @@ def main():
     asm = (builds[-1][0].get("assembly") or {}) if builds else {}
     state = asm.get("state") or ("released" if any(g["gate"] == "G4" and g.get("actual") for g in gates) else "in design")
     rev = asm.get("rev", "–")
+    # The released revision is the latest one with released files in 03_build_package (<PN>..._rev_<X>_<YYMMDD>,
+    # SOP-002 section 5). A revision that changed documents only has no build of its own, so the build record lags.
+    rel = sorted((len(m[1]), m[1], m[2]) for p in ROOT.glob(f"03_build_package/{pn}[_-]*")
+                 if (m := re.search(r"_rev_([A-Z]+)_(\d{6})(?=\.)", p.name)))
+    rel_date = None
+    if rel and (rev == "–" or rel[-1][:2] >= (len(str(rev)), str(rev))):
+        rev, state, d = rel[-1][1], "released", rel[-1][2]
+        rel_date = f"20{d[:2]}-{d[2:4]}-{d[4:]}"
 
     todo = []
     # A review that waits for a decision usually carries other open items with it (nonconformances to
@@ -697,9 +705,9 @@ def main():
     need = f"{n_yours} item{'s' if n_yours != 1 else ''} need{'' if n_yours != 1 else 's'} a decision from a person"
     changing = released and bool(open_ecr)       # a released design with a change request raised or in work
     if changing:
-        kind, big = "work", f"Released: {pn} revision {rev}, on {last.get('actual')}. Change in progress: {', '.join(e['id'] for e in open_ecr)}."
+        kind, big = "work", f"Released: {pn} revision {rev}, on {rel_date or last.get('actual')}. Change in progress: {', '.join(e['id'] for e in open_ecr)}."
     elif released:
-        kind, big = "", f"Released: {pn} revision {rev}, on {last.get('actual')}."
+        kind, big = "", f"Released: {pn} revision {rev}, on {rel_date or last.get('actual')}."
     elif n_yours:
         kind, big = "decide", need + "."
     else:
@@ -758,7 +766,7 @@ def main():
     # One row per document of the build package. The same document in two formats (a PDF to read, a CSV for an agent
     # to fill) is one row with both files. The assembly instructions come first, then the appendices A01, A02, ...
     by_doc = {}
-    for p in sorted(ROOT.glob("03_build_package/*")):
+    for p in sorted(ROOT.glob("03_build_package/**/*")):
         if p.is_file():
             by_doc.setdefault(p.stem, []).append(p)
     def doc_order(stem):
@@ -766,7 +774,7 @@ def main():
         return (1, int(m.group(1)), stem) if m else (0, 0, stem)
     docs = []
     for stem in sorted(by_doc, key=doc_order):
-        kind = ("Bill of materials" if "A01" in stem else "Make files (print and CAD)" if "A02" in stem else "Test procedure" if "A03" in stem
+        kind = ("Purchasing BOM (whole unit)" if "A01_bom_flat" in stem else "Bill of materials" if "A01" in stem else "Make files (print and CAD)" if "A02" in stem else "Test procedure" if "A03" in stem
                 else "Build traveller" if "A04" in stem else "Incoming inspection" if "A05" in stem else "Software" if "A06" in stem
                 else "Assembly instructions" if "assembly_instructions" in stem else "Build document")
         r = re.search(r"_rev_([A-Z]+)", stem)
@@ -774,7 +782,7 @@ def main():
         docs.append((E(kind), E(r.group(1) if r else "–"), E(stem),
                      " · ".join(a(f.relative_to(ROOT).as_posix(), f.suffix.lstrip(".").upper()) for f in files)))
     src = [(E(t), a(p)) for t, p in [("Requirements", "01_requirements/requirements.yaml"), ("Risk register", "01_requirements/risks.csv"),
-           ("BOM source (from the CAD)", "02_design/build_document/bom.csv"), ("Make files", "02_design/build_document/make_files"),
+           ("BOM sources (from the CAD)", "02_design/build_document"), ("Make files", "02_design/build_document/make_files"),
            ("Design notes and build-document sources", "02_design/build_document"), ("Test procedures and analyses", "02_design/test_procedures"),
            ("Software", "02_design/software"), ("Design as found (adopted design)", "02_design/as_found")] if (ROOT / p).exists()]
     recs = [(E(t), a(p)) for t, p in [("Development plan", "00_planning/plan.yaml"), ("Gate requirements", "00_planning/gates.yaml"),
@@ -786,7 +794,7 @@ def main():
     commit = f"<a href='{E(REMOTE)}/commit/{SHA}'>{SHA[:7]}</a>" if ONLINE else E(SHA[:7])
     fut = rows("02_design/future_improvements.csv") if (ROOT / "02_design/future_improvements.csv").exists() else []
     marked = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("02_design/build_document/redlines/*_redlined.pdf"))
-    released = {re.sub(r"_rev_.*", "", Path(x).name): x for x in (p.relative_to(ROOT).as_posix() for p in ROOT.glob("03_build_package/*.pdf"))}
+    released = {re.sub(r"_rev_.*", "", Path(x).name): x for x in (p.relative_to(ROOT).as_posix() for p in ROOT.glob("03_build_package/**/*.pdf"))}
     user_docs = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("04_user_documents/*") if p.is_file())
     nav = [("planning", "00 Planning"), ("requirements", "01 Requirements"), ("design", "02 Design"), ("package", "03 Build package"),
            ("user", "04 User documents"), ("builds", "Builds"), ("problems", "Nonconformances and deviations"), ("records", "All records")]
