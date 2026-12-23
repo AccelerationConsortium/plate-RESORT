@@ -7,6 +7,9 @@
                                          moves; log temperatures once a minute
   python3 unit_test.py estop             REQ-012: a 90 degree move; open the E-stop loop
                                          mid-move; reports how the shaft stopped
+  python3 unit_test.py turn              home, visit A to D, then lower the motor current in
+                                         steps to find the least that still turns the tower,
+                                         and use it for one full turn (finds a tight spot)
 
 Logs go to ~/b001_logs. Ctrl-C (or kill -INT) stops and de-energizes.
 Needs bringup.py and calibrate.py beside this file.
@@ -23,6 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bringup as b  # noqa: E402
 import calibrate as c  # noqa: E402
 
+CURRENTS = (576, 480, 384, 320, 256, 192, 160, 128, 96, 64)     # mA, multiples of 32
+EIGHTH = b.USTEPS_PER_TOWER_REV // 8    # 45 deg = 12.5 motor turns, so a full stall shows
 AIR_LIMIT = 40.0        # deg C, REQ-014: levels off at or below this
 AIR_ABORT = 50.0        # deg C, stop the run; REQ-006 limit is 55
 LEVEL_RISE = 1.0        # deg C, largest rise over the last 30 min, REQ-014
@@ -148,6 +153,67 @@ class UnitTest(c.Calibrate):
                          f'{rows[-1][0]:.0f} min; {text}; worst encoder error {worst:.1f} motor deg')
             self.say(f'log {stem}.csv')
 
+    def eighth_turn(self):
+        """Turn 45 deg clockwise; the encoder's distance from the step count, motor deg."""
+        enc0, pos0 = self.need_encoder().angle(), self.position()
+        self.move_to(pos0 + EIGHTH, '45 deg move')
+        time.sleep(0.4)
+        turned = (self.position() - pos0) * 360 / b.USTEPS_PER_MOTOR_REV
+        return b.angle_diff(self.need_encoder().angle(), (enc0 + turned) % 360)
+
+    def turn(self):
+        stem = self.open_log('turn')
+        self.connect()
+        self.confirm_motion()
+        normal = int(b.first_number(b.lookup(self.tic.status(), 'Current limit')))
+        good = lambda err: abs(err) <= c.ENC_TOL  # noqa: E731
+        try:
+            with self.tic.keepalive():
+                self.energize()
+                self.find_home()
+                if self.home_enc is None:
+                    raise b.Fail('no encoder: lost steps would not be seen')
+                home1, cal = self.home_enc, c.load()
+                for k in range(1, b.COLUMNS + 1):
+                    self.say(f'column {c.LETTERS[k - 1]}')
+                    self.goto(c.column_position(cal, k))
+                    time.sleep(4)
+                self.say(f'one turn at the normal {normal} mA, in eighths')
+                errs = [self.eighth_turn() for _ in range(8)]
+                self.say('  encoder ' + ' '.join(f'{e:+.1f}' for e in errs))
+                if not all(map(good, errs)):
+                    raise b.Fail(f'steps lost at the normal {normal} mA')
+                least = normal
+                for ma in [m for m in CURRENTS if m < normal]:
+                    self.tic('--current', ma)
+                    err = self.eighth_turn()
+                    self.say(f'{ma:>4} mA: encoder {err:+.1f} motor deg -> {"turns" if good(err) else "LOSES STEPS"}')
+                    if not good(err):
+                        break
+                    least = ma
+                full = None
+                for ma in [m for m in reversed((normal,) + CURRENTS) if least <= m <= normal]:
+                    self.tic('--current', ma)
+                    errs = [self.eighth_turn() for _ in range(8)]
+                    self.say(f'full turn at {ma} mA: ' + ' '.join(f'{e:+.1f}' for e in errs))
+                    if all(map(good, errs)):
+                        full = ma
+                        break
+                self.tic('--current', normal)
+                self.find_home()
+                d = b.angle_diff(self.home_enc, home1)
+                if full is None:
+                    raise b.Fail(f'no current up to {normal} mA made a full turn without losing steps')
+                self.say(f'RESULT  least current for a full turn {full} mA of {normal} mA '
+                         f'(margin {normal / full:.1f}x); home repeats within {d:+.1f} motor deg')
+        finally:
+            try:
+                self.tic('--current', normal)
+            except Exception as exc:
+                self.say(f'!! current limit not restored to {normal} mA: {exc}')
+            self.tic.stop()
+            self.say(f'stopped and de-energized; log {stem}.log')
+
     def estop(self):
         stem = self.open_log('estop')
         self.connect()
@@ -203,7 +269,7 @@ class UnitTest(c.Calibrate):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('mode', choices=['check', 'duty', 'estop'])
+    p.add_argument('mode', choices=['check', 'duty', 'turn', 'estop'])
     p.add_argument('--hours', type=float, default=4)
     p.add_argument('--dwell', type=float, default=60, help='seconds from one move to the next')
     p.add_argument('--yes', action='store_true', help='skip the clear-to-move question')
