@@ -122,7 +122,9 @@
   verification: inspection
   verified_by: 'Physical: once per build, home, jog until the home mark sits centred in the window by eye,
     and save that as the home offset (kc, 2026-12-10); then home again, visit each column; pass if a gap shows
-    on both sides of the hub mark inside the window'
+    on both sides of the hub mark inside the window (to PST-0009 v3); from v4 the window is one band in a
+    second colour, and a column passes if the visible hub mark lies within the band, its edge touching the band
+    edge at most (kc, 2026-12-17)'
   item: hardware
 - id: REQ-014
   statement: A stalled or blocked drive, left powered with no time limit, causes no fire or smoke, and no

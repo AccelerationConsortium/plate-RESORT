@@ -2,6 +2,157 @@
 
 Check-ins and notable working decisions (SOP-003 §7). Newest at the top. Not approvals.
 
+## 2026-12-23: design agent (agent), lip ring rim 1 mm with a sight gap at the band (B001)
+- Relayed by the plate resort session. kc: "I think it does help with stiffness. I would keep a very small
+  upper lip. But it also blocks my view when I try to do the testing for the offset." "Yeah, bigger notch
+  around both sides of the white tick?" "White mark extend all the way." "No, not full height. I mean in
+  the XY plane: since we have a notch it can go all the way through there."
+- **Changed (agent, Fusion):** PST-0009 v9, then v10 the same day.
+  - `lip_rim_h` 2 to 1 mm. Ring top 46.5 mm above the deck.
+  - A gap cut through the rim, centred on the reference band, down to the lip top (`rim_notch_w`,
+    `rim_sight_notch_cut`): 12 mm in v9, 30 mm in v10 (14 mm clear on each side of the band). Chosen over
+    a chamfer: a chamfer on a 1 mm rim changes almost nothing.
+  - v10: the band runs from `window_check_r` (inside the lip edge) to the wall outer face, 9.5 mm long
+    instead of 6 mm; width and 0.6 mm depth unchanged. The pass rule still reads at the lip edge.
+  - `lip_gap` 1 mm, `lip_t` 4 mm, wall, gussets and holes unchanged.
+  - PST-A-0001 v13: no interference at the ring. Make files re-exported; README and BOM note updated.
+- **Tray clearance (estimate, stack in the first slot, not measured):** tray bottom 48.4 mm, ring top
+  46.5 mm above the deck: 1.9 mm.
+- **Print:** `builds/B001/B001_print_P1S_lip_ring_v10_pla_supports.3mf`: 2 halves, PLA Matte black with a
+  PLA Basic white band, tree supports from the build plate only, no prime tower; about 3.3 h, 109 g.
+  Sliced only: not opened in Bambu Connect, not printed (needs kc's OK). The v7 plate is superseded; the
+  v9 plate was replaced before it was sent and is not kept. The underside of the lip still prints on
+  supports, so it will have the same scars as the v4 rings.
+- **Time:** agent about 1 h design and print preparation; human none here. Product time.
+
+## 2026-12-23: design agent (agent), lip ring gap over the hub disc 0.3 to 1 mm (B001)
+- Relayed by the plate resort session: kc approved raising `lip_gap` to 1 mm. kc, 2026-12-22: "Yes, I
+  loosened the ring and the jitter went away." On B001 the supported lip underside rubbed the hub disc
+  (about 7 Hz stick-slip, about 0.5 mm at the trays).
+- **Changed (agent, Fusion):** PST-0009 v8: `lip_gap` 0.3 to 1 mm; lip underside 41.5 mm, ring top
+  47.5 mm above the deck (+0.7). Lip thickness, 2 mm rim, wall, gussets, holes and band unchanged.
+  PST-A-0001 v11: no interference at the ring. Make files re-exported (ring STL, inlay STL, 3MF, f3d);
+  README and BOM note updated. RL-B001-T01, the design notes and the print log are left to the B001 session.
+- **Tray clearance:** with the lowest stack in the rail's first slot (read from the photos, not confirmed),
+  the tray bottom is 48.4 mm above the deck: 0.9 mm above the ring top (was 1.6 mm with v7). The model
+  still has the stack one slot higher (25.9 mm clear).
+- **Not done:** nothing sliced or printed for v8 (needs kc's OK). The v7 plate is superseded.
+- **Time:** agent about 0.4 h design; human none here. Product time.
+
+## 2026-12-21: design agent (agent), lip ring rim lowered to 2 mm (B001 RL-B001-T01)
+- kc: "Please redesign it. It's the tray that touches the top of the lip; it needs to be lowered ever so
+  slightly. I don't see what it actually does anyway, that upper extrude." "How about just make it 2 mm
+  high and we're good, if it helps with stiffness." "Print it at home please. Headache."
+- **Changed (agent, Fusion):** PST-0009 v7: stiffening rim 6 to 2 mm, ring top 4 mm lower (46.8 mm above
+  the deck); nothing else changed (v5 had 3 mm, v6 no rim, both superseded the same day). PST-A-0001 v10:
+  PST-0009 v7 and base v12; no interference at the ring. Make files re-exported (ring STL, inlay STL,
+  3MF, f3d); make-files README, BOM note and design notes updated.
+- **Print:** `builds/B001/B001_print_P1S_lip_ring_v7_pla_supports.3mf`: 2 halves, PLA Matte black with a
+  PLA Basic white band, tree supports from the build plate only, no prime tower (the settings of the v4
+  plate that printed); about 3.3 h, 110 g. Sliced with the playbook's `slice_bambu.py` (main) plus
+  those support settings and fixed part positions, because auto-arrange failed with supports on. Opened
+  in Bambu Connect for headache (black in AMS slot 3, white in slot 1); kc presses Print. The print log
+  is kept by the B001 session.
+- **Found:** the model does not show the tray contact (lowest tray 26.6 mm above the ring). From the
+  B001 photos, the unit's lowest tray stack hangs from the rail's first slot, one slot lower than the
+  model; that gives 2.4 mm of overlap with the v4 ring and 1.6 mm of clearance with v7. Not confirmed by kc.
+- **Open:** RL-B001-23 three-way WAGOs (ECJ-0026): WAGO's CAD portal needs kc's sign-in.
+- **Time:** agent about 1.5 h design and print preparation; human about 10 min. Product time.
+
+## 2026-12-18: design agent (agent), B001 CAD redlines
+- kc (relayed by the B001 session): "Pass it along to the redesign base deck session then." Redlines
+  RL-B001-T01, T02, T04, T07, 15 and 23 (records in `builds/B001/` on the B001 branch).
+- **Changed (agent, Fusion):**
+  - HWM-0002 v2: black (RL-B001-15). HWS-0003 v2: white (RL-B001-T07). Both shared OTS corrections; their
+    Part Number property held an upload timestamp and now holds the PN; descriptions filled.
+  - PST-A-0003 Tower v4/v5: nuts at the TOP end of their slots, trays +11.7 mm, adapters -11.7 mm, rails
+    re-jointed and still on the hub (RL-B001-T02); 1 screw and 1 T-nut per adapter (RL-B001-T04); v5 takes
+    HWS-0003 v2. Interference: press fits only.
+  - PST-A-0001 Plate Resort v8: tower v5, `RG_tower` rebuilt.
+  - PST-A-0002 Base v12: +Vin has one ring terminal (ECJ-0025 6 to 5); HWM-0002 v2.
+  - Design notes section 15 (nut comb): TOP-end correction.
+- **Open:** RL-B001-T01 (lip ring 2-3 mm lower): the CAD shows 22.6 mm from the ring top to the lowest tray
+  and 27.3 mm to the lowest nut, so it does not show the contact seen on B001; asked kc which part touches
+  before cutting (option: rim 6 to 3 mm). RL-B001-23 three-way WAGOs: ECJ-0026 needs WAGO's STEP; asked kc
+  to approve the download. Top assembly still references base v11 until then.
+- **Found:** the tower CAD uses HWN-0014 T-nuts; the BOM uses HWN-0015 since 2026-12-11 (no HWN-0015 model).
+- **Time:** agent about 1.5 h design (CAD); human about 5 min. Product time.
+
+## 2026-12-17: design agent (agent), lip ring stiffened, one-band window (B001)
+- kc (relayed by the B001 session): "Can you make it more rigid? Holes stay the same but other ring
+  add more rigidity." kc, here: "No, let's reprint this not with two lines, but one thick line, where
+  it can be touching. That's both easier to print and easier to read. We could even do a second
+  colour with AMS."
+- **Changed (agent, Fusion):** PST-0009 v4: wall 4.5 mm, 6 mm rim on the lip, 4 gussets; the two-line
+  window is one 2.11 mm band inlaid 0.6 mm as its own body. Top PST-A-0001 v7. Every hole unchanged.
+  Ring STL, inlay STL, two-body 3MF and f3d exported; README, BOM note, REQ-013 test, checks F2 and
+  T12, design notes 10.4 updated.
+- **Next:** kc picks the band colour and prints the two halves (flange down, no supports).
+- **Not checked:** ring strength; gussets have no root fillets.
+- **Time:** agent about 0.8 h design, 0.2 h documentation; human about 10 to 15 min (questions on the
+  window). Product time.
+
+## 2026-12-17: design agent (agent), lip ring halves screwed together (B001)
+- kc (relayed by the plate resort session): "I would like to be able to screw in the lip ring half.
+  Ideally just this part gets changed but anything we can do to make this more secure would be nice."
+- **Changed (agent, Fusion):** PST-0009 Hub lip ring half v3: a tab at each split line with one
+  M3 x 10 flat head across the split into an M3 insert, lip 2.5 to 4 mm (design notes 10.4).
+  PST-A-0001 Plate Resort v6: ring v3, deck screws HWB-0006 to HWB-0007 (6), plus 2 HWB-0007 and
+  2 HWN-0008 at the splits, all jointed. Hub, deck and tower unchanged; base unchanged. Ring STL
+  and f3d re-exported; top bom.csv, step 4, check F1 and RISK-007 updated.
+- **Checks:** lip clears every rotating part by 21.6 mm through a full turn; tabs and driver path
+  clear within 35 mm; interference only the insert press fits and head seating.
+- **Next:** kc reviews, then reprints the two halves (flange down, no supports). The build document
+  (03_build_package) is regenerated by the B001 session with its other changes.
+- **Not checked:** ring strength under a knock.
+- **Time:** agent about 1.3 h on design (CAD) and 0.3 h on documentation; human hands-on none (kc
+  away). Product time, by the agent's reading.
+
+## 2026-12-17: design agent (agent), converter ring terminals modelled (B001)
+- kc, 2026-12-16 (relayed by the B001 session): "Connectors shouldn't be ghost designs. They can be
+  imported because I think we would have been able to see interference of the fork had it been in there."
+- **Changed (agent, Fusion):** ECJ-0025 Ring terminal M3 22-16 AWG red v4 in `OTS library/ECJ`, from
+  TE's STEP for 8-31880-1 (downloaded 2026-12-16 with kc's OK; kc accepted TE's ECAD model terms),
+  recoloured red sleeve and tin-look metal. ECW-0013 Patch cable Cat6 slim 15 cm (ghost) v1 in
+  `OTS library/ECW`. PST-A-0002 Base v10 (ECW-0003 ghost replaced by ECW-0013, six ECJ-0009 fork
+  ghosts removed) and v11 (six ECJ-0025 jointed to the SD-15A-05 screw seats: two stacked on each
+  12 V input, one on each 5 V output). PST-A-0001 Plate Resort v5 (base reference v11).
+- Base v9 was saved by mistake into a stale v7 copy held open by kc's xArm scratch layout, so v9 has
+  the switch back on the panel side. v10 was saved from v8 and replaces it; its description says so.
+- **Interference (base v11, rings vs converter, barriers and shell):** ring tongues overlap the
+  converter model's screw heads, which the supplier model draws seated on the plate (expected, a
+  model simplification). The lower rings' sleeves sit about 1 mm into the terminal block's front
+  lip, so the real rings tilt up slightly. The two stacked rings on each input overlap each other when
+  modelled flat; the real upper ring rides up on the lower one, and the space above the terminal row
+  is clear up to the deck. No ring touches a barrier (tongue 5.54 mm, barriers 6.62 mm apart).
+- **CAD BOM check (base v11):** ECJ-0025 6 and ECW-0013 1 match the B001 base bom.csv. Differences
+  already known: HWB-0003 8 in CAD against 4 (HWB-0003 stands in for HWB-0037), and HWB-0029,
+  HWM-0002, -0003, -0004 and -0006 are modelled in the base but listed on the top BOM.
+- **Next:** the B001 session sets `cad_source` for ECJ-0025 and ECW-0013 in the base bom.csv and drops
+  the "ghost design still ..." notes; the parts library gets `model` and `model_source` for both
+  (PR #52 branch) and their rows in the private `models.csv`.
+- **Time:** agent about 1.5 h on design (CAD) and 0.2 h on documentation; human hands-on about 0.1 h
+  (the TE download approval, the terms, and handing Fusion back). Product time, by the agent's reading.
+
+## 2026-12-16: design agent (agent), CAD for B001 redlines RL-B001-18 and RL-B001-08
+- **Changed (agent, Fusion):** limit switch moved to the motor-controller side for the deck reprint
+  (design notes section 16). PST-0003 Base deck v3 (wire window and mount inserts turned 180 deg),
+  PST-0010 Limit switch mount v3 (`switch_travel` 4 mm: up-down adjustment), PST-A-0002 Base v8,
+  PST-A-0001 Plate Resort v4 (tower turned 180 deg to show home). Deck and mount STL and f3d
+  re-exported into the A02 make files; revision stays A (a fix found in B001).
+- kc, 2026-12-16 (B001 session): "Priority is to reprint the deck. That limit switch position must be
+  swapped. Let's make sure it gets reprinted tonight." Nothing printed by the agent.
+- Base v8 and top v4 were saved on top of kc's base v7 and top v3 (moving and hiding only, which kc
+  said could be discarded); nothing in either is hidden and every joint is healthy.
+- **Next:** kc slices and prints the deck v3 (same settings as the B001 deck); the B001 session updates
+  base steps 9 and 16, W5 in wiring.csv and the top-assembly window step; redlines RL-B001-08 and
+  RL-B001-18 answered there with the text this session hands over.
+- **Blocked / unsure:** whether home must face the robot (if so, the cam moves and the hub is
+  reprinted). Not updated: `agent-models.csv` in the private playbook (it has uncommitted changes on
+  another branch).
+- **Time:** agent about 1.5 h on design (CAD) and 0.3 h on documentation; human hands-on about
+  0.1 h on design (messages relayed through the B001 session). Product time, by the agent's reading.
+
 ## 2026-12-14
 - **G2 approved** (DR-002, kc: "im happy with g2 lets approve"). Build documents set to Approved for
   build. Findings G2-F1 to F7 and F9 closed; G2-F8 (thermal protector DC rating, before the order)
