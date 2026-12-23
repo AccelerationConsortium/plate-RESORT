@@ -10,6 +10,9 @@
   python3 unit_test.py turn              home, visit A to D, then lower the motor current in
                                          steps to find the least that still turns the tower,
                                          and use it for one full turn (finds a tight spot)
+  python3 unit_test.py suite --hours 4   all of it with nobody at the keyboard: home 5 times,
+                                         20 turns stopping at every column, turn, duty
+                                         (--hours 0 leaves it out), home 5 times warm
 
 Logs go to ~/b001_logs. Ctrl-C (or kill -INT) stops and de-energizes.
 Needs bringup.py and calibrate.py beside this file.
@@ -28,6 +31,8 @@ import calibrate as c  # noqa: E402
 
 CURRENTS = (576, 480, 384, 320, 256, 192, 160, 128, 96, 64)     # mA, multiples of 32
 EIGHTH = b.USTEPS_PER_TOWER_REV // 8    # 45 deg = 12.5 motor turns, so a full stall shows
+HOME_STARTS = (20000, 60000, 100000, 140000, 35000)     # usteps from home
+HOME_LIMIT = 0.4        # tower deg between the extremes; 0.46 deg = 1 mm at a plate centre
 AIR_LIMIT = 40.0        # deg C, REQ-014: levels off at or below this
 AIR_ABORT = 50.0        # deg C, stop the run; REQ-006 limit is 55
 LEVEL_RISE = 1.0        # deg C, largest rise over the last 30 min, REQ-014
@@ -104,6 +109,7 @@ class UnitTest(c.Calibrate):
         self.sensors()                      # fail before any motion if a sensor is missing
         self.confirm_motion()
         rows, moves, worst = [], 0, 0.0
+        ok, text = None, 'no readings'
         try:
             with self.tic.keepalive(), open(stem + '.csv', 'w', newline='', encoding='utf-8') as f:
                 out = csv.writer(f)
@@ -152,6 +158,7 @@ class UnitTest(c.Calibrate):
                 self.say(f'{ {True: "PASS", False: "FAIL", None: "INFO"}[ok] }  {moves} moves in '
                          f'{rows[-1][0]:.0f} min; {text}; worst encoder error {worst:.1f} motor deg')
             self.say(f'log {stem}.csv')
+        return ok, text
 
     def eighth_turn(self):
         """Turn 45 deg clockwise; the encoder's distance from the step count, motor deg."""
@@ -206,6 +213,7 @@ class UnitTest(c.Calibrate):
                     raise b.Fail(f'no current up to {normal} mA made a full turn without losing steps')
                 self.say(f'RESULT  least current for a full turn {full} mA of {normal} mA '
                          f'(margin {normal / full:.1f}x); home repeats within {d:+.1f} motor deg')
+                return True, f'full turn at {full} mA of {normal} mA'
         finally:
             try:
                 self.tic('--current', normal)
@@ -213,6 +221,76 @@ class UnitTest(c.Calibrate):
                 self.say(f'!! current limit not restored to {normal} mA: {exc}')
             self.tic.stop()
             self.say(f'stopped and de-energized; log {stem}.log')
+
+    def homes(self):
+        """Home from five different positions; how far apart the homes are."""
+        self.connect()
+        self.confirm_motion()
+        try:
+            with self.tic.keepalive():
+                self.energize()
+                self.find_home()
+                angles = []
+                for start in HOME_STARTS:
+                    self.move_to(start, 'move away from home')
+                    self.find_home()
+                    if self.home_enc is None:
+                        raise b.Fail('no encoder: homes cannot be compared')
+                    angles.append(self.home_enc)
+        finally:
+            self.tic.stop()
+        offsets = [b.angle_diff(a, angles[0]) for a in angles]
+        spread = (max(offsets) - min(offsets)) / b.GEAR_RATIO
+        mean = (angles[0] + sum(offsets) / len(offsets)) % 360
+        return spread <= HOME_LIMIT, (f'5 homes within {spread:.3f} tower deg (limit {HOME_LIMIT}); motor deg '
+                                      + ' '.join(f'{a:.1f}' for a in angles) + f'; mean {mean:.1f}')
+
+    def rounds(self, turns=20):
+        """Clockwise, stopping at every column."""
+        self.connect()
+        self.confirm_motion()
+        worst = 0.0
+        try:
+            with self.tic.keepalive():
+                self.energize()
+                self.find_home()
+                if self.home_enc is None:
+                    raise b.Fail('no encoder: lost steps would not be seen')
+                first = c.column_position(c.load(), 1)
+                for n in range(turns * b.COLUMNS):
+                    self.move_to(first + n * b.USTEPS_PER_COLUMN)
+                    time.sleep(0.4)
+                    want = (self.home_enc + self.position() * 360 / b.USTEPS_PER_MOTOR_REV) % 360
+                    err = b.angle_diff(self.need_encoder().angle(), want)
+                    worst = max(worst, abs(err))
+                    self.say(f'turn {n // b.COLUMNS + 1} column {c.LETTERS[n % b.COLUMNS]}: encoder {err:+.1f}')
+                    if abs(err) > c.ENC_TOL:
+                        raise b.Fail(f'encoder {err:+.1f} motor deg from the step count: steps lost')
+        finally:
+            self.tic.stop()
+        return True, f'{turns} stops at each column, worst encoder error {worst:.1f} motor deg'
+
+    def suite(self, hours, dwell):
+        stem = self.open_log('suite')
+        parts = [('home 5 times', self.homes), ('column stops', self.rounds), ('turning test', self.turn)]
+        if hours:
+            parts += [('duty run', lambda: self.duty(hours, dwell)), ('home 5 times, warm', self.homes)]
+        with open(stem + '_summary.txt', 'w', encoding='utf-8') as f:
+            def put(line):
+                f.write(time.strftime('%Y-%m-%d %H:%M:%S  ') + line + '\n')
+                f.flush()
+                os.fsync(f.fileno())
+                self.say('### ' + line)
+            for name, part in parts:
+                put(f'START  {name}')
+                try:
+                    ok, text = part()
+                except Exception as exc:  # any fault: motor is already released; run no more
+                    put(f'FAIL   {name}: {exc}')
+                    put('STOPPED: the parts after this were not run')
+                    return
+                put(f'{ {True: "PASS", False: "FAIL", None: "INFO"}[ok] }   {name}: {text}')
+            put('DONE')
 
     def estop(self):
         stem = self.open_log('estop')
@@ -269,7 +347,7 @@ class UnitTest(c.Calibrate):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('mode', choices=['check', 'duty', 'turn', 'estop'])
+    p.add_argument('mode', choices=['check', 'duty', 'turn', 'suite', 'estop'])
     p.add_argument('--hours', type=float, default=4)
     p.add_argument('--dwell', type=float, default=60, help='seconds from one move to the next')
     p.add_argument('--yes', action='store_true', help='skip the clear-to-move question')
@@ -279,8 +357,8 @@ if __name__ == '__main__':
     try:
         t = UnitTest(args)
         t.cw_only, t.column = False, None
-        if o.mode == 'duty':
-            t.duty(o.hours, o.dwell)
+        if o.mode in ('duty', 'suite'):
+            getattr(t, o.mode)(o.hours, o.dwell)
         else:
             getattr(t, o.mode)()
     except (b.Fail, b.Skip) as exc:
