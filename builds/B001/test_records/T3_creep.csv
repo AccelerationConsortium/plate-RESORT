@@ -1,0 +1,9 @@
+# T3, REQ-003: hub drop from creep, 0.2 mm or less in one week under the 25 kg design load
+# Base on a flat hard bench, power off and unplugged. Dial indicator (0.01 mm) on a stand on the bench, not on the base; tip on the hub disc rim.
+# Load centred on the hub. Creep = reading at 7 days minus reading 10 min after loading. A lighter load is recorded as information; it does not close REQ-003.
+reading,date_time,load_kg,front_mm,right_mm,back_mm,left_mm,room_c,note
+unloaded,,,,,,,,
+10 min after loading (zero),,,,,,,,
+1 h after loading,,,,,,,,
+7 days,,,,,,,,
+10 min after unloading,,,,,,,,
