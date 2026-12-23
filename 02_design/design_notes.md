@@ -478,11 +478,12 @@ the 6807 fixed to the hub. **Decision (kc): "A go".**
   to check: the ring top is 0.7 mm higher, which leaves about 0.9 mm under the
   lowest tray in the first slot (about 1.6 mm with v7, from photos); and the hub can lift 0.7 mm
   more before the lip catches it. The hold-down still works the same way.
-- **Lip ring v9 (2026-12-23, RL-B001-A02 and A03):** replaces v8, which was never printed. `lip_gap`
+- **Lip ring v10 (2026-12-23, RL-B001-A02 and A03):** replaces v8 and v9, never printed. `lip_gap`
   1 mm and `lip_t` 4 mm as v8. The rim is kept for stiffness but lowered from 2 to 1 mm
-  (`lip_rim_h`), and a 12 mm gap (`rim_notch_w`) through it at the reference band keeps the marks
-  in view during offset calibration. Ring top 46.5 mm above the deck, about 1.9 mm under the lowest
-  tray in the first slot (estimate, not measured). `PST-A-0001` v12; no interference at the ring.
+  (`lip_rim_h`), and a 30 mm gap (`rim_notch_w`; 12 mm in v9) through it at the reference band keeps
+  the marks in view during offset calibration. The band now crosses the whole ring top, r 69 to
+  78.5 mm (9.5 mm long, was 6; width and depth unchanged). Ring top 46.5 mm above the deck, about 1.9 mm under the lowest
+  tray in the first slot (estimate, not measured). `PST-A-0001` v13; no interference at the ring.
 
 ## 11. G2 design changes, 2026-12-10
 
