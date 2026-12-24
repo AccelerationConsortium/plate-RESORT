@@ -1,0 +1,26 @@
+
+== tic =========================================================
+  00485687,         Tic T825 Stepper Motor Controller
+  ok    Tic T825 Stepper Motor Controller serial 00485687, firmware 1.09
+  ok    VIN 11.9 V
+  ok    operation state: De-energized, energized: No
+  ok    idle errors (normal before --resume): Intentionally de-energized, Command timeout, Safe start violation
+
+== switch ======================================================
+  ok    released: reverse limit inactive
+  Press and hold the SS-5 lever (15 s)...
+  ok    pressed: seen by the Tic on RC
+  Release the lever (15 s)...
+  ok    released: seen by the Tic on RC
+
+== encoder =====================================================
+  ok    magnet detected: True
+  ok    AGC 38 (3.3 V range 0-128; aim mid-range), magnitude 2130
+  ok    angle 37.97 motor deg, noise at rest +/-0.00 deg
+  ? Turn the motor by hand? (only if de-energized and the gearbox lets you) [y/N]   > Rotate the motor shaft a little, then stop (Enter)   ok    encoder moved +45.3 motor deg
+
+== summary =====================================================
+  PASS  tic
+  PASS  switch
+  PASS  encoder
+  report written to /home/ac/b001_logs/261217_165852_switch-encoder.json

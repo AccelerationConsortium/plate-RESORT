@@ -1,0 +1,35 @@
+13:56:49  Motion test. Before continuing:
+13:56:49    - hub and coupling clear of hands, cables and tools
+13:56:49    - hand on the rocker switch (B14); it cuts 12 V to the Tic
+13:56:49    - nothing on the hub that the base is not meant to carry yet
+13:56:49  Clear to move the motor? -> yes (--yes)
+13:56:49  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+13:57:15  switch found
+13:57:43  ok    homed in 25.7 s; position 0 = cam just off the switch
+13:57:43  WARN  home is -39.3 motor deg = -0.393 tower deg from the home at calibration
+13:57:43  column A
+13:57:57  ok    encoder +0.4 motor deg from the step count (= +0.004 tower deg) at 37400 usteps
+13:58:01  column B
+13:58:16  ok    encoder +0.4 motor deg from the step count (= +0.004 tower deg) at 77400 usteps
+13:58:20  column C
+13:58:34  ok    encoder +0.4 motor deg from the step count (= +0.004 tower deg) at 117400 usteps
+13:58:38  column D
+13:58:53  ok    encoder +0.4 motor deg from the step count (= +0.004 tower deg) at 157400 usteps
+13:58:57  one turn at the normal 672 mA, in eighths
+14:00:03    encoder -0.5 +0.5 -0.5 +0.5 -0.5 +0.5 -0.5 +0.5
+14:00:12   576 mA: encoder -0.5 motor deg -> turns
+14:00:20   480 mA: encoder +0.5 motor deg -> turns
+14:00:28   384 mA: encoder -0.5 motor deg -> turns
+14:00:36   320 mA: encoder +0.5 motor deg -> turns
+14:00:45   256 mA: encoder -0.4 motor deg -> turns
+14:00:53   192 mA: encoder +0.6 motor deg -> turns
+14:01:01   160 mA: encoder -0.4 motor deg -> turns
+14:01:09   128 mA: encoder +0.6 motor deg -> turns
+14:01:18    96 mA: encoder -7.6 motor deg -> LOSES STEPS
+14:02:24  full turn at 128 mA: +0.4 -0.5 +0.6 -0.5 +0.5 -0.5 +0.5 -0.5
+14:02:24  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+14:02:30  switch found
+14:02:57  ok    homed in 25.1 s; position 0 = cam just off the switch
+14:02:57  WARN  home is -30.8 motor deg = -0.308 tower deg from the home at calibration
+14:02:57  RESULT  least current for a full turn 128 mA of 672 mA (margin 5.2x); home repeats within +8.5 motor deg
+14:02:57  stopped and de-energized; log /home/ac/b001_logs/261223_135649_turn.log

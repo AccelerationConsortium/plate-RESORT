@@ -1,0 +1,514 @@
+14:49:31  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+14:49:31  switch found
+14:49:56  ok    homed in 23.3 s; position 0 = cam just off the switch
+14:49:56  WARN  home is -50.1 motor deg = -0.501 tower deg from the home at calibration
+14:49:56  duty run: 4.0 h, a move every 60 s, motor held between moves
+14:50:10  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+14:50:11     0.2 min  air 28.8 C  CPU 48.5 C
+14:51:12  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+14:51:12     1.3 min  air 28.8 C  CPU 49.6 C
+14:52:12  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+14:52:12     2.3 min  air 28.8 C  CPU 49.6 C
+14:53:12  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+14:53:13     3.3 min  air 28.8 C  CPU 49.0 C
+14:54:41  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+14:54:42     4.8 min  air 28.8 C  CPU 48.5 C
+14:55:13  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+14:55:14     5.3 min  air 28.8 C  CPU 48.5 C
+14:56:14  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+14:56:14     6.3 min  air 28.8 C  CPU 49.6 C
+14:57:14  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+14:57:14     7.3 min  air 28.8 C  CPU 49.6 C
+14:58:43  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+14:58:43     8.8 min  air 28.8 C  CPU 49.0 C
+14:59:15  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+14:59:15     9.3 min  air 28.8 C  CPU 49.6 C
+15:00:15  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:00:15    10.3 min  air 28.8 C  CPU 49.6 C
+15:01:15  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:01:15    11.3 min  air 28.8 C  CPU 49.0 C
+15:02:44  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:02:45    12.8 min  air 28.9 C  CPU 49.0 C
+15:03:16  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:03:16    13.3 min  air 28.9 C  CPU 50.1 C
+15:04:16  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:04:16    14.3 min  air 28.9 C  CPU 48.5 C
+15:05:16  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:05:17    15.3 min  air 28.9 C  CPU 48.5 C
+15:06:45  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:06:46    16.8 min  air 28.9 C  CPU 50.1 C
+15:07:17  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:07:17    17.3 min  air 28.9 C  CPU 48.5 C
+15:08:17  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:08:18    18.4 min  air 28.9 C  CPU 50.7 C
+15:09:18  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:09:18    19.4 min  air 28.9 C  CPU 48.5 C
+15:10:47  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:10:47    20.8 min  air 28.9 C  CPU 49.6 C
+15:11:18  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:11:19    21.4 min  air 28.9 C  CPU 49.6 C
+15:12:19  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:12:19    22.4 min  air 28.9 C  CPU 49.6 C
+15:13:19  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:13:19    23.4 min  air 28.9 C  CPU 49.0 C
+15:14:48  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:14:48    24.9 min  air 28.9 C  CPU 48.5 C
+15:15:20  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:15:20    25.4 min  air 28.9 C  CPU 50.1 C
+15:16:20  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:16:21    26.4 min  air 28.9 C  CPU 50.1 C
+15:17:20  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:17:21    27.4 min  air 28.9 C  CPU 49.0 C
+15:18:50  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:18:50    28.9 min  air 28.9 C  CPU 48.5 C
+15:19:21  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:19:22    29.4 min  air 29.0 C  CPU 50.1 C
+15:20:21  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:20:22    30.4 min  air 28.9 C  CPU 48.5 C
+15:21:22  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:21:22    31.4 min  air 28.9 C  CPU 50.1 C
+15:22:51  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:22:51    32.9 min  air 28.9 C  CPU 50.7 C
+15:23:22  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:23:23    33.4 min  air 29.0 C  CPU 49.6 C
+15:24:23  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:24:23    34.4 min  air 29.0 C  CPU 48.5 C
+15:25:23  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:25:24    35.5 min  air 29.0 C  CPU 48.5 C
+15:26:52  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:26:53    36.9 min  air 29.0 C  CPU 49.6 C
+15:27:24  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:27:24    37.5 min  air 29.0 C  CPU 48.5 C
+15:28:24  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:28:25    38.5 min  air 29.0 C  CPU 48.5 C
+15:29:24  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:29:25    39.5 min  air 29.0 C  CPU 49.6 C
+15:30:54  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:30:54    41.0 min  air 29.0 C  CPU 50.1 C
+15:31:25  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:31:26    41.5 min  air 29.0 C  CPU 50.1 C
+15:32:26  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:32:26    42.5 min  air 29.0 C  CPU 49.6 C
+15:33:26  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:33:26    43.5 min  air 29.0 C  CPU 49.0 C
+15:34:55  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:34:55    45.0 min  air 29.0 C  CPU 50.1 C
+15:35:26  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:35:27    45.5 min  air 29.0 C  CPU 49.6 C
+15:36:27  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:36:27    46.5 min  air 29.0 C  CPU 49.0 C
+15:37:27  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:37:28    47.5 min  air 29.0 C  CPU 48.5 C
+15:38:56  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:38:57    49.0 min  air 29.0 C  CPU 48.5 C
+15:39:28  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:39:28    49.5 min  air 29.1 C  CPU 49.0 C
+15:40:28  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:40:29    50.5 min  air 29.0 C  CPU 49.0 C
+15:41:29  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:41:29    51.5 min  air 29.0 C  CPU 50.1 C
+15:42:58  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:42:58    53.0 min  air 29.0 C  CPU 50.7 C
+15:43:29  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:43:30    53.6 min  air 29.0 C  CPU 49.0 C
+15:44:29  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:44:30    54.6 min  air 29.1 C  CPU 49.0 C
+15:45:30  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:45:30    55.6 min  air 29.1 C  CPU 49.6 C
+15:46:59  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:46:59    57.0 min  air 29.1 C  CPU 49.6 C
+15:47:30  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:47:31    57.6 min  air 29.0 C  CPU 48.5 C
+15:48:31  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:48:31    58.6 min  air 29.1 C  CPU 49.0 C
+15:49:31  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:49:31    59.6 min  air 29.1 C  CPU 50.1 C
+15:51:00  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:51:00    61.1 min  air 29.1 C  CPU 49.0 C
+15:51:32  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:51:32    61.6 min  air 29.1 C  CPU 49.6 C
+15:52:32  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:52:32    62.6 min  air 29.1 C  CPU 49.0 C
+15:53:32  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:53:33    63.6 min  air 29.1 C  CPU 49.6 C
+15:55:01  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:55:02    65.1 min  air 29.1 C  CPU 50.1 C
+15:55:33  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:55:33    65.6 min  air 29.1 C  CPU 50.1 C
+15:56:33  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+15:56:33    66.6 min  air 29.1 C  CPU 49.6 C
+15:57:33  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+15:57:34    67.6 min  air 29.1 C  CPU 49.0 C
+15:59:03  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+15:59:03    69.1 min  air 29.1 C  CPU 49.0 C
+15:59:34  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+15:59:35    69.6 min  air 29.1 C  CPU 49.0 C
+16:00:35  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:00:35    70.6 min  air 29.1 C  CPU 49.0 C
+16:01:35  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:01:35    71.6 min  air 29.1 C  CPU 49.0 C
+16:03:04  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:03:04    73.1 min  air 29.1 C  CPU 50.1 C
+16:03:35  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:03:36    73.7 min  air 29.1 C  CPU 49.6 C
+16:04:36  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:04:36    74.7 min  air 29.1 C  CPU 49.6 C
+16:05:36  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:05:36    75.7 min  air 29.1 C  CPU 49.0 C
+16:07:05  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:07:06    77.2 min  air 29.1 C  CPU 49.0 C
+16:07:37  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:07:37    77.7 min  air 29.1 C  CPU 49.6 C
+16:08:37  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:08:38    78.7 min  air 29.1 C  CPU 49.6 C
+16:09:37  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:09:38    79.7 min  air 29.1 C  CPU 49.0 C
+16:11:06  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:11:07    81.2 min  air 29.1 C  CPU 49.6 C
+16:11:38  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:11:38    81.7 min  air 29.1 C  CPU 50.1 C
+16:12:38  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:12:39    82.7 min  air 29.1 C  CPU 49.6 C
+16:13:39  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:13:39    83.7 min  air 29.2 C  CPU 49.0 C
+16:15:08  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:15:08    85.2 min  air 29.1 C  CPU 50.7 C
+16:15:39  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:15:40    85.7 min  air 29.2 C  CPU 50.1 C
+16:16:40  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:16:40    86.7 min  air 29.1 C  CPU 49.6 C
+16:17:40  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:17:40    87.7 min  air 29.1 C  CPU 48.5 C
+16:19:09  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:19:09    89.2 min  air 29.2 C  CPU 49.0 C
+16:19:41  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:19:41    89.7 min  air 29.1 C  CPU 49.6 C
+16:20:41  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:20:41    90.7 min  air 29.2 C  CPU 48.5 C
+16:21:41  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:21:42    91.8 min  air 29.2 C  CPU 48.5 C
+16:23:10  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:23:11    93.2 min  air 29.1 C  CPU 50.1 C
+16:23:42  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:23:42    93.8 min  air 29.2 C  CPU 50.1 C
+16:24:42  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:24:43    94.8 min  air 29.2 C  CPU 48.5 C
+16:25:42  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:25:43    95.8 min  air 29.2 C  CPU 49.6 C
+16:27:11  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:27:12    97.3 min  air 29.2 C  CPU 49.6 C
+16:27:43  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:27:44    97.8 min  air 29.2 C  CPU 49.0 C
+16:28:43  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:28:44    98.8 min  air 29.2 C  CPU 50.1 C
+16:29:44  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:29:44    99.8 min  air 29.2 C  CPU 49.0 C
+16:31:13  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:31:13   101.3 min  air 29.2 C  CPU 48.5 C
+16:31:45  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:31:45   101.8 min  air 29.2 C  CPU 50.1 C
+16:32:45  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:32:45   102.8 min  air 29.2 C  CPU 49.6 C
+16:33:45  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:33:46   103.8 min  air 29.2 C  CPU 50.1 C
+16:35:14  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:35:15   105.3 min  air 29.2 C  CPU 49.0 C
+16:35:46  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:35:46   105.8 min  air 29.2 C  CPU 49.6 C
+16:36:46  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:36:46   106.8 min  air 29.2 C  CPU 50.1 C
+16:37:46  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:37:47   107.8 min  air 29.2 C  CPU 50.1 C
+16:39:15  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:39:16   109.3 min  air 29.2 C  CPU 50.1 C
+16:39:47  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:39:47   109.8 min  air 29.2 C  CPU 49.6 C
+16:40:47  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:40:48   110.9 min  air 29.2 C  CPU 49.6 C
+16:41:48  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:41:48   111.9 min  air 29.2 C  CPU 49.6 C
+16:43:17  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:43:17   113.3 min  air 29.2 C  CPU 49.0 C
+16:43:48  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:43:49   113.9 min  air 29.2 C  CPU 49.0 C
+16:44:49  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:44:49   114.9 min  air 29.2 C  CPU 49.0 C
+16:45:49  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:45:49   115.9 min  air 29.2 C  CPU 49.0 C
+16:47:18  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:47:18   117.4 min  air 29.2 C  CPU 50.1 C
+16:47:50  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:47:50   117.9 min  air 29.2 C  CPU 50.1 C
+16:48:50  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:48:50   118.9 min  air 29.2 C  CPU 50.1 C
+16:49:50  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:49:51   119.9 min  air 29.2 C  CPU 49.6 C
+16:51:19  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:51:20   121.4 min  air 29.2 C  CPU 49.0 C
+16:51:51  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:51:51   121.9 min  air 29.2 C  CPU 49.0 C
+16:52:51  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:52:51   122.9 min  air 29.2 C  CPU 49.6 C
+16:53:51  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:53:52   123.9 min  air 29.3 C  CPU 49.0 C
+16:55:20  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:55:21   125.4 min  air 29.2 C  CPU 50.1 C
+16:55:52  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:55:52   125.9 min  air 29.2 C  CPU 49.0 C
+16:56:52  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+16:56:53   126.9 min  air 29.3 C  CPU 48.5 C
+16:57:52  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+16:57:53   127.9 min  air 29.2 C  CPU 49.6 C
+16:59:21  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+16:59:22   129.4 min  air 29.3 C  CPU 49.0 C
+16:59:53  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+16:59:53   129.9 min  air 29.2 C  CPU 49.0 C
+17:00:53  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:00:54   131.0 min  air 29.2 C  CPU 50.7 C
+17:01:54  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:01:54   132.0 min  air 29.2 C  CPU 49.0 C
+17:03:22  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:03:23   133.4 min  air 29.3 C  CPU 49.6 C
+17:03:54  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:03:55   134.0 min  air 29.2 C  CPU 49.0 C
+17:04:54  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:04:55   135.0 min  air 29.3 C  CPU 49.0 C
+17:05:55  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:05:55   136.0 min  air 29.2 C  CPU 50.1 C
+17:07:24  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:07:24   137.5 min  air 29.2 C  CPU 49.6 C
+17:07:56  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:07:56   138.0 min  air 29.3 C  CPU 49.6 C
+17:08:56  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:08:56   139.0 min  air 29.3 C  CPU 50.1 C
+17:09:56  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:09:56   140.0 min  air 29.3 C  CPU 49.0 C
+17:11:25  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:11:26   141.5 min  air 29.3 C  CPU 48.5 C
+17:11:57  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:11:57   142.0 min  air 29.3 C  CPU 49.0 C
+17:12:57  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:12:58   143.0 min  air 29.3 C  CPU 50.1 C
+17:13:57  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:13:58   144.0 min  air 29.3 C  CPU 49.6 C
+17:15:26  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:15:27   145.5 min  air 29.3 C  CPU 50.1 C
+17:15:58  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:15:58   146.0 min  air 29.3 C  CPU 49.6 C
+17:16:58  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:16:59   147.0 min  air 29.3 C  CPU 49.6 C
+17:17:58  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:17:59   148.0 min  air 29.3 C  CPU 49.0 C
+17:19:28  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:19:28   149.5 min  air 29.3 C  CPU 49.0 C
+17:19:59  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:20:00   150.1 min  air 29.3 C  CPU 50.1 C
+17:21:00  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:21:00   151.1 min  air 29.3 C  CPU 50.1 C
+17:22:00  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:22:00   152.1 min  air 29.3 C  CPU 50.7 C
+17:23:29  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:23:29   153.5 min  air 29.3 C  CPU 49.0 C
+17:24:01  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:24:01   154.1 min  air 29.3 C  CPU 50.1 C
+17:25:01  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:25:01   155.1 min  air 29.3 C  CPU 49.0 C
+17:26:01  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:26:02   156.1 min  air 29.3 C  CPU 49.0 C
+17:27:30  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:27:31   157.6 min  air 29.3 C  CPU 50.1 C
+17:28:02  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:28:02   158.1 min  air 29.3 C  CPU 49.0 C
+17:29:02  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:29:03   159.1 min  air 29.3 C  CPU 50.7 C
+17:30:02  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:30:03   160.1 min  air 29.3 C  CPU 49.0 C
+17:31:31  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:31:32   161.6 min  air 29.3 C  CPU 50.7 C
+17:32:03  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:32:03   162.1 min  air 29.3 C  CPU 50.7 C
+17:33:03  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:33:04   163.1 min  air 29.3 C  CPU 49.0 C
+17:34:04  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:34:04   164.1 min  air 29.3 C  CPU 50.7 C
+17:35:33  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:35:33   165.6 min  air 29.3 C  CPU 50.1 C
+17:36:04  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:36:05   166.1 min  air 29.3 C  CPU 50.1 C
+17:37:05  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:37:05   167.1 min  air 29.3 C  CPU 50.1 C
+17:38:05  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:38:05   168.1 min  air 29.3 C  CPU 49.0 C
+17:39:34  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:39:35   169.6 min  air 29.3 C  CPU 48.0 C
+17:40:06  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:40:06   170.2 min  air 29.3 C  CPU 49.0 C
+17:41:06  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:41:06   171.2 min  air 29.3 C  CPU 50.1 C
+17:42:06  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:42:07   172.2 min  air 29.3 C  CPU 50.1 C
+17:43:35  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:43:36   173.7 min  air 29.3 C  CPU 49.0 C
+17:44:07  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:44:07   174.2 min  air 29.3 C  CPU 49.6 C
+17:45:07  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:45:08   175.2 min  air 29.3 C  CPU 50.1 C
+17:46:07  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:46:08   176.2 min  air 29.3 C  CPU 50.1 C
+17:47:36  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:47:37   177.7 min  air 29.3 C  CPU 48.5 C
+17:48:08  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:48:08   178.2 min  air 29.3 C  CPU 49.6 C
+17:49:08  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:49:09   179.2 min  air 29.3 C  CPU 50.1 C
+17:50:09  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:50:09   180.2 min  air 29.3 C  CPU 49.6 C
+17:51:38  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:51:38   181.7 min  air 29.3 C  CPU 49.0 C
+17:52:09  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:52:10   182.2 min  air 29.3 C  CPU 50.7 C
+17:53:09  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:53:10   183.2 min  air 29.3 C  CPU 49.0 C
+17:54:10  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:54:10   184.2 min  air 29.3 C  CPU 50.1 C
+17:55:39  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:55:39   185.7 min  air 29.3 C  CPU 49.6 C
+17:56:10  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+17:56:11   186.2 min  air 29.3 C  CPU 50.7 C
+17:57:11  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+17:57:11   187.2 min  air 29.3 C  CPU 49.0 C
+17:58:11  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+17:58:11   188.2 min  air 29.3 C  CPU 50.7 C
+17:59:40  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+17:59:40   189.7 min  air 29.3 C  CPU 49.6 C
+18:00:12  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:00:12   190.3 min  air 29.3 C  CPU 48.5 C
+18:01:12  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:01:12   191.3 min  air 29.3 C  CPU 49.0 C
+18:02:12  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:02:13   192.3 min  air 29.3 C  CPU 50.1 C
+18:03:41  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:03:42   193.8 min  air 29.3 C  CPU 49.0 C
+18:04:13  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:04:13   194.3 min  air 29.3 C  CPU 50.1 C
+18:05:13  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:05:13   195.3 min  air 29.3 C  CPU 49.6 C
+18:06:13  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:06:14   196.3 min  air 29.3 C  CPU 50.1 C
+18:07:42  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:07:43   197.8 min  air 29.3 C  CPU 50.7 C
+18:08:14  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:08:14   198.3 min  air 29.3 C  CPU 49.6 C
+18:09:14  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:09:15   199.3 min  air 29.3 C  CPU 50.7 C
+18:10:15  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:10:15   200.3 min  air 29.3 C  CPU 50.1 C
+18:11:44  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:11:44   201.8 min  air 29.3 C  CPU 50.1 C
+18:12:15  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:12:16   202.3 min  air 29.3 C  CPU 50.7 C
+18:13:16  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:13:16   203.3 min  air 29.3 C  CPU 49.0 C
+18:14:16  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:14:16   204.3 min  air 29.3 C  CPU 49.6 C
+18:15:45  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:15:45   205.8 min  air 29.3 C  CPU 50.1 C
+18:16:17  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:16:17   206.3 min  air 29.3 C  CPU 49.0 C
+18:17:17  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:17:17   207.3 min  air 29.3 C  CPU 49.0 C
+18:18:17  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:18:18   208.4 min  air 29.3 C  CPU 50.1 C
+18:19:46  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:19:47   209.8 min  air 29.4 C  CPU 50.1 C
+18:20:18  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:20:18   210.4 min  air 29.4 C  CPU 49.0 C
+18:21:18  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:21:19   211.4 min  air 29.4 C  CPU 50.1 C
+18:22:19  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:22:19   212.4 min  air 29.3 C  CPU 49.0 C
+18:23:47  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:23:48   213.9 min  air 29.4 C  CPU 48.5 C
+18:24:19  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:24:20   214.4 min  air 29.3 C  CPU 49.0 C
+18:25:19  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:25:20   215.4 min  air 29.4 C  CPU 49.0 C
+18:26:20  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:26:20   216.4 min  air 29.4 C  CPU 50.7 C
+18:27:49  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:27:49   217.9 min  air 29.4 C  CPU 50.7 C
+18:28:20  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:28:21   218.4 min  air 29.4 C  CPU 49.6 C
+18:29:21  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:29:21   219.4 min  air 29.4 C  CPU 50.1 C
+18:30:21  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:30:22   220.4 min  air 29.4 C  CPU 48.5 C
+18:31:50  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:31:51   221.9 min  air 29.4 C  CPU 50.1 C
+18:32:22  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:32:22   222.4 min  air 29.4 C  CPU 49.0 C
+18:33:22  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:33:23   223.4 min  air 29.4 C  CPU 50.1 C
+18:34:23  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:34:23   224.4 min  air 29.4 C  CPU 49.0 C
+18:35:52  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:35:52   225.9 min  air 29.4 C  CPU 49.0 C
+18:36:23  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:36:24   226.5 min  air 29.4 C  CPU 48.5 C
+18:37:24  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:37:24   227.5 min  air 29.4 C  CPU 50.1 C
+18:38:24  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:38:24   228.5 min  air 29.4 C  CPU 49.6 C
+18:39:53  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:39:53   229.9 min  air 29.4 C  CPU 49.0 C
+18:40:25  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:40:25   230.5 min  air 29.4 C  CPU 49.6 C
+18:41:25  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:41:26   231.5 min  air 29.4 C  CPU 50.7 C
+18:42:25  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:42:26   232.5 min  air 29.4 C  CPU 49.0 C
+18:43:55  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:43:55   234.0 min  air 29.4 C  CPU 50.7 C
+18:44:26  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:44:27   234.5 min  air 29.4 C  CPU 49.0 C
+18:45:26  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:45:27   235.5 min  air 29.4 C  CPU 49.6 C
+18:46:27  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 157400 usteps
+18:46:27   236.5 min  air 29.4 C  CPU 50.1 C
+18:47:56  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 37400 usteps
+18:47:56   238.0 min  air 29.4 C  CPU 49.6 C
+18:48:28  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 77400 usteps
+18:48:28   238.5 min  air 29.4 C  CPU 50.1 C
+18:49:28  ok    encoder +0.5 motor deg from the step count (= +0.005 tower deg) at 117400 usteps
+18:49:28   239.5 min  air 29.4 C  CPU 50.1 C
+18:50:13  stopped and de-energized
+18:50:13  PASS  239 moves in 240 min; peak 29.4 C (limit 40), rise over the last 30 min +0.0 C (limit 1); worst encoder error 0.5 motor deg
+18:50:13  log /home/ac/b001_logs/261223_144931_duty.csv
+18:50:13  ### PASS   duty run: peak 29.4 C (limit 40), rise over the last 30 min +0.0 C (limit 1)
+18:50:13  ### START  home 5 times, warm
+18:50:14  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+18:50:53  switch found
+18:51:18  ok    homed in 23.1 s; position 0 = cam just off the switch
+18:51:18  WARN  home is -54.2 motor deg = -0.542 tower deg from the home at calibration
+18:51:26  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+18:51:34  switch found
+18:51:58  ok    homed in 23.1 s; position 0 = cam just off the switch
+18:51:58  WARN  home is -57.0 motor deg = -0.570 tower deg from the home at calibration
+18:52:20  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+18:52:40  switch found
+18:53:05  ok    homed in 23.0 s; position 0 = cam just off the switch
+18:53:05  WARN  home is -60.5 motor deg = -0.605 tower deg from the home at calibration
+18:53:40  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+18:54:14  switch found
+18:54:38  ok    homed in 22.8 s; position 0 = cam just off the switch
+18:54:38  WARN  home is -61.2 motor deg = -0.612 tower deg from the home at calibration
+18:55:26  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+18:56:14  switch found
+18:56:38  ok    homed in 23.1 s; position 0 = cam just off the switch
+18:56:38  WARN  home is -61.7 motor deg = -0.617 tower deg from the home at calibration
+18:56:51  Turning counter-clockwise to find the limit switch (up to one turn, about 55 s)...
+18:57:04  switch found
+18:57:28  ok    homed in 23.1 s; position 0 = cam just off the switch
+18:57:29  WARN  home is -62.1 motor deg = -0.621 tower deg from the home at calibration
+18:57:29  ### PASS   home 5 times, warm: 5 homes within 0.051 tower deg (limit 0.4); motor deg 152.8 149.3 148.6 148.1 147.7; mean 149.3
+18:57:29  ### DONE

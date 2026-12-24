@@ -1,0 +1,23 @@
+
+== tic =========================================================
+  00485687,         Tic T825 Stepper Motor Controller
+  ok    Tic T825 Stepper Motor Controller serial 00485687, firmware 1.09
+  ok    VIN 11.8 V
+  ok    operation state: De-energized, energized: No
+  ok    idle errors (normal before --resume): Intentionally de-energized, Command timeout, Safe start violation
+
+== settings ====================================================
+  ok    control_mode: serial (want serial = Serial / I2C / USB)
+  ok    step_mode: 8 (want 8 = 1/8 step)
+  ok    current_limit: 672 mA (bring-up value about 700; motor rated 1000)
+  ok    command_timeout: 1000 ms (want 1000; 0 disables it)
+  ok    rc_config: limit_switch_reverse pullup (want limit_switch_reverse pullup)
+  ok    auto_homing: false (keep false on a bench/loaded machine)
+  ok    homing_speed_towards: 1000000 = 100 usteps/s (0.23 tower deg/s)
+  ok    homing_speed_away: 500000 = 50 usteps/s (0.11 tower deg/s)
+  No hold-current setting exists on the T825; the holding current is current_limit.
+
+== summary =====================================================
+  PASS  tic
+  PASS  settings
+  report written to /home/ac/b001_logs/261217_165823_tic-settings.json

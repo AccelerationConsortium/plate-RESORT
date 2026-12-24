@@ -1,0 +1,14 @@
+
+== preflight ===================================================
+  Manual checks with the multimeter (assembly guide step 17).
+  ? Motor coil pairs metered: black-green and red-blue each read low ohms, wired Black A1, Green A2, Red B1, Blue B2? [y/N]   ? 12 V polarity correct at SD-15 (B9) +Vin/-Vin and at Tic (B7) VIN/GND? [y/N]   ? W7 at the Tic: NO to RC, middle empty, COM to GND? [y/N]   ? Measured 5 V at the pHAT 5V pad with the Pi running (volts, blank to skip):   WARN  could not read "y" as a voltage
+
+== pi ==========================================================
+  ok    no under-voltage alarm (rpi_volt hwmon)
+  ok    CPU 42.5 C
+  ok    /dev/i2c-1 present
+
+== summary =====================================================
+  WARN  preflight
+  PASS  pi
+  report written to /home/ac/b001_logs/261217_164841_preflight-pi.json

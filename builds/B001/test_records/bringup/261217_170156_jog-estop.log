@@ -1,0 +1,29 @@
+
+== tic =========================================================
+  00485687,         Tic T825 Stepper Motor Controller
+  ok    Tic T825 Stepper Motor Controller serial 00485687, firmware 1.09
+  ok    VIN 11.8 V
+  ok    operation state: De-energized, energized: No
+  ok    idle errors (normal before --resume): Intentionally de-energized, Command timeout, Safe start violation
+
+== jog =========================================================
+  Motion test. Before continuing:
+    - hub and coupling clear of hands, cables and tools
+    - hand on the rocker switch (B14); it cuts 12 V to the Tic
+    - nothing on the hub that the base is not meant to carry yet
+  ? Clear to move the motor? [y/N]   ok    +400 usteps -> encoder +89.6 motor deg (expect +/-90)
+  Visible jog: +15 tower deg (6667 usteps). Watch the hub.
+  ? Which way did the hub turn, seen from above? [cw/ccw/none]   ok    forward = cw from above
+  ? Did it move smoothly (no grinding, skipping or rubbing)? [Y/n] 
+== estop =======================================================
+  ok    loop closed: VIN 11.8 V, no errors, energized
+  > Pull the shorting plug (or press the E-stop) (Enter)   ok    plug out: Low VIN reported, VIN 2.0 V, energized: No
+  ok    move refused with the loop open: position unchanged, Low VIN still set
+  > Put the shorting plug back (or release the E-stop) (Enter)   ok    plug back: Low VIN cleared, VIN 11.9 V, motor still (errors now: Safe start violation)
+  ok    moves again only after --resume
+
+== summary =====================================================
+  PASS  tic
+  PASS  jog
+  PASS  estop
+  report written to /home/ac/b001_logs/261217_170156_jog-estop.json

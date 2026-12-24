@@ -1,0 +1,10 @@
+
+== tic =========================================================
+  00485687,         Tic T825 Stepper Motor Controller
+  ok    Tic T825 Stepper Motor Controller serial 00485687, firmware 1.09
+  FAIL: VIN 0.0 V; expected about 12 V. Check rocker, W1 and W2
+  Stopping: later tests depend on this one (use --keep-going to override).
+
+== summary =====================================================
+  FAIL  tic
+  report written to /home/ac/b001_logs/261217_165045_tic-settings.json
