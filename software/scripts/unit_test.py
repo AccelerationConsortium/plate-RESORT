@@ -88,6 +88,13 @@ class UnitTest(c.Calibrate):
                 alarm = int(f.read())
         return bme280_temperature(bus), cpu, alarm
 
+    def fan_rpm(self):
+        path = self.hwmon('pwmfan')
+        if not path:
+            return None
+        with open(os.path.join(path, 'fan1_input')) as f:
+            return int(f.read())
+
     def open_log(self, name):
         folder = os.path.expanduser('~/b001_logs')
         os.makedirs(folder, exist_ok=True)
@@ -99,7 +106,7 @@ class UnitTest(c.Calibrate):
         self.connect()
         air, cpu, alarm = self.sensors()
         st = self.tic.status()
-        self.say(f'air inside {air:.1f} C, CPU {cpu:.1f} C, under-voltage alarm {alarm}, '
+        self.say(f'air inside {air:.1f} C, CPU {cpu:.1f} C, under-voltage alarm {alarm}, fan {self.fan_rpm()} rpm, '
                  f'VIN {b.lookup(st, "VIN voltage")}, energized {b.lookup(st, "Energized")}, '
                  f'encoder {self.need_encoder().angle():.1f} motor deg')
 
@@ -114,7 +121,7 @@ class UnitTest(c.Calibrate):
             with self.tic.keepalive(), open(stem + '.csv', 'w', newline='', encoding='utf-8') as f:
                 out = csv.writer(f)
                 out.writerow(['time', 'minutes', 'air_c', 'cpu_c', 'undervoltage', 'vin_v',
-                              'column', 'encoder_error_motor_deg'])
+                              'column', 'encoder_error_motor_deg', 'fan_rpm'])
                 self.energize()
                 self.find_home()
                 if self.home_enc is None:
@@ -139,7 +146,7 @@ class UnitTest(c.Calibrate):
                     rows.append((minutes, air))
                     out.writerow([time.strftime('%Y-%m-%d %H:%M:%S'), f'{minutes:.1f}', f'{air:.2f}',
                                   f'{cpu:.1f}', alarm, b.first_number(b.lookup(st, 'VIN voltage')),
-                                  c.LETTERS[k - 1], f'{err:+.1f}'])
+                                  c.LETTERS[k - 1], f'{err:+.1f}', self.fan_rpm()])
                     f.flush()
                     self.say(f'{minutes:6.1f} min  air {air:.1f} C  CPU {cpu:.1f} C')
                     if air > AIR_ABORT:
