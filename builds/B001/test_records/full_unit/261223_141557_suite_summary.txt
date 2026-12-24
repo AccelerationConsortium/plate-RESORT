@@ -1,0 +1,11 @@
+2026-12-23 14:15:57  START  home 5 times
+2026-12-23 14:22:33  PASS   home 5 times: 5 homes within 0.079 tower deg (limit 0.4); motor deg 152.0 156.1 151.3 149.5 148.2; mean 151.4
+2026-12-23 14:22:33  START  column stops
+2026-12-23 14:42:45  PASS   column stops: 20 stops at each column, worst encoder error 0.5 motor deg
+2026-12-23 14:42:45  START  turning test
+2026-12-23 14:49:31  PASS   turning test: full turn at 96 mA of 672 mA
+2026-12-23 14:49:31  START  duty run
+2026-12-23 18:50:13  PASS   duty run: peak 29.4 C (limit 40), rise over the last 30 min +0.0 C (limit 1)
+2026-12-23 18:50:13  START  home 5 times, warm
+2026-12-23 18:57:29  PASS   home 5 times, warm: 5 homes within 0.051 tower deg (limit 0.4); motor deg 152.8 149.3 148.6 148.1 147.7; mean 149.3
+2026-12-23 18:57:29  DONE
